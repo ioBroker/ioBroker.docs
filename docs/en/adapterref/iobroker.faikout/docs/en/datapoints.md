@@ -266,6 +266,8 @@ Present when: the module has reported once (created for every device; the contro
 | `<device>.regulation.schedule.nextLevel` | Next temperature level | string |  | R |
 | `<device>.regulation.schedule.weekJson` | Weekly schedule | string |  | RW |
 | `<device>.regulation.sensors.correction` | Sensor correction of the unit setpoint | number | K | R |
+| `<device>.regulation.sensors.correctionInterval` | Readjust at the earliest every … minutes (applies at once) | number | min | RW |
+| `<device>.regulation.sensors.correctionStatus` | Sensor correction: what is happening and what comes next | string |  | R |
 | `<device>.regulation.sensors.humidity` | Humidity used | number | % | R |
 | `<device>.regulation.sensors.humidityKind` | Humidity sensor: kind of source | string |  | R |
 | `<device>.regulation.sensors.humiditySource` | Humidity sensor | string |  | R |

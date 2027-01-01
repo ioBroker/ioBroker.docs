@@ -5102,7 +5102,8 @@ https://github.com/iobroker-community-adapters/ioBroker.sony-bravia
 
 **New features and fixes since 1.1.0:**
 
-- (bluefox) Adapter refactored to TypeScript and JsonConfig; replaced deprecated equest library with xios
+- (bluefox) Adapter refactored to TypeScript and JsonConfig; replaced deprecated 
+equest library with xios
 - (bluefox) Fixed buttons PicOff, PictureOff, Teletext and WirelessSubwoofer (IRCC codes with + or /)
 - (bluefox) Apps and channels with non-latin titles no longer abort creation of remaining objects
 - (bluefox) IP field now offers TVs found in the network
@@ -5599,6 +5600,7 @@ https://github.com/Schimi1983/ioBroker.jellyfin
 - Start playlists, albums, artists or series by name, also shuffled (`command.playPlaylist`, `playAlbum`, `playArtist`, `playShuffled`); the playlist list works directly as a selection list in vis-2
 - Playlists keep their order, also on DLNA speakers (Sonos, Denon …)
 - New state `info.unreachable` per device, so vis, iot and device lists recognise offline players
+
 
 <!--  ######################## keep these lines at end of file as a reminder ######################## -->
 <!--  #####   ATTENTION: use https://raw.githubusercontent.com/... address for icons !            ### -->

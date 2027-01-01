@@ -1,9 +1,10 @@
 ---
+chapters: {"pages":{"en/adapterref/iobroker.espresense/README.md":{"title":{"en":"ioBroker.espresense"},"content":"en/adapterref/iobroker.espresense/README.md"},"en/adapterref/iobroker.espresense/docs/protocol-nlui-ble.md":{"title":{"en":"Protocol nlui-ble, version 1"},"content":"en/adapterref/iobroker.espresense/docs/protocol-nlui-ble.md"}}}
 translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.espresense/README.md
 title: ioBroker.espresense
-hash: wvXT+bfrHs/9Rq9i2eDMSYxLwaaib9mu6inUmZqPUrM=
+hash: V+tBB40iFemWPfjnFY78qqFzqe3z5KCiD2Cb4n21q1k=
 ---
 ![Логотип](../../../en/adapterref/iobroker.espresense/admin/espresense.png)
 
@@ -19,6 +20,9 @@ hash: wvXT+bfrHs/9Rq9i2eDMSYxLwaaib9mu6inUmZqPUrM=
 ## Адаптер ESPresense для ioBroker
 
 Этот адаптер подключает ioBroker к [ESPresense](https://espresense.com). ESPresense - это прошивка для плат ESP32 («узлы»): каждый узел сканирует BLE-устройства (Bluetooth Low Energy), такие как телефоны, часы и маячки, оценивает расстояние до них по уровню сигнала (RSSI) и публикует результаты через MQTT.
+
+**Оборудование:** достаточно обычных плат ESP32, например простой отладочной платы ESP32 за несколько евро с прошивкой ESPresense.
+Работают все платы, которые поддерживает ESPresense. Панели NSPanel - это необязательный дополнительный тип приёмников, а не обязательное требование.
 
 Адаптер:
 
@@ -45,15 +49,19 @@ hash: wvXT+bfrHs/9Rq9i2eDMSYxLwaaib9mu6inUmZqPUrM=
 - [Калибровка](#calibration)
 - [iPhone и другие устройства Apple](#iphones-and-other-apple-devices)
 - [NSPanel как приёмники](#nspanels-as-receivers)
+- [Виджет для vis и vis-2](#widget-for-vis-and-vis-2)
 - [Штаты](#states)
 - [Устранение неполадок / Часто задаваемые вопросы](#troubleshooting--faq)
 - [Справка: обучение](#background-learning)
+- [Протокол для приёмников со собственной прошивкой](#protocol-for-receivers-with-their-own-firmware)
 
 ## Требования
 
 - Node.js >= 22.19, js-controller >= 6.0.11, admin >= 7.6.20
-- Хотя бы один узел ESP32 с прошивкой [ESPresense](https://espresense.com/firmware/) **версии 5 или новее** (протестировано с версией v5.0.1). Старые узлы по-прежнему передают данные, но настройки, калибровка и входы/выходы работают по API v5; адаптер выводит предупреждение для узлов со старой прошивкой.
-  Для начала достаточно одного узла. Чтобы обучить комнаты или получить позицию, нужно минимум 3 узла, но не обязательно по одному в каждой комнате.
+- Минимум одна обычная плата ESP32 (это "узел"), на которой установлена прошивка [ESPresense](https://espresense.com/firmware/) **v5 или новее** (проверено на v5.0.1).
+  Узлы со старыми версиями всё ещё передают данные, но настройки, калибровка и входы/выходы работают по API v5. Для узлов со старой прошивкой адаптер выводит предупреждение.
+  Для начала достаточно одного узла. Чтобы определять комнаты или получать позицию, нужно минимум 3 узла, но ставить их в каждую комнату не обязательно.
+  Всё в этом адаптере работает только на узлах ESP32: комнаты, присутствие, позиция, обучение и виджет.
 - Брокер MQTT: встроенный в этот адаптер или уже существующий (Mosquitto, адаптер MQTT для ioBroker и т. д.).
 
 ## Настраивать
@@ -370,6 +378,10 @@ iPhone и Apple Watch используют случайные, меняющие�
 
 ## NSPanel как приёмники
 
+Эта часть необязательна и нужна только тем, у кого уже есть панели NSPanel; адаптер без них работает. Вкладка _NSPanels_ показывается только тогда, когда установлен адаптер nspanel-lovelace-ui или когда во вкладке _Advanced_ включены [приёмники со собственной прошивкой](#protocol-for-receivers-with-their-own-firmware).
+
+Панелям нужна специальная прошивка Tasmota с драйвером BLE. Если вы хотите её использовать, попросите её у ticaki, например в [ветке форума](https://forum.iobroker.net/topic/71189/test-adapter-espresense).
+
 NSPanel с образом Tasmota и драйвером BLE (`nlui-ble`) можно использовать как приёмники вместе с дополнительными узлами ESPresense или вместо них. Каждая панель становится комнатой. Панели передают только необработанные значения; адаптер распознаёт устройства и вычисляет расстояние, используя те же идентификаторы устройств, что и узлы ESPresense. Это второе, необязательное подключение к MQTT (вкладка _NSPanels_, по умолчанию выключено). Первое подключение остаётся обязательным, список устройств и ключи зарегистрированных телефонов берутся оттуда.
 
 1. Включите _Connect to the NSPanels_ и сохраните. В настройках адаптера NSPanel нажмите кнопку доступа к MQTT, затем выберите экземпляр здесь, нажмите _Get access_ и **сохраните** (пароль отправляется только один раз). При внешнем брокере или старом адаптере NSPanel введите данные вручную. Внутренний брокер использует самоподписанный сертификат: выключите _Check the certificate_.
@@ -385,15 +397,43 @@ NSPanel с образом Tasmota и драйвером BLE (`nlui-ble`) мож�
 
 После сбоя панели или её брокера (например, перезапуска адаптера NSPanel) последние значения остаются действительными 60 секунд. Уровень журнала _debug_ показывает для каждого устройства, какой id, расстояние и комната были выбраны и почему; ключи никогда не записываются в журнал.
 
-| Состояние                                     | Описание                                                                                                 |
-| --------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
-| `info.panelConnection`                        | Подключено к MQTT-брокеру панелей                                                                        |
-| `panels.epoch`                                | Номер последней конфигурации, отправленной панелям                                                       |
-| `panels.<mac>.name`, `room`, `ip`, `firmware` | Панель и её комната                                                                                      |
-| `panels.<mac>.online`, `scanning`             | Отчёты панели / BLE-сканер запущен                                                                       |
-| `panels.<mac>.configConfirmed`                | Панель использует конфигурацию этого адаптера; `false` в течение минут: её контролирует другая программа |
-| `panels.<mac>.scannerRequested`               | Сканер был включён этим адаптером                                                                        |
-| `panels.<mac>.lost`                           | Потеряно BLE-пакетов с момента последнего отчёта                                                         |
+| Состояние                                       | Описание                                                                                                 |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `info.scannerConnection`                        | Подключено к MQTT-брокеру панелей (`info.panelConnection` до версии 2.1)                                 |
+| `scanners.epoch`                                | Номер последней конфигурации, отправленной панелям                                                       |
+| `scanners.<mac>.name`, `room`, `ip`, `firmware` | Панель и её комната                                                                                      |
+| `scanners.<mac>.online`, `scanning`             | Отчёты панели / BLE-сканер запущен                                                                       |
+| `scanners.<mac>.configConfirmed`                | Панель использует конфигурацию этого адаптера; `false` в течение минут: её контролирует другая программа |
+| `scanners.<mac>.scannerRequested`               | Сканер был включён этим адаптером                                                                        |
+| `scanners.<mac>.lost`                           | Потеряно BLE-пакетов с момента последнего отчёта                                                         |
+
+До версии 2.1 эти состояния назывались `panels.*`. Адаптер перенимает то, что ему нужно, и удаляет старые. Устройства со собственной прошивкой (см. [протокол](#protocol-for-receivers-with-their-own-firmware)) тоже отображаются здесь.
+
+## Виджет для vis и vis-2
+
+Виджет _Карта устройств_ (набор виджетов `espresense`) показывает карту из вкладки _Floorplan_ в представлении vis или vis-2: изображение или план из home3d с устройствами на их местах. Приёмники не показываются. Отображаются устройства со значком, то есть выбранные в настройках, с теми же значками, цветами и названиями.
+
+![Два виджета в одном представлении: с выбором этажа и закреплённый за одним этажом с мебелью и тёмными цветами](../../../en/adapterref/iobroker.espresense/img/widget-map.png)
+
+_Слева: выбор этажа с количеством устройств на каждом этаже. Справа: второй виджет, закреплённый за одним этажом, только одно устройство, с мебелью и тёмными цветами._
+
+Если в плане несколько этажей, показывается один из них; кнопки над картой выбирают другой и показывают, сколько устройств на каждом этаже. Устройство, этаж которого неизвестен, показывается на всех этажах.
+
+| Атрибут                     | Значение                                                                                                            |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Пример                      | номер экземпляра адаптера, `0` для `espresense.0`                                                                   |
+| Этаж                        | название этажа, который показывается первым; пусто: базовый этаж плана                                              |
+| Выбрать этаж                | показывать кнопки для этажей. Без них виджет остаётся на этаже, указанном выше, например один виджет на каждый этаж |
+| Только эти устройства       | названия устройств для показа, через запятую; пусто: все                                                            |
+| Названия комнат / устройств | подписи на карте                                                                                                    |
+| Мебель                      | контуры мебели из home3d                                                                                            |
+| Тёмные цвета                | для тёмного фона; сам фон задаётся CSS-настройками виджета                                                          |
+
+![Виджет в редакторе vis-2 с его атрибутами](../../../en/adapterref/iobroker.espresense/img/widget-editor.png)
+
+_Виджет в редакторе vis-2: набор виджетов `espresense` на палитре, атрибуты справа. В vis 1 выглядит так же._
+
+Пока его представление открыто, виджет запрашивает данные у адаптера каждые 2 секунды, при этом состояния ему не нужны. Поэтому пользователю vis нужно право на отправку сообщений (`sendTo`), которое выдаётся по умолчанию. После установки или обновления адаптера vis и vis-2 перезапускаются, чтобы подхватить виджет; если его нет, выполните `iobroker upload vis` или `iobroker upload vis-2`.
 
 ## Штаты
 
@@ -403,7 +443,7 @@ NSPanel с образом Tasmota и драйвером BLE (`nlui-ble`) мож�
 
 | Состояние            | Тип                          | Единица | Записываемый | Описание                                                                                                                                                                                                                                                             |
 | -------------------- | ---------------------------- | ------- | ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `presense`           | логический                   |         | –            | `true`, пока хотя бы один узел сообщает об устройстве (в пределах `max_distance_ioBroker`, если задано); сбрасывается в `false` после unseenTime. Роль `indicator.reachable`, сохранена для совместимости - в новых установках используйте `room` / `home`.          |
+| `presense`           | логический                   |         | –            | `true`, пока хотя бы один узел сообщает об устройстве (в пределах `max_distance_ioBroker`, если задано); сбрасывается в `false` после unseenTime. Роль `sensor.presence`, сохранена для совместимости - в новых установках используйте `room` / `home`.              |
 | `room`               | нить                         |         | –            | Ближайший узел (узел ESPresense или NSPanel) по расстоянию, его id указан ниже `rooms.*`, либо `not_home`; как и в версии 1.0, также с изученными точками. Комната устройства находится в `roomId`/`roomName`                                                        |
 | `roomId`             | нить                         |         | –            | Текущая [комната ioBroker](#rooms-of-iobroker) (`enum.rooms.…`), `not_home`, либо пусто, если у комнаты её нет. Рекомендуется                                                                                                                                        |
 | `roomName`           | нить                         |         | –            | Название текущей комнаты на языке системы; пусто, если `not_home`. Рекомендуется                                                                                                                                                                                     |
@@ -499,6 +539,9 @@ NSPanel с образом Tasmota и драйвером BLE (`nlui-ble`) мож�
 
 ## Устранение неполадок / Часто задаваемые вопросы
 
+**Работает ли с обычными платами ESP32 или нужны NSPanel?**
+Обычные платы ESP32 с прошивкой ESPresense - основной вариант и достаточны для всего. Панели NSPanel - это лишь дополнительный тип приёмников для тех, у кого они есть.
+
 **Все расстояния занижены (или завышены).** Значение rssi\@1m устройства не совпадает. Используйте `calibrate2m` (или задайте `settings.<id>.config.rssi_at_1m`). Если на расстоянии 2 м расстояния верны, а дальше - нет, скорректируйте `absorption`. Если ошибается только один узел, используйте его `rx_offset_rssi`.
 
 **Устройства показываются в неверной комнате или позиции, хотя всё откалибровано.**
@@ -578,11 +621,38 @@ NSPanel с образом Tasmota и драйвером BLE (`nlui-ble`) мож�
 
 Типичный выигрыш в моделировании со стенами, шумом и изменением позы (4 приёмника, 7 комнат, 3 из них без приёмника): правильная комната в 76 % случаев вместо 49 %, ошибка положения (медиана) 1,5 м вместо 2,3 м. Реальные квартиры отличаются; _Проверка_ и итоговый тест покажут значения для вашей квартиры.
 
+## Протокол для приёмников со собственной прошивкой
+
+**Требуется версия 2.2.0 этого адаптера или новее.** Экспериментально: версия 1 протокола может еще измениться.
+
+Узлы ESPresense сами распознают устройства. Этот протокол нужен для обратного случая: устройство, которое умеет только слушать Bluetooth Low Energy и имеет MQTT, например умная колонка или дисплей с собственной прошивкой. Оно передаёт сырые значения, а адаптер распознаёт устройства (в том числе iPhone со сменяющимися адресами), фильтрует, сглаживает и рассчитывает расстояние. Ключ никогда не передаётся на устройство. NSPanel с их драйвером Tasmota используют тот же протокол.
+
+**Для iPhone все еще нужен один узел ESPresense:** телефон регистрируется на узле, и его ключ берется оттуда. Без зарегистрированного телефона такой приемник видит только устройства с постоянным идентификатором, например, маячки. Достаточно одного узла.
+
+- **Спецификация:** [docs/protocol-nlui-ble.md](/#/docs/adapterref/iobroker.espresense/docs/protocol-nlui-ble.md).
+  Документ самодостаточен: в нём все поля, ожидаемое поведение устройства, тестовые векторы и чек-лист, так что по нему одному можно написать прошивку, вручную или с помощью ИИ.
+- **Как включить:** вкладка _Advanced_ > _Приёмники со собственной прошивкой_. Устройства подключаются к тому же брокеру, что и узлы ESPresense. Их настройки (сканер, комнаты, поиск устройств) находятся на вкладке _NSPanels_, их состояния - под `scanners.<mac>`. Сканер там должен быть включён, иначе адаптер только слушает.
+- Если ваша прошивка сама умеет распознавать устройства, этот протокол не нужен: публикуйте данные в формате ESPresense (`espresense/devices/<device id>/<node>`), он работает во всех версиях.
+
 ## Changelog
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (ticaki) Settings on small screens: the bar of the tabs stays readable, and all headings have their widths (Responsive Design Initiative)
+- (ticaki) Floor plan from 3D Home: buildings drawn as very thick walls (a neighbouring house, a garage) no longer make the plan unreadable, they are left out
+
+### 2.2.0 (2026-12-28)
+- (ticaki) Receivers with their own firmware: any device that delivers raw BLE readings can be a receiver now, over the normal MQTT connection of the adapter. Switch it on in the tab *Advanced*; the protocol is described in `docs/protocol-nlui-ble.md`
+- (ticaki) The protocol tells what was open for a second firmware: the share of listening as a hint, behaviour after a lost connection, the median, the own beacon on older Bluetooth controllers. fixed #247
+- (ticaki) The states of the NSPanels are called `scanners.*` and `info.scannerConnection` instead of `panels.*` and `info.panelConnection`; rooms and settings are taken over
+
+### 2.1.0 (2026-12-27)
+- (ticaki) New widget *Device map* for vis and vis-2: the map with the devices at their places, without receivers; with several floors the floor can be chosen
+- (ticaki) `presense` of the devices has the role `sensor.presence` instead of the deprecated `indicator.reachable`: a phone that left is away, not unreachable
+- (ticaki) The tab *NSPanels* is only shown when the adapter nspanel-lovelace-ui is installed (needs admin 8.4 or newer, older versions show it always). It now tells that the panels need a special Tasmota firmware and whom to ask for it
+
 ### 2.0.0 (2026-12-26)
 - (ticaki) **BREAKING** for scripts: the single values per receiver below `devices.<id>.<receiver>` (`distance`, `distanceConverted`, `rssi`, `rawRssi`, `rssiVar`, `var`, `int`) are only written every 10 minutes now. To get distances and signal levels on change again (at most every 4 seconds), choose *Current* under *Write the single values per receiver* in the tab *Advanced*. Room, position and presence do not depend on them
 - (ticaki) New tab *Setup*: leads step by step from the connection over the devices to learned rooms and a final test, on a phone or a computer. A map is optional: none, a picture or the plan of the adapter home3d (3D Home)
@@ -629,12 +699,6 @@ NSPanel с образом Tasmota и драйвером BLE (`nlui-ble`) мож�
 
 ### 0.6.3 (2025-02-06)
 * (ticaki) Position quality added. 0 is best value
-
-### 0.6.1 (2025-02-06)
-* (ticaki) downgrade level to 8.0.1
-
-### 0.6.0 (2025-02-05)
-* (ticaki) Position determination with permitted massive deviation added.
 
 ## License
 MIT License

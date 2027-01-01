@@ -69,6 +69,7 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
 
 ### **WORK IN PROGRESS**
 
+- (HombachC) refined state roles: `ExtComData.Rssi` to `value.rssi`, `DeviceInfo.SerialNumber` to `info.serial`, `DeviceInfo.DSP_Int_FW_Version` and `DeviceInfo.ARM_Int_FW_Version` to `info.firmware` (existing objects are updated on start)
 - (HombachC) updated @iobroker/testing to 6.3.4
 - (HombachC) run adapter tests on Ubuntu and Windows only (removed macOS from the GitHub Actions test matrix)
 

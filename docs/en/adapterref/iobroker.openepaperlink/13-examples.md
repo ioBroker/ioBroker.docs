@@ -4,7 +4,7 @@ translatedFrom: de
 translatedWarning: If you want to edit this document please delete "translatedFrom" field, elsewise this document will be translated automatically again
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/en/adapterref/iobroker.openepaperlink/13-examples.md
 title: Examples
-hash: H+ycfHq6hxHxAltEJnZzAHifvN8+R7j73UcU6Ibgo14=
+hash: CJzEVUIWttVfZ4T+vqtag94+tBHUMs6n8jIkbNUQ7lU=
 ---
 # Examples
 
@@ -15,25 +15,25 @@ The examples combine a template from the library with data from other adapters: 
 weather, solar power, heating and devices. Where the data is not available in a suitable form, a small script prepares it and writes it to its own folder under
 `0_userdata.0`. The template reads this folder. Each script is provided as JavaScript and as Blockly with the same effect.
 
-| Example                                                                                                     | Template                          | Data from                                    | Script                 |
-| ----------------------------------------------------------------------------------------------------------- | --------------------------------- | -------------------------------------------- | ---------------------- |
-| Meal plan                                                                                                   | Meal plan                         | Calendar (`ical`), Telegram                  | `oepl-meal-plan`       |
-| Shopping list Bring                                                                                         | Shopping list Bring               | `bring`                                      | `oepl-shopping-bring`  |
-| Shopping list Alexa                                                                                         | Shopping list Alexa               | `alexa2`                                     | `oepl-shopping-alexa`  |
-| Notice board                                                                                                | Notice board                      | Telegram                                     | `oepl-pinboard`        |
-| Waste collection and appointments                                                                           | Waste collection and appointments | Calendar (`ical`), `feiertage`, `schoolfree` | `oepl-waste-agenda`    |
-| Weather of the day                                                                                          | Weather of the day                | Weather adapter, optionally `iceroad`        | no script              |
-| Countdown                                                                                                   | Countdown                         | own appointments, optionally `schoolfree`    | `oepl-countdown`       |
-| Solar power                                                                                                 | Solar power                       | Inverter, history                            | no script              |
-| Heating by room                                                                                             | Heating by room                   | Thermostats, window contacts                 | no script              |
-| Ventilation notice                                                                                          | Ventilation notice                | Humidity sensor                              | no script              |
-| Battery monitor                                                                                             | Battery monitor                   | `device-watcher`                             | `oepl-battery-watch`   |
-| Device status                                                                                               | Device status                     | `device-reminder`                            | `oepl-device-progress` |
-| Grill thermometer                                                                                           | Grill thermometer                 | Probe, e.g. via `mqtt`                       | no script              |
-| Server status                                                                                               | Server status                     | e.g. `proxmox`                               | no script              |
-| [Notice on the door](/#/docs/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md#beispiele)       | Notice (without template)         | Doorbell                                     | `oepl-notice-doorbell` |
-| [Washing machine finished](/#/docs/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md#beispiele) | Notice (without template)         | Socket with power measurement                | `oepl-notice-washer`   |
-| [Label image via Telegram](/#/docs/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md#beispiele) | none                              | Telegram                                     | `oepl-telegram-image`  |
+| Example                                                                                                     | Template                  | Data from                                    | Script                 |
+| ----------------------------------------------------------------------------------------------------------- | ------------------------- | -------------------------------------------- | ---------------------- |
+| Meal plan                                                                                                   | Meal plan                 | Calendar (`ical`), Telegram                  | `oepl-meal-plan`       |
+| Shopping list Bring                                                                                         | Shopping list Bring       | `bring`                                      | `oepl-shopping-bring`  |
+| Shopping list Alexa                                                                                         | Shopping list Alexa       | `alexa2`                                     | `oepl-shopping-alexa`  |
+| Notice board                                                                                                | Notice board              | Telegram                                     | `oepl-pinboard`        |
+| Waste and appointments                                                                                      | Waste and appointments    | Calendar (`ical`), `feiertage`, `schoolfree` | `oepl-waste-agenda`    |
+| Weather of the day                                                                                          | Weather of the day        | Weather adapter, optionally `iceroad`        | no script              |
+| Countdown                                                                                                   | Countdown                 | own appointments, optionally `schoolfree`    | `oepl-countdown`       |
+| Solar power                                                                                                 | Solar power               | Inverter, history                            | no script              |
+| Heating by room                                                                                             | Heating by room           | Thermostats, window contacts                 | no script              |
+| Ventilation notice                                                                                          | Ventilation notice        | Humidity sensor                              | no script              |
+| Battery watchdog                                                                                            | Battery watchdog          | `device-watcher`                             | `oepl-battery-watch`   |
+| Device status                                                                                               | Device status             | `device-reminder`                            | `oepl-device-progress` |
+| Grill thermometer                                                                                           | Grill thermometer         | Probe, e.g. via `mqtt`                       | no script              |
+| Server status                                                                                               | Server status             | e.g. `proxmox`                               | no script              |
+| [Notice on the door](/#/docs/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md#beispiele)       | Notice (without template) | Doorbell                                     | `oepl-notice-doorbell` |
+| [Washing machine finished](/#/docs/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md#beispiele) | Notice (without template) | Socket with power measurement                | `oepl-notice-washer`   |
+| [Label image via Telegram](/#/docs/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md#beispiele) | none                      | Telegram                                     | `oepl-telegram-image`  |
 
 The scripts are located in the repository under
 [`docs/examples/scripts/`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/tree/main/docs/examples/scripts):
@@ -41,10 +41,8 @@ The scripts are located in the repository under
 
 ## Before the first example
 
-1. **Upload symbol font.** The new templates use symbols from the second symbol font `oepl-mdi-2.ttf`
-   (cutlery, shopping cart, pushpin and others). For the JSON route it must be present on all APs: upload it in the tab
-   **AP settings** under **Fonts and space**, or in the editor via the notice "Symbol fonts not on
-   all APs". If it is missing, the layout is sent as an image.
+1. **Upload the symbol font.** The new templates use symbols from the second symbol font `oepl-mdi-2.ttf`
+   (cutlery, shopping cart, pushpin and others). For the JSON route, it must be present on all APs: upload it under **Schriften und Platz** in the **AP settings** tab, or in the editor via the notice "Symbol fonts not on all APs". If it is missing, the layout is output as an image.
 2. **Create script.** In the adapter `javascript` (from version 7) create a new script:
    - **JavaScript:** type "JavaScript", paste the content of `<name>.js`.
    - **Blockly:** type "Blockly", in the toolbar select **Import blocks** and paste the content of `<name>.blockly.xml`.
@@ -132,7 +130,7 @@ If the bot replies to `Tafel: ...` with "Ich verstehe ... nicht", that comes fro
 
 **Script:** [`oepl-shopping-bring.js`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-shopping-bring.js), [`oepl-shopping-bring.blockly.xml`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-shopping-bring.blockly.xml), [`oepl-shopping-alexa.js`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-shopping-alexa.js), [`oepl-shopping-alexa.blockly.xml`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-shopping-alexa.blockly.xml)
 
-## Bulletin board
+## Notice board
 
 ![Bulletin board in 296x128, 400x300 and 640x384](../../../de/docs/images/de/examples/pinboard.png)
 
@@ -150,8 +148,7 @@ The script removes control and direction characters and shortens long texts (`te
 
 **Trigger:** On change, **Collection pause** 10 s, **At most per day** 20.
 
-**Script:** [`oepl-pinboard.js`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-pinboard.js),
-[`oepl-pinboard.blockly.xml`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-pinboard.blockly.xml)
+**Script:** [`oepl-pinboard.js`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-pinboard.js), [`oepl-pinboard.blockly.xml`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-pinboard.blockly.xml)
 
 ## Waste and appointments
 
@@ -175,8 +172,7 @@ The script removes control and direction characters and shortens long texts (`te
 
 **Trigger:** On change, **Quiet time** 22:00 to 05:00, **At most per day** 10.
 
-**Script:** [`oepl-waste-agenda.js`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-waste-agenda.js),
-[`oepl-waste-agenda.blockly.xml`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-waste-agenda.blockly.xml)
+**Script:** [`oepl-waste-agenda.js`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-waste-agenda.js), [`oepl-waste-agenda.blockly.xml`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-waste-agenda.blockly.xml)
 
 ## Weather of the day
 
@@ -189,7 +185,7 @@ The script removes control and direction characters and shortens long texts (`te
 **Steps:**
 
 1. Copy the template "Weather of the day".
-2. Set the parameters in the label dialog:
+2. In the label dialog, set the parameters:
    - **max**, **min**: Maximum and minimum temperature (for `daswetter` `Temperature_Max`, `Temperature_Min`)
    - **description**: Description (`symbol_description`)
    - **rain**: Probability of rain in percent (`Rain_Probability`), **rainLimit**: from this value the rain symbol (default 50)
@@ -220,8 +216,7 @@ The rain limit compares numbers. If the weather adapter delivers the probability
 
 **Trigger:** On change, **At most per day** 2.
 
-**Script:** [`oepl-countdown.js`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-countdown.js),
-[`oepl-countdown.blockly.xml`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-countdown.blockly.xml)
+**Script:** [`oepl-countdown.js`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-countdown.js), [`oepl-countdown.blockly.xml`](https://github.com/bimmi-iobroker/ioBroker.openepaperlink/blob/main/docs/examples/scripts/oepl-countdown.blockly.xml)
 
 ## Solar power
 
@@ -357,7 +352,7 @@ The threshold compares numbers. If the sensor delivers the humidity as text, the
 **Steps:**
 
 1. Create the device in `device-reminder` and let it run once. Only after that is there a last runtime; on the first run the remaining time stays `--`.
-2. Create script `oepl-device-progress`. In `CONFIG`:
+2. Create the script `oepl-device-progress`. In `CONFIG`:
    - `device`: the device, for example `device-reminder.0.Washing machine`
    - `labels`: `{ running: 'Läuft', done: 'Fertig', off: 'Aus' }`
    - `doneHours`: how long "Done" stays displayed

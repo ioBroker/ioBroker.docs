@@ -60,7 +60,7 @@ Tipp einfach Hersteller und Modell ein, wie sie auf deinem Stromzähler stehen, 
 Er kennt den Tibber Pulse, Leseköpfe des Smartmeter-Adapters und Shelly 3EM. Bei anderen Zählern wählst du die Spannung selbst aus. Ein Shelly 3EM passt nur, wenn er den ganzen Hausanschluss misst und nicht einen einzelnen Stromkreis.
 
 **Was wird gesendet? (Datenschutz)**
-Der Standort, die Messwerte und – einmal nach jedem Start – Zählermodell, PV-Leistung und Akkukapazität, falls du sie eingetragen hast. Keine Zählernummern, Gerätekennungen, Zählerstände oder IP-Adressen. Die öffentliche Karte zeigt Standorte auf etwa 100 m gerundet. Leerst du später eines dieser Felder, löscht der Adapter den Wert auch auf dem Server.
+Der Standort, die Messwerte und – nach jedem Start und einmal am Tag – Zählermodell, PV-Leistung und Akkukapazität, falls du sie eingetragen hast. Keine Zählernummern, Gerätekennungen, Zählerstände oder IP-Adressen. Die öffentliche Karte zeigt Standorte auf etwa 100 m gerundet. Leerst du später eines dieser Felder, löscht der Adapter den Wert auch auf dem Server.
 Akkukapazität, Ladestand und Netzleistung erscheinen nur dann öffentlich an deinem Punkt auf der Karte, wenn du **Akku- und Netzdaten öffentlich zeigen** einschaltest (Reiter **Für Fortgeschrittene**, standardmäßig aus). Ausschalten blendet auch den bisherigen Verlauf aus.
 
 **Meine Spannung kommt aus einem Skript oder Alias.**
@@ -107,6 +107,11 @@ Fehlermeldungen und Ideen in den [Issues](https://github.com/Schimi1983/ioBroker
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.4.2 (2026-12-27)
+
+- (Schimi1983) Meter model, PV size and battery capacity are sent again once a day and after a rejected measurement. The server deletes them after 72 hours without data; with a PV forecast every measurement was rejected after that until the next restart
+- (Schimi1983) Rounding could put the average slightly outside minimum and maximum, the server rejects such a measurement (only with meters that deliver 3 or more decimals)
+
 ### 0.4.1 (2026-12-24)
 
 - (Schimi1983) A data point typed with a dot at the end no longer makes the instance restart again and again
@@ -131,12 +136,6 @@ Fehlermeldungen und Ideen in den [Issues](https://github.com/Schimi1983/ioBroker
 - (Schimi1983) At least 5 minutes between the first and the second measurement after a start
 - (Schimi1983) "Show values" uses the settings shown in the form, unsaved changes included
 - (Schimi1983) The compiled code is no longer stored in git (`common.nogit`)
-
-### 0.3.6 (2026-12-09)
-
-- (Schimi1983) Errors that escape the regular error handling of the upload timers are logged instead of being left unhandled
-- (Schimi1983) The German manual is registered in io-package.json (`common.docs`) so it also appears on iobroker.net
-- (Schimi1983) Configuration page: the tab bar keeps room for the buttons on small screens (responsive design)
 
 Older changes: CHANGELOG_OLD.md
 

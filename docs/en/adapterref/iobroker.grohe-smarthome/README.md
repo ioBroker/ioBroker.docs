@@ -46,6 +46,11 @@ Ideas and Concept came from the Home-Assistant Integration **ha-grohe_smarthome*
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.11.0 (2026-12-28)
+* (patricknitsch) js-controller 8.0.2 and admin 8.4.0 or newer are required, so that all functions work (system health, "Used in", help for AI agents)
+* (patricknitsch) The development tools were updated (TypeScript 7), no change for users
+* (patricknitsch) The missing channel `auth` above the state `auth.refreshToken` is created, so the system health of admin no longer reports it
+
 ### 0.10.1 (2026-12-18)
 * (patricknitsch) The adapter no longer reads `process.env` (repository checker E5049, compact mode): the one-time warning about `HTTPS_PROXY` without `NODE_USE_ENV_PROXY=1` is removed; the proxy hint stays in the documentation
 
@@ -62,12 +67,6 @@ Ideas and Concept came from the Home-Assistant Integration **ha-grohe_smarthome*
 
 ### 0.8.2 (2026-12-10)
 * (patricknitsch) New state `status.unreachable` (role `indicator.maintenance.unreach`) for vis and iot, the inverse of `status.online` (refers to #148)
-
-### 0.8.1 (2026-12-04)
-* (patricknitsch) Web component: the info dialog uses the width of the dialog (two columns)
-* (patricknitsch) Device Manager and web component: small cards as in the Shelly adapter, every function under its own icon with a small dialog, compact info view
-* (patricknitsch) Agents (MCP, e.g. pi-agent) can ask the adapter for help: it describes its states and controls
-* (patricknitsch) Fix repository checker warnings W5042 and W8905: build script moved to `scripts/`, Dependabot also covers `src-webcomponents/`
 
 **Older entries can be found in CHANGELOG_OLD.md.**
 

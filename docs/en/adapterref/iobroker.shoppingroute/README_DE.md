@@ -5,9 +5,9 @@ chapters: {"pages":{"en/adapterref/iobroker.shoppingroute/README.md":{"title":{"
 
 ![ShoppingRoute](admin/shoppingroute.png)
 
-**Aktuelle Version: 0.6.4 (06.12.2026).**
+**Aktuelle Version: 0.6.5 (27.12.2026).**
 
-**Neu in 0.6.4:** Technische Wartung der Build- und Testwerkzeuge. Das Verhalten der Einkaufslisten bleibt unverändert.
+**Neu in 0.6.5:** Sichere Endprüfung, wenn Amazon nach einem Schreibvorgang die Artikel-ID ersetzt. Nur ein eindeutig zuordenbarer Artikel mit exakt erwartetem Text wird akzeptiert. Mehrdeutige Zuordnungen, falsche Werte und fehlende Artikel lösen weiterhin den Sicherheitsstopp aus. Kompatible Abhängigkeiten und macOS-CI wurden aktualisiert.
 
 **Seit 0.6.3 verfügbar (auch in 0.6.4):** Die Einkaufslistenansicht verwendet frisch bestätigte Alexa-Daten statt veralteter Browser-Entwürfe. Bereits erledigte oder gelöschte Artikel werden nicht wieder eingeblendet; noch gültige manuelle Verschiebungen bleiben erhalten. Zusätzlich bietet ShoppingRoute für Skripte und KI-Agenten den lesenden `help`-Befehl.
 
@@ -177,6 +177,14 @@ Die Optimierung ist optional und abhängig von der eingestellten Mindestartikelz
 ShoppingRoute wird unter der **[MIT-Lizenz](https://github.com/RaviniZib/ioBroker.shoppingroute/blob/main/LICENSE)** veröffentlicht. Frühere bereits veröffentlichte Versionen bleiben unter der jeweils damals gültigen Lizenz.
 
 ## Changelog
+
+### 0.6.5 (27.12.2026)
+- Amazon-Endprüfung bei eindeutig ersetzter Artikel-ID korrigiert. Sicherheitsstopps bei doppelten Namen, falschen Artikelwerten, fehlenden Einträgen und nicht bestätigten Löschungen bleiben erhalten. Drei Regressionstests ergänzt.
+- Kompatible Abhängigkeiten aktualisiert: `@iobroker/testing` 6.3.6, `@iobroker/adapter-core` 3.5.0, `@iobroker/adapter-dev` 2.0.0, Vite 8.4.4 und `@module-federation/vite` 1.26.3.
+- macOS-CI auf den offiziellen `macos-15-intel`-Runner umgestellt, weil GitHub-ARM-Runner teilweise vor Testbeginn abgebrochen wurden. Linux-, Windows- und Node.js-Tests bleiben vollständig erhalten.
+- Kompatibles TypeScript 5.9.x beibehalten; TypeScript 7.1.2 widerspricht derzeit der Peer-Abhängigkeitsgrenze von `@typescript-eslint`.
+- Einkaufslisten, Synchronisationsjournale und bestehende Sicherheitsstopps werden durch das Update weder gelöscht noch eigenmächtig reaktiviert.
+- Transitive Abhängigkeiten aktualisiert: `npm audit --omit=dev` meldet keine Laufzeit-Schwachstellen mehr. Moderate Warnungen in den reinen Entwicklungswerkzeugen `mocha`/`glob`/`minimatch` bleiben bis zu einem kompatiblen Upstream-Fix; `@iobroker/testing` wird nicht zwangsweise zurückgestuft.
 
 ### 0.6.4 (06.12.2026)
 - Wartungsversion: Vite auf 8.4.0 und `@module-federation/vite` auf 1.25.1 aktualisiert.

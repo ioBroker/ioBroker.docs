@@ -1,10 +1,10 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.google-spreadsheet/README.md":{"title":{"en":"ioBroker.google-spreadsheet"},"content":"en/adapterref/iobroker.google-spreadsheet/README.md"},"en/adapterref/iobroker.google-spreadsheet/docs/sendTo-API.md":{"title":{"en":"sendTo API for ioBroker.google-spreadsheet"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/sendTo-API.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/append.md":{"title":{"en":"Append"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/append.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-rows.md":{"title":{"en":"Delete Rows"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-rows.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/create-sheet.md":{"title":{"en":"Create Sheet"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/create-sheet.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-sheet.md":{"title":{"en":"Delete Sheet"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-sheet.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-sheets.md":{"title":{"en":"Delete multiple sheets"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-sheets.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/duplicate-sheet.md":{"title":{"en":"Duplicate Sheet"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/duplicate-sheet.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/get-last-row.md":{"title":{"en":"Get Last Row"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/get-last-row.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/read-cell.md":{"title":{"en":"Read Cell"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/read-cell.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/read-range.md":{"title":{"en":"Read Range"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/read-range.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/write-cell.md":{"title":{"en":"Write Cell"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/write-cell.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/write-cells.md":{"title":{"en":"Write multiple cells"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/write-cells.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/write-range.md":{"title":{"en":"Write Range"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/write-range.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/clear-range.md":{"title":{"en":"Clear Range"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/clear-range.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/set-cell-format.md":{"title":{"en":"Set Cell Format"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/set-cell-format.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/create-chart.md":{"title":{"en":"Create Chart"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/create-chart.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/update-chart.md":{"title":{"en":"Update Chart"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/update-chart.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/upload.md":{"title":{"en":"Upload"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/upload.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/help.md":{"title":{"en":"Help"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/help.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.google-spreadsheet/README.md":{"title":{"en":"ioBroker.google-spreadsheet"},"content":"en/adapterref/iobroker.google-spreadsheet/README.md"},"en/adapterref/iobroker.google-spreadsheet/docs/sendTo-API.md":{"title":{"en":"sendTo API for ioBroker.google-spreadsheet"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/sendTo-API.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/append.md":{"title":{"en":"Append"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/append.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-rows.md":{"title":{"en":"Delete Rows"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-rows.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/create-sheet.md":{"title":{"en":"Create Sheet"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/create-sheet.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-sheet.md":{"title":{"en":"Delete Sheet"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-sheet.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-sheets.md":{"title":{"en":"Delete multiple sheets"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/delete-sheets.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/duplicate-sheet.md":{"title":{"en":"Duplicate Sheet"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/duplicate-sheet.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/get-last-row.md":{"title":{"en":"Get Last Row"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/get-last-row.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/read-cell.md":{"title":{"en":"Read Cell"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/read-cell.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/read-range.md":{"title":{"en":"Read Range"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/read-range.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/write-cell.md":{"title":{"en":"Write Cell"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/write-cell.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/write-cells.md":{"title":{"en":"Write multiple cells"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/write-cells.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/write-range.md":{"title":{"en":"Write Range"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/write-range.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/clear-range.md":{"title":{"en":"Clear Range"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/clear-range.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/set-cell-format.md":{"title":{"en":"Set Cell Format"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/set-cell-format.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/create-chart.md":{"title":{"en":"Create Chart"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/create-chart.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/update-chart.md":{"title":{"en":"Update Chart"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/update-chart.md"},"en/adapterref/iobroker.google-spreadsheet/docs/features/help.md":{"title":{"en":"Help"},"content":"en/adapterref/iobroker.google-spreadsheet/docs/features/help.md"}}}
 translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.google-spreadsheet/README.md
 title: ioBroker.google-spreadsheet
-hash: sy/34YlF3Vu4GUCzoEtl3Cr5sR1ZQ7lH5czBt+5iPIw=
+hash: 7x3yvPFKOlyCVFBjHueeT8IgyasG4KstgcDOaWdz5e4=
 ---
 ![Логотип](../../../en/adapterref/iobroker.google-spreadsheet/admin/google-spreadsheet.png)
 
@@ -12,10 +12,10 @@ hash: sy/34YlF3Vu4GUCzoEtl3Cr5sR1ZQ7lH5czBt+5iPIw=
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.google-spreadsheet.svg)
 ![Размер репозитория GitHub](https://img.shields.io/github/repo-size/ThomasPohl/ioBroker.google-spreadsheet)
 ![Активность коммитов на GitHub](https://img.shields.io/github/commit-activity/m/ThomasPohl/ioBroker.google-spreadsheet)
-![Коммиты на GitHub с момента последнего релиза (по дате)](https://img.shields.io/github/commits-since/ThomasPohl/ioBroker.google-spreadsheet/latest)
-![Последний коммит на GitHub](https://img.shields.io/github/last-commit/ThomasPohl/ioBroker.google-spreadsheet)
-![Issues на GitHub](https://img.shields.io/github/issues/ThomasPohl/ioBroker.google-spreadsheet)
-![Версия NPM](https://img.shields.io/npm/v/iobroker.google-spreadsheet.svg)
+![Коммиты GitHub с момента последнего релиза (по дате)](https://img.shields.io/github/commits-since/ThomasPohl/ioBroker.google-spreadsheet/latest)
+![GitHub last commit](https://img.shields.io/github/last-commit/ThomasPohl/ioBroker.google-spreadsheet)
+![GitHub issues](https://img.shields.io/github/issues/ThomasPohl/ioBroker.google-spreadsheet)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.google-spreadsheet.svg)
 ![Текущая версия в стабильном репозитории](https://iobroker.live/badges/google-spreadsheet-stable.svg)
 ![Количество установок](https://iobroker.live/badges/google-spreadsheet-installed.svg)
 ![Тестирование и выпуск](https://github.com/ThomasPohl/ioBroker.google-spreadsheet/actions/workflows/test-and-release.yml/badge.svg)
@@ -27,9 +27,9 @@ hash: sy/34YlF3Vu4GUCzoEtl3Cr5sR1ZQ7lH5czBt+5iPIw=
 </br>
 **Tests:** </br>
 
-## адаптер Google Таблиц для ioBroker
+## Адаптер Google Sheets для ioBroker
 
-Этот адаптер можно использовать для автоматического взаимодействия с Google Табличками.
+Этот адаптер можно использовать для автоматического взаимодействия с Google Sheets.
 
 ## API
 
@@ -53,7 +53,6 @@ hash: sy/34YlF3Vu4GUCzoEtl3Cr5sR1ZQ7lH5czBt+5iPIw=
 - [Задать формат ячейки](/#/docs/adapterref/iobroker.google-spreadsheet/docs/features/set-cell-format.md)
 - [Создать диаграмму](/#/docs/adapterref/iobroker.google-spreadsheet/docs/features/create-chart.md)
 - [Обновить диаграмму](/#/docs/adapterref/iobroker.google-spreadsheet/docs/features/update-chart.md)
-- [Загрузка файла в Google Drive](/#/docs/adapterref/iobroker.google-spreadsheet/docs/features/upload.md)
 - [Справка для ИИ-агентов и авторов скриптов](/#/docs/adapterref/iobroker.google-spreadsheet/docs/features/help.md)
 
 ## Использование
@@ -125,7 +124,7 @@ https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/edit
 
 ### Сообщения для скриптов и агентов искусственного интеллекта.
 
-`sendTo('google-spreadsheet.0', 'help', {})` отвечает на `{ help, commands }`: `help` описывает команды с их параметрами и результатами на английском языке для ИИ-агентов (например, ioBroker.pi-agent) и авторов скриптов; `commands` перечисляет все команды с `write` (`true`, если команда изменяет таблицу или Google Drive). См. [Справку](/#/docs/adapterref/iobroker.google-spreadsheet/docs/features/help.md).
+Раздел `sendTo('google-spreadsheet.0', 'help', {})` отвечает на вопрос `{ help, commands }`: `help` описывает команды с их параметрами и результатами на английском языке для ИИ-агентов (например, ioBroker.pi-agent) и авторов скриптов; `commands` перечисляет каждую команду с `write` (`true`, если она изменяет таблицу). См. [Справку](/#/docs/adapterref/iobroker.google-spreadsheet/docs/features/help.md).
 
 ### Blockly
 
@@ -147,8 +146,16 @@ https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/edit
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
+- (Thomas Pohl) Transient Google errors (429, 500, 502, 503, 504) are retried with exponential backoff; calls with callback wait only briefly, calls without callback retry for longer (#617)
+- (Thomas Pohl) Error messages contain hints for common problems (403, 404, 429, invalid range); errors carry an additional `code` field
 -->
 ### **WORK IN PROGRESS**
+- (Thomas Pohl) Requests to the Google API have a timeout of 30 seconds
+- (Thomas Pohl) Removed the `upload` message (Google Drive); this is covered by the new google-drive adapter
+- (Thomas Pohl) Fixed a startup error if no spreadsheets are configured
+- (Thomas Pohl) Added missing translations and removed unused translation keys
+
+### 1.2.0 (2026-12-19)
 - (Thomas Pohl) Fixed Blockly blocks "delete rows" and "delete sheets", which were rejected by the adapter
 - (Thomas Pohl) Fixed Blockly block "create sheet" with a variable or expression as sheet name
 - (Thomas Pohl) Fixed writeCells with the deprecated fields sheetName/data
@@ -156,6 +163,7 @@ https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/edit
 - (Thomas Pohl) getLastRow returns 0 for an empty sheet instead of 'Message received'
 - (Thomas Pohl) Documentation updated to match the actual parameters and results
 - (Thomas Pohl) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
+
 ### 1.1.0 (2026-09-28)
 - (Thomas Pohl) Adapter requires node.js >= 22 now
 - (Thomas Pohl) Added getLastRow feature to retrieve the last non-empty row
@@ -176,10 +184,6 @@ https://docs.google.com/spreadsheets/d/SPREADSHEET_ID/edit
 - (Thomas Pohl) Add write cells functionality (write multiple cells in one call)
 - (Thomas Pohl) Added blockly block for writeCells
 
-### 0.5.0
-* (Thomas Pohl) Minimum node.js version is now 20
-* (Thomas Pohl) Display connection state
-
 ## License
 
 Copyright (c) 2024-2026 Thomas Pohl <post@thomaspohl.net>
@@ -195,3 +199,5 @@ distributed under the License is distributed on an "AS IS" BASIS,
 WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
+
+The full license text is available in the [LICENSE](https://github.com/ThomasPohl/ioBroker.google-spreadsheet/blob/main/LICENSE) file.

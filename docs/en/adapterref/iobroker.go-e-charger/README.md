@@ -335,6 +335,7 @@ If you enjoyed this project – or are just feeling generous – consider buying
 -->
 ### **WORK IN PROGRESS**
 
+- (HombachC) fixed the role of the read-only state `Wallbox_<n>.Power.ChargeCurrent` from `level.current` to `value.current`; existing states are corrected once at startup
 - (HombachC) run adapter tests on Ubuntu and Windows only (removed macOS from the GitHub Actions test matrix)
 - (typhosj) ChargeManager: optional learned charging power (off by default). It learns the power the connected vehicle draws at each charging current and picks the current by that power instead of 230 V per phase, for vehicles with a low power factor at low current - a Renault Zoe held at 8 A drew 4.1 kW instead of 5.5 kW while the rest of the surplus went to the grid (#931)
 

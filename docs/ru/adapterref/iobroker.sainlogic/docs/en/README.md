@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.sainlogic/docs/en/README.md
 title: Руководство: поля и очистка
-hash: SbZ6q4v8E9pRNeL1G00p15jRPBBz8b5HHi3eQC+XZNA=
+hash: ciImMGVope03sOxN8qwCk0UWbRHFdYY/ofvNhyxl5kU=
 ---
 # Руководство: поля и очистка
 
@@ -185,7 +185,7 @@ hash: SbZ6q4v8E9pRNeL1G00p15jRPBBz8b5HHi3eQC+XZNA=
 
 Оставьте режим полей **Create all known fields**. Отключите ненужные поля в обзоре и сохраните. По желанию удалите их потом на вкладке «Cleanup».
 
-Примечание: `weather.current.windheading` (направление компаса) вычисляется из `winddir`. Отключение `winddir` также останавливает направление компаса.
+Примечание: `weather.current.windheading` (направление компаса) вычисляется на основе `winddir`. Отключение `winddir` также останавливает определение направления компаса. Аналогичным образом `weather.current.raining` вычисляется на основе скоростей дождя `rain` и `rain_piezo`.
 
 ### Не создавать значения батареи и сигнала
 

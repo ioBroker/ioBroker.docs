@@ -123,6 +123,11 @@ You can execute one of the following actions:
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### **WORK IN PROGRESS**
+- (copilot) Adapter requires js-controller >= 7.2.5 now
+- (copilot) Adapter requires admin >= 8.3.5 now
+
 ### 3.2.0 (2026-12-05)
 - (@GermanBluefox) The port of Kodi (`native.port`) is no longer listed by js-controller 8 as a port used by the instance (`common.declareUsedResources: false`)
 - (@GermanBluefox) The link to the Kodi web interface in admin is defined in the current format (`common.localLinks`), the outdated `common.localLink` failed the package check
@@ -150,7 +155,7 @@ You can execute one of the following actions:
 ## License
 The MIT License (MIT)
 
-Copyright (c) 2024-2026 iobroker-community-adapters <iobroker-community-adapters@gmx.de>
+Copyright (c) 2024-2026 iobroker-community-adapters <iobroker-community-adapters@gmx.de>  
 Copyright (c) 2020-2023 ioBroker Community and instalator <vvvalt@mail.ru>
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

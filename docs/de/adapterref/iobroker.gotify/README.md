@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.gotify/README.md
 title: ioBroker.gotify
-hash: IIq3l3vSQ4WtEBVfd4Ov305/252bjxNpimeuvBt7hu8=
+hash: BfAeVBmYHRfnXXEeglEcEt9WZGtqeFWg5ILiXpPnScw=
 ---
 ![Logo](../../../en/adapterref/iobroker.gotify/admin/gotify.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.gotify.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.gotify.svg)
-![Anzahl der Installationen (aktuellste)](https://iobroker.live/badges/gotify-installed.svg)
-![Anzahl der Installationen (stable)](https://iobroker.live/badges/gotify-stable.svg)
+![Anzahl der Installationen (neueste)](https://iobroker.live/badges/gotify-installed.svg)
+![Anzahl der Installationen (stabil)](https://iobroker.live/badges/gotify-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.gotify.png?downloads=true)
-![Testen und Release](https://github.com/ThomasPohl/ioBroker.gotify/actions/workflows/test-and-release.yml/badge.svg)
+![Testen und Veröffentlichen](https://github.com/ThomasPohl/ioBroker.gotify/actions/workflows/test-and-release.yml/badge.svg)
 
 # ioBroker.gotify
 
@@ -115,7 +115,7 @@ Der Adapter unterstützt den Benachrichtigungsmanager von ioBroker. Wählen Sie 
 
 | Zustand            | Beschreibung                                                                                                           |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------- |
-| `info.connection`  | `true`, wenn der Gotify-Server beim Start oder beim letzten gesendeten Nachricht erreichbar war                        |
+| `info.connection`  | `true` ob der Gotify-Server beim Start bzw. zum Zeitpunkt des Versands der letzten Nachricht erreichbar war            |
 | `info.lastSuccess` | Zeitstempel der zuletzt erfolgreich gesendeten Nachricht                                                               |
 | `info.lastError`   | Grund des letzten Fehlers, z. B. `HTTP 401` (falscher Token) oder `ECONNREFUSED`; nach einem erfolgreichen Senden leer |
 
@@ -134,8 +134,14 @@ Wenn der ioBroker-Adapter eine Benachrichtigung senden möchte, schickt er eine 
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-
 ### **WORK IN PROGRESS**
+
+- (Thomas Pohl) The token is no longer encrypted again on every start on systems with an old system secret
+- (Thomas Pohl) Notification-manager messages use the priority of their severity instead of always 4
+- (Thomas Pohl) A message only counts as sent if Gotify confirms it, and the token is not sent to other hosts by redirects
+- (Thomas Pohl) Numbers and booleans are accepted as message and title
+
+### 0.7.0 (2026-12-19)
 
 - (Thomas Pohl) Blockly now sends the priority "minimum" (0) instead of falling back to the application default
 - (Thomas Pohl) Notification-manager messages no longer contain leading whitespace
@@ -164,14 +170,9 @@ Wenn der ioBroker-Adapter eine Benachrichtigung senden möchte, schickt er eine 
 - (Thomas Pohl) Support for notification-manager was added
 - (Thomas Pohl) Blockly can now send messages with priority 10
 
-### 0.3.0
-
-- (Thomas Pohl) The token is stored now encrypted
-- (Thomas Pohl) node.js 22 is supported
-
 ## License
 
-Licensed under the [Apache License, Version 2.0 (the "License")](https://github.com/ThomasPohl/ioBroker.gotify/blob/master/LICENSE);
+Licensed under the [Apache License, Version 2.0 (the "License")](https://github.com/ThomasPohl/ioBroker.gotify/blob/main/LICENSE);
 you may not use this file except in compliance with the License.
 You may obtain a copy of the License at
 

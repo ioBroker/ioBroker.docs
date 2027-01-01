@@ -47,6 +47,7 @@ The Web UI login with a Proxmox account is deliberately not supported: it needs 
 | Full status refresh | Interval for reading all targets (minutes, default 60). After a job has finished the status is refreshed immediately. |
 | Job poll interval | How often the job list is checked: when idle (default 30 s) and while a job is running (default 2 s) |
 | Excluded from "update all" | VMs/CTs that the collective update buttons skip (e.g. the ioBroker container itself). They can still be updated individually. The list is loaded from the running instance. |
+| Include hosts in collective updates | Proxmox hosts with pending updates are updated by the collective buttons as well – always last, after all VMs/CTs. No automatic reboot. Off by default. |
 | Collective updates include | **Only running VMs/CTs** (default) or **all VMs/CTs**. "All" only works if updating stopped guests is enabled in Ultimate Updater as well (`STOPPED_CONTAINER` / `STOPPED_VM` in its `update.conf`): it then starts them for the update and shuts them down again. Otherwise Ultimate Updater skips them and their jobs fail. |
 | Allow reboot buttons | Creates a `reboot` button for hosts/VMs/CTs that need a reboot. Off by default. |
 | Delete targets that no longer exist | Removes the states of hosts/VMs/CTs that Ultimate Updater no longer reports (e.g. deleted in Proxmox). On by default; if off, they are kept. |
@@ -74,8 +75,8 @@ The Web UI login with a Proxmox account is deliberately not supported: it needs 
 | `targets.<…>.checkNow` | Check this host/VM/CT (no update) |
 | `targets.<…>.updateNow` | Update this host/VM/CT (hosts via node update, guests are not touched) |
 | `checkAll` | Check all targets including hosts |
-| `updateAllVmsCts` | Update all VMs/CTs that show pending updates (press `checkAll` first for fresh numbers); hosts and excluded targets skipped |
-| `updateSecurityOnly` | **Full** update of the VMs/CTs that have pending security updates, hosts and excluded targets skipped. Ultimate Updater has no security-only update, so all pending updates of these targets are installed. |
+| `updateAllVmsCts` | Update all VMs/CTs that show pending updates (press `checkAll` first for fresh numbers); excluded targets skipped, hosts only with the setting "Include hosts" (then last) |
+| `updateSecurityOnly` | **Full** update of the VMs/CTs that have pending security updates, excluded targets skipped, hosts only with the setting "Include hosts" (then last). Ultimate Updater has no security-only update, so all pending updates of these targets are installed. |
 | `bulk.stop` | Stop a running collective update after the current target |
 | `targets.<…>.reboot` | Reboot this host/VM/CT – only exists if reboot buttons are allowed and the target needs a reboot |
 | `jobs.<unit>.cancel` | Cancel this job – only exists while the job is running |
@@ -126,6 +127,10 @@ The adapter uses the documented, versioned integration API v1 of Ultimate Update
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (ipod86) New setting: include Proxmox hosts in collective updates (last, off by default)
+
 ### 0.2.3 (2026-12-02)
 * (ipod86) fix: shut down VMs/CTs (not checked, so without update numbers) follow the setting for shut down VMs/CTs again in collective updates; 0.2.2 was not published
 

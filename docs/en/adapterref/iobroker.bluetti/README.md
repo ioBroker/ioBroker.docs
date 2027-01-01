@@ -144,6 +144,8 @@ Architecture and research notes:
 - [BLUETTI Home Assistant API notes](/#/docs/adapterref/iobroker.bluetti/docs/research/bluetti-ha-api-notes.md) — source-backed upstream OAuth, token, device and telemetry findings.
 - [Auth, token and device-selection flow](/#/docs/adapterref/iobroker.bluetti/docs/auth-flow.md) — the OAuth/token/device architecture, with the current implementation status noted at the top.
 
+If you find this adapter useful, you can support its development through [GitHub Sponsors](https://github.com/sponsors/Percy2Live).
+
 ## Changelog
 
 <!-- markdownlint-disable-next-line MD024 -->

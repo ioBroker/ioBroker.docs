@@ -35,7 +35,6 @@ Entfernen auch die Dateien löschen_ es sagt.
 | rqbit                          | HTTP-API, Port 3030                                   | Benutzer und Passwort nur, wenn rqbit mit `RQBIT_HTTP_BASIC_AUTH_USERPASS` läuft; rqbit antwortet nur auf 127.0.0.1, außer es startet mit `--http-api-listen-addr 0.0.0.0:3030` (das Docker-Image tut es) |
 | rTorrent                       | XML-RPC über einen Webserver, Port 8080, Pfad `/RPC2` | die Adresse des Webservers vor rTorrent (nginx, lighttpd, das ruTorrent-Image) und seine HTTP-Anmeldung, falls er eine verlangt                                                                           |
 | Tribler                        | REST-API, Port 20100                                  | den API-Schlüssel; einen festen Port (`CORE_API_PORT` oder `api.http_port` in Triblers `configuration.json`) und `api.http_host` 0.0.0.0, wenn ioBroker auf einem anderen Rechner läuft                   |
-| Flood                          | REST-API, Port 3000                                   | den Benutzer, mit dem du dich bei Flood anmeldest — nicht die Anmeldung des Torrent-Programms dahinter; keinen, wenn Flood mit `--auth none` läuft                                                        |
 | Vuze                           | Plugin Web Remote, Port 9091                          | Benutzer und Passwort des Plugins — wie installiert der Benutzer `vuze` und der Zugangscode des Pairings                                                                                                  |
 | µTorrent                       | Weboberfläche, Port 8080 (µTorrent Server)            | Benutzer und Passwort des Web-Zugriffs (Einstellungen → Erweitert → Web-Zugriff); den ioBroker-Rechner in der Liste erlaubter IPs, falls es eine gibt                                                     |
 | Hadouken                       | JSON-RPC, Port 7070, Pfad `/api`                      | Benutzer und Passwort aus `http.auth.basic` in `hadouken.json` — admin und admin, wenn keine gesetzt sind                                                                                                 |
@@ -131,12 +130,12 @@ gehören nicht dazu — die regeln die Einstellungen unter _Löschen von Datenpu
 Ein Download, den sein Programm nicht so entfernen kann, wie der Schalter sagt, hat kein `remove` — er bekommt es
 zurück, sobald das Entfernen wieder geht, etwa wenn er fertig ist oder der Schalter umgestellt wurde:
 
-| Programm                | Was es nicht kann                                                                                         |
-| ----------------------- | --------------------------------------------------------------------------------------------------------- |
-| aria2, pyLoad, rTorrent | Dateien löschen — ihre Karten haben keinen Schalter                                                       |
-| SABnzbd                 | die Dateien eines fertigen Downloads löschen; einen Download entfernen, während es ihn nachbearbeitet     |
-| NZBGet                  | die Dateien eines fertigen Downloads löschen; die Dateien eines fehlgeschlagenen oder gelöschten behalten |
-| Download Station        | die Dateien eines fertigen Downloads löschen; behalten, was ein unfertiger geladen hat                    |
+| Programm                | Was es nicht kann                                                                                                                         |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| aria2, pyLoad, rTorrent | Dateien löschen — ihre Karten haben keinen Schalter                                                                                       |
+| SABnzbd                 | die Dateien eines fertigen Downloads löschen; einen Download entfernen, während es ihn nachbearbeitet                                     |
+| NZBGet                  | die Dateien eines fertigen Downloads löschen; die Dateien jedes anderen behalten; einen Download entfernen, während es ihn nachbearbeitet |
+| Download Station        | die Dateien eines fertigen Downloads löschen; behalten, was ein unfertiger geladen hat                                                    |
 
 ## Löschen von Datenpunkten
 
@@ -193,6 +192,7 @@ Die Fehlermeldung über Sentry ist ab Werk aktiv; was sie sendet und wie man sie
 - Changed: while a program is paused, a download added, resumed or started in it waits until the pause ends, in every program
 - Changed: the error of a download is filled only when it failed, with Unknown when the program names no reason; tracker messages of a running torrent no longer show
 - Changed: time left shows only while a download loads, the finish time only once it is finished, and the ratio stays empty while nothing is loaded, in every program
+- Changed: Flood is no longer supported because it loads nothing itself; its datapoints are removed — add the program behind it (rTorrent, qBittorrent, Transmission or Deluge) instead
 - Changed: the deletion options also cover a datapoint another adapter such as telegram uses, and the log names each datapoint they keep
 - Fixed: a program whose move to its new object ID is interrupted or refused keeps its datapoints and recordings; the next start completes the move
 - Fixed: a password or API key typed into a program's dialog no longer appears in the log
@@ -201,13 +201,18 @@ Die Fehlermeldung über Sentry ist ab Werk aktiv; was sie sendet und wie man sie
 - Fixed: a link added during a pause no longer keeps loading when the program was briefly unreachable
 - Fixed: an rqbit 9 torrent paused during its check no longer ends the pause and shows as paused
 - Fixed: with rqbit 8, adding a link whose files are already there during a pause no longer fails; it is paused after its check
-- Fixed: Flood shows the infinite ratio of Deluge and qBittorrent instead of none
 - Fixed: the log line of pause all names a program that refused apart from one that was not reachable
 - Fixed: a script testing a connection gets the error as its answer when the test itself fails
 - Fixed: pausing a download that already stands or resuming one that already runs is no longer an error with some programs
+- Fixed: a status of a program that the adapter does not know shows as queued in every program instead of a guessed one
+- Fixed: fetching an NZB or resolving links shows as checking in every program, a hash check or decryption after the download as post-processing
+- Fixed: the speed of a program no longer counts the last rate of a paused or finished download
 - Fixed: a download forced in NZBGet during its pause shows as downloading instead of paused
+- Fixed: a download removed before it finished no longer stays among the stopped downloads of aria2 or in the history of NZBGet
 - Fixed: NZBGet sizes no longer count repair files it holds back, and rTorrent labels set in ruTorrent show with their spaces and special characters
 - Fixed: after a start or once a program is switched on, the last finished download in the summary is the newest of all programs, not the one of the program that answered last
+- Fixed: the dialog of a program reached through My.JDownloader no longer shows "Advanced settings", which did nothing there
+- Fixed: an adapter stopped while it is still starting no longer stays shown as connected
 
 ### 0.5.0 (2026-11-19) — stable
 

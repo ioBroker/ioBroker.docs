@@ -3,12 +3,12 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.wireless-mbus/README.md
 title: ioBroker.wireless-mbus
-hash: UTUPF4VCGlqBEEFT8DU2lu8fukM4O0YAx5zCw7Mi7kE=
+hash: SmBDwMXTABLpAQhd/wrWpeE6iGM2yiNc5Bc58vOIGc8=
 ---
 ![Логотип](../../../en/adapterref/iobroker.wireless-mbus/admin/wireless-mbus.png)
 
-![количество установленных](https://iobroker.live/badges/wireless-mbus-installed.svg)
-![стабильная версия](https://iobroker.live/badges/wireless-mbus-stable.svg)
+![installed-count](https://iobroker.live/badges/wireless-mbus-installed.svg)
+![stable-version](https://iobroker.live/badges/wireless-mbus-stable.svg)
 
 # ioBroker.wireless-mbus
 
@@ -98,21 +98,23 @@ sudo bash -c "echo \$'ACTION==\"add\", ATTRS{idVendor}==\"10c4\", ATTRS{idProduc
 }
 ```
 
-| ключ                  | что это делает                                                                                                       |
-| --------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| `byte`                | где значение в двоичном файле начинается с нуля (обязательно)                                                        |
-| `bytes`               | сколько это байтов (по умолчанию 1)                                                                                  |
-| `bit` /`bits`         | один бит или включающий диапазон, например `[0, 1]` этого байта                                                       |
+| ключ                  | что это делает                                                                                                        |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `byte`                | где значение в двоичном файле начинается с нуля (обязательно)                                                         |
+| `bytes`               | сколько это байтов (по умолчанию 1)                                                                                   |
+| `bit` / `bits`        | один бит или включающий диапазон, например `[0, 1]` этого байта                                                       |
 | `description`         | Значение параметра становится названием штата (обязательно, если не указано иное). `flags` (дано)                     |
 | `flags`               | одно имя на каждый бит байта. `null` Чтобы ненадолго пропустить этот момент — каждое имя становится отдельным штатом. |
-| `values`              | имена для чисел, которые может содержать поле, в виде списка или объекта, например `{ "4": "Water" }`                |
-| `unit`                | единица государства                                                                                                  |
+| `values`              | имена для чисел, которые может содержать поле, в виде списка или объекта, например `{ "4": "Water" }`                 |
+| `unit`                | единица государства                                                                                                   |
 | `legacyName`          | тот `VIF_…` часть идентификатора штата, см. ниже.                                                                     |
-| `storageNo`, `tariff` | отменяют то, что указано в записи, из которой они пришли.                                                            |
+| `storageNo`, `tariff` | отменяют то, что указано в записи, из которой они пришли.                                                             |
 
 Приведенная выше таблица представляет собой сводку. Каждое поле, которое может содержать описание, и то, как каждое из них влияет на значение, документировано в самом парсере: [wireless-mbus-parser, "Описание объекта вместо его декодирования"](https://github.com/lvogt/wireless-mbus-parser#describing-a-blob-instead-of-decoding-it)
 
-- Та же ссылка находится под редактором во вкладке. **«Вставить пример»** вставляет в редактор описание несуществующего счетчика, содержащее по одному полю каждого типа. Это самый быстрый способ начать: заменить его. `XXX` с кодом производителя вашего счетчика.
+- Та же ссылка находится под редактором на вкладке.
+
+**Загрузить встроенные описания** помещает в редактор описания, которые поставляется вместе с парсером, чтобы их можно было просмотреть, изменить или дополнить, например, чтобы добавить значение, которое парсер пока не декодирует, или использовать описание как шаблон для другого счетчика. Производитель, для которого описание уже есть в редакторе, не затрагивается. Загружать описания только для того, чтобы счетчик декодировался, не нужно: парсер использует собственное описание, пока никакое не настроено. Загруженное описание является копией, поэтому оно не изменится при выходе новой версии парсера, которая улучшит оригинал. Чтобы вернуться к оригиналу, удалите описание из редактора.
 
 Если производитель использует несколько типов данных, опишите каждый из них в виде схемы с указанием типов устройств и VIF-кода, к которому он относится — первый соответствующий код декодирует данные:
 
@@ -163,6 +165,14 @@ sudo bash -c "echo \$'ACTION==\"add\", ATTRS{idVendor}==\"10c4\", ATTRS{idProduc
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (ChL) Update wireless-mbus-parser to 1.7.0
+* (ChL) The "Manufacturer specific data" tab loads the descriptions the parser ships into the editor, instead of an example of a meter that does not exist
+* (@GermanBluefox) The used serial port is reported to js-controller 8, which warns when a serial port is used twice
+
+### 0.14.1 (2026-10-21)
+* (ChL) Fix the CUL receiver leaving the LQI at the end of every telegram: culfw appends the LQI and the RSSI, but only the RSSI was taken off. Telegrams of frame type B then failed with "Telegram data is too short!" and the meter was blocked after 10 of them (#325)
+
+### 0.14.0 (2026-09-26)
 * (ChL) Every data state remembers the data record it was created for, and a value of a different record at the same position of a telegram is skipped instead of being written to it
 * (ChL) Name, unit and role of the data states follow the decoded telegram as long as nobody changed them; names you gave a state and states of earlier versions stay as they are, and the new option "Overwrite name, unit and role of the data states" sets them all back
 * (ChL) Fix the states of data records that a device did not have in its first telegram after a start of the adapter: they were written without being created
@@ -182,17 +192,6 @@ sudo bash -c "echo \$'ACTION==\"add\", ATTRS{idVendor}==\"10c4\", ATTRS{idProduc
 
 ### 0.12.3 (2026-09-07)
 * (ChL) Fix the CUL initialisation on the receivers that lose the first byte written after the line has been idle: every command is now sent with a separator in front of it, which is what gets lost instead of the command letter, and setting the mode waits for its confirmation rather than failing on a line that crossed it (#312)
-
-### 0.12.2 (2026-09-05)
-* (ChL) Add an option to only handle devices that already have an object tree, so that no new devices are created and no telegram of a device without one is reported
-* (ChL) Remember the record layout of a device, so that its compact telegrams are decoded right after a restart of the adapter
-* (ChL) Update wireless-mbus-parser to 1.3.1, which fixes the date of the current reading of a Techem meter - it used to be stamped with the year it was decoded in rather than with the year of the meter
-* (ChL) Report at the log level the message deserves: a receiver that stays away no longer writes an error with every attempt, what the hardware says about itself is a warning, and the noise of the air is debug
-
-### 0.12.1 (2026-09-05)
-* (ChL) Fix Techem and Diehl (PRIOS) meters, which 0.12.0 decoded wrongly or not at all - the states it wrote for them carry wrong names and values and can be deleted
-* (ChL) Fix the adapter stopping instead of blocking a device whose telegrams keep failing to decode
-* (ChL) A 64 bit measured value with a scaling factor is a number now, like every other measured value
 
 ## License
 

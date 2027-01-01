@@ -322,6 +322,27 @@ guide exists in [English](/#/docs/adapterref/iobroker.faikout/docs/en/README.md)
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 1.4.0 (2026-12-26)
+- Fixed: while heating, **defrosting** was reported by mistake whenever the compressor started again after a pause
+  (`efficiency.defrosting`, `defrost.*`). The estimate now needs a refrigerant temperature at the indoor unit
+  (`liquid`) of −10 °C or below; start and duration count back to the moment it fell below 0 °C, and the cycle ends
+  above 0 °C. A coil that is merely still cold is shown as the new state `preheating` in `efficiency.state` (no heat,
+  no COP). Cooling and the reports of the module are unchanged. (#27)
+- New: **ATXM-A** (20, 25, 35, 50) in the model list. For ATXM-A and FTXM-A the **fan speeds per level** come from
+  the Daikin data book: the airflow – and with it the COP – is right from the start, on “auto” too, and no longer
+  depends on learned speeds. (#28)
+- New: **validity of your own sensor values** adjustable per room – temperature (default 15 min) and humidity (default
+  30 min), 5 to 240 min, for sensors that rarely report. (#29)
+- New: the interval **“Readjust at the earliest every … minutes”** can be changed without a restart via the writable
+  data point `regulation.sensors.correctionInterval` and starts at 1 minute (default stays 30). Whatever was changed
+  last applies, data point or setting. (#29)
+- Changed: the **sensor correction** now also works when the unit permanently measures off its own setpoint: if the
+  room stays off the target for 30 minutes and does not get closer by itself, the setpoint moves one step, then waits
+  for the interval. Deviation and duration are adjustable, the limit of ±3 °C stays, and it pauses while a stove or the
+  sun heats the room. Units that reach their own setpoint are corrected as before. (#29)
+- New: a **status line** says in plain words what the sensor correction is doing and what comes next – on the unit card,
+  in the tab “Rooms & schedules” and in `regulation.sensors.correctionStatus`. (#29)
+
 ### 1.3.1 (2026-12-22)
 - Compressor speed with newer module firmware (#26): the module reports it as `compfreq` instead of
   `comp` (Hz by default, rpm with `ha.comprpm`). The adapter now recognises the unit, converts the value and continues

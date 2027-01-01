@@ -3,17 +3,17 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.unifi-protect/README.md
 title: ioBroker.unifi-protect
-hash: oh5dPT1x2Ls7O+MnqaFTf50Hs3KGjuP2p6auNGulM/Q=
+hash: j/TxjLDg/8LQj4GF4qJ2Ki1uO/6+rPA7PcznWTztvJk=
 ---
 ![Логотип](../../../en/adapterref/iobroker.unifi-protect/admin/unifi-protect.png)
 
-![Версия NPM](http://img.shields.io/npm/v/iobroker.unifi-protect.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.unifi-protect.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.unifi-protect.svg)
-![Количество установок (последние)](http://iobroker.live/badges/unifi-protect-installed.svg)
-![Количество установок (стабильных)](http://iobroker.live/badges/unifi-protect-stable.svg)
-![Статус зависимости](https://img.shields.io/david/iobroker-community-adapters/iobroker.unifi-protect.svg)
+![Количество установок (последнее)](https://iobroker.live/badges/unifi-protect-installed.svg)
+![Количество установок (стабильная версия)](https://iobroker.live/badges/unifi-protect-stable.svg)
+![Статус зависимостей](https://img.shields.io/david/iobroker-community-adapters/iobroker.unifi-protect.svg)
 ![Известные уязвимости](https://snyk.io/test/github/peterbaumert/ioBroker.unifi-protect/badge.svg)
-![НПМ](https://nodei.co/npm/iobroker.unifi-protect.png?downloads=true)
+![NPM](https://nodei.co/npm/iobroker.unifi-protect.png?downloads=true)
 
 # ioBroker.unifi-protect
 
@@ -25,6 +25,14 @@ hash: oh5dPT1x2Ls7O+MnqaFTf50Hs3KGjuP2p6auNGulM/Q=
 
 - Cloud Key Plus Gen2: 7443
 - UDM Pro: 443
+
+## Сохранённые изображения
+
+Изображения последнего срабатывания движения и ручные снимки сохраняются в хранилище экземпляра. Их можно найти на вкладке "Files" в админке, а при использовании веб-адаптера - по пути `/unifi-protect.0/...`. Они не входят в резервную копию ioBroker.
+
+Если установлен vis (не vis-2), адаптер дополнительно сохраняет изображения в `vis.0` в папке `/vis.0/unifi-protect/...`, чтобы существующие виды и скрипты продолжали работать.
+
+Состояния `lastMotionEvent.thumbnailUrl`, `lastMotionEvent.snapshotUrl` и `manualSnapshotUrl` камеры содержат соответствующий URL. Ручные снимки никогда не удаляются автоматически.
 
 ## Примеры использования функций getThumbnail и getSnapshot
 
@@ -70,7 +78,7 @@ sendTo('unifi-protect.0', 'getSnapshot', { "cameraid": "5e4a861c01d12503870003f9
 
 ## Использование кода
 
-Код в [protect\_api](https://github.com/iobroker-community-adapters/ioBroker.unifi-protect/blob/master/protect_api) в основном скопирован из [homebridge-unifi-protect от hjdhjd](https://github.com/hjdhjd/homebridge-unifi-protect) . Большое спасибо за предоставленный код. С лицензией на его код можно ознакомиться [здесь](https://github.com/hjdhjd/homebridge-unifi-protect/blob/master/LICENSE.md) .
+Код в [protect\_api](https://github.com/iobroker-community-adapters/ioBroker.unifi-protect/blob/master/src/protect_api) в основном скопирован из [homebridge-unifi-protect от hjdhjd](https://github.com/hjdhjd/homebridge-unifi-protect) . Большое спасибо за предоставленный код. С лицензией на его код можно ознакомиться [здесь](https://github.com/hjdhjd/homebridge-unifi-protect/blob/master/LICENSE.md) .
 
 ## Changelog
 
@@ -78,82 +86,31 @@ sendTo('unifi-protect.0', 'getSnapshot', { "cameraid": "5e4a861c01d12503870003f9
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
-- (copilot) Adapter requires node.js >= 22 now
-- (copilot) Adapter requires admin >= 7.7.22 now
-- (copilot) Adapter requires js-controller >= 6.0.11 now
-- (copilot) Adapter requires admin >= 7.6.17 now
-* (arteck) BREAKING: Adapter requires node.js 20 now
-* (arteck) Dependencies have been updated
+### 2.3.0 (2026-12-27)
+* (GermanBluefox) The adapter was ported to TypeScript and split into modules. Objects, states and settings stay the same
+* (GermanBluefox) If the controller is not reachable at the start of the adapter, the objects and the realtime connection are created as soon as it is reachable
+* (GermanBluefox) The objects of new cameras are created without a restart of the adapter
+* (GermanBluefox) Settings of the cameras that were read from the controller are no longer sent back to it. Changed settings must be written with `ack = false` and are acknowledged when the controller has accepted them
 
-### 1.0.1 (2024-06-06)
-* (Scrounger) A Problem accessing the 'manual snapshot' folder has been fixed.
-* (mcm1957) Dependencies have been updated
+### 2.2.0 (2026-12-27)
+* (GermanBluefox) The images are stored in the instance's own storage, so vis is not required anymore. If vis is installed, they are still stored in `vis.0` too, and the URLs stay the same
 
-### 1.0.0 (2024-03-28)
-* (mcm1957) BREAKING: Adapter requires node.js 18 and js-controller >= 5 now
-* (mcm1957) Adapter has been moved to iobroker-community-adapters organisation
-* (mcm1957) Dependencies have been updated
+### 2.1.2 (2026-12-26)
+* (GermanBluefox) `isMotionDetected` of the cameras is updated immediately by the realtime events and not only by polling
+* (GermanBluefox) Wrong types of states created by older versions are corrected at the start, so the message "has to be stringified" no longer appears
 
-### 0.0.13 (2023-01-23)
-* dependencies updates
-* first implementation of realtime updates api
-* lastMotion, lastRing, lcdMessage and smartDetectZone in realTimeEvents
-* (Scrounger) Button to take manual snapshot added
-* (Scrounger) real time events datapoints for every cam added
-* (Scrounger) take snapshot and thumbnail for real time events added (base64 images)
-* (Scrounger) thumbnail image for list of motion events added (base64 images)
-* (Scrounger) small thumbnail image for list of motion events and real time events added (base64 images)
-* (Scrounger) camera name for list of motion events added
+### 2.1.1 (2026-12-26)
+* (GermanBluefox) The realtime connection uses the configured port now. Before, it always used port 443
 
-### 0.0.12 (2021-03-14)
-* added smart detections
-* fixed some lastMotion stuff
-* added UnifiOs Support for CloudKey
-
-### 0.0.11 (2020-02-27)
-* changed Admin interface a little
-* added description for port
-* fixed UDM Pro writeable states
-
-### 0.0.10 (2020-02-26)
-* travis ci for integration tests fixed
-* actually use last x motion setting
-
-### 0.0.9 (2020-02-21)
-* lastMotion of camera only updating if neccessary
-* first UDM integrations, changing settings NOT working yet
-
-### 0.0.8 (2020-02-17)
-* made motion Events optional (Last Motion is always stored)
-* made interval and "last x seconds of motions" adjustable
-* properly delete old motions
-
-### 0.0.7 (2020-02-09)
-* continuosly refresh motion events
-* changed data structur
-* added lastMotion Datapoint to each camera
-
-### 0.0.6 (2020-02-08)
-* make some settings changeable (name, osdSettings.*, recordingSettings.mode, ledSettings.isEnabled)
-
-### 0.0.5 (2020-02-07)
-* new logo
-* added motion event data points
-
-### 0.0.4 (2020-02-05)
-* release-script test and some Readme changes
-
-### 0.0.3 (03.02.2020)
-* (Peter Baumert) first working rls on npm
-
-### 0.0.1
-* (Peter Baumert) initial release
+### 2.1.0 (2026-12-26)
+* (GermanBluefox) The configuration dialog was migrated to jsonConfig. All settings are kept
+* (GermanBluefox) Show a hint if the image of the last motion cannot be downloaded, because its state is not selected
+* (GermanBluefox) New instances create the states of the last motion event again. The default selection used old names
 
 ## License
 MIT License
 
-Copyright (c) 2024-2026 iobroker-community-adapters <iobroker-community-adapters@gmx.de>
+Copyright (c) 2024-2026 iobroker-community-adapters <iobroker-community-adapters@gmx.de>  
 Copyright (c) 2020-2022 Peter Baumert
 
 Permission is hereby granted, free of charge, to any person obtaining a copy

@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.qhome-ess-hyb-g2/DEVELOPMENT.md
 title: Разработка
-hash: m/QPsGLLoXiQQiRblSarzCT5Bugdm9oT/n3WgxAuosI=
+hash: 7YLwhB9EC9wf9Bi41p2hxn2yix3gW2Wb9pXjlKOp90c=
 ---
 # Разработка
 
@@ -28,11 +28,16 @@ npm run test:integration # starts the adapter in a test ioBroker instance (stabl
 | `lib/counters.js` | Счетчики энергии по периодам (интегрирование, смена периода, предыдущий период)    |
 | `lib/external.js` | Дополнительные инверторы PV (подписанные внешние состояния, проверка актуальности) |
 | `lib/i18n.js`     | Переводы всех названий объектов (11 языков)                                        |
-| `admin/`          | Страница настроек (jsonConfig) и переводы (`admin/i18n/<lang>/translations.json`)  |
+| `admin/`          | Страница настроек (jsonConfig) и переводы (`admin/i18n/<lang>.json`)               |
 
 ## Переводы
 
-Тексты в коде и сообщения в логах пишутся на английском. Названия объектов - это объекты i18n на всех 11 языках, создаваемые с помощью `t("<English text>")` из `lib/i18n.js` (добавляйте новые тексты туда со всеми переводами); страница настроек использует `"i18n": true` с одним `translations.json` для каждого языка (en, de, ru, pt, nl, fr, it, es, pl, uk, zh-cn).
+Тексты в коде и сообщениях журнала написаны на английском языке. Имена объектов - это i18n-объекты на всех 11 языках, которые создаются с помощью `t("<English text>")` из `lib/i18n.js` (новые тексты добавляйте туда со всеми переводами); страница настроек использует `"i18n": true` с одним `<lang>.json` на каждый язык в `admin/i18n/` (en, de, ru, pt, nl, fr, it, es, pl, uk, zh-cn; короткий формат, см. repochecker S5601).
+
+## Проверено, не применимо
+
+- **Диспетчер устройств (repochecker issue #22):** единственная таблица на странице настроек (`extPvSources`) содержит чужие ID состояний других адаптеров, а не устройства, принадлежащие этому адаптеру. Обнаружения, сопряжения и управления здесь нет, поэтому ничем управлять не требуется. Таблица остается без изменений.
+- **ioBroker.discovery (repochecker issue #21):** ESS доступен только по имени хоста, которое задает пользователь (`http://<hostname>/R3EMSAPP_REAL.ems?file=ESSRealtimeStatus.json`); протокол mDNS, сканирование портов или широковещательная рассылка для Q.HOME+ ESS HYB-G2 не известны, поэтому обнаруживать нечего.
 
 ## Релизы
 

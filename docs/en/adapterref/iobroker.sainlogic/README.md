@@ -115,9 +115,19 @@ Values the station reports as "no value" (all bits set, e.g. `0xffff`) are disca
 
 If you use an Ecowitt gateway with WFC01 water timers, enter the IP of the gateway as 'Gateway IP Address' in the 'Scheduler' tab. The gateway is queried in the scheduler interval, so the scheduler must be enabled. Every device is created as channel `gateway.<device id>` with its status, flow and water usage values. The datapoints are read-only.
 
+### Monitoring
+
+The state `info.connection` is `true` while all active sources deliver data: the listener, the weather station and the gateway polled by the scheduler. The instance is shown in green in the admin only then. If a source delivers no data for the time set in the tab 'Monitoring' (15 minutes by default), `info.connection` changes to `false` and a warning with the name of the source is logged once; when data arrives again, this is logged, too.
+
+Choose a time longer than the upload interval of your station. For the scheduler, at least three scheduler intervals are waited. 0 switches the monitoring off: `info.connection` then stays `true` after the first data.
+
 ### Units
 
 In the tab 'Unit Settings' you can choose the display unit for rain (mm, in), temperature (°C, °F), pressure (hPa, inHg, mmHg), wind speed (km/h, mph, m/s, knots, fpm) and solar radiation (lx, W/m²). Existing datapoints and their current values are converted when the unit is changed.
+
+### Rain detection
+
+`weather.current.raining` is `true` while the current rain rate (`weather.current.rain` or `weather.current.rain_piezo`) is above the value 'Raining above (mm/h)' in the tab 'Unit Settings', otherwise `false`. By default (0) any rain counts. The state is updated with every rain rate the station sends; if the fields of both rain rates are switched off, it is not updated. It depends on the rate reported by the station, so it can take some time after the first drops and after the end of the rain until it changes.
 
 ### Received fields
 
@@ -168,6 +178,17 @@ Station does not answer to scheduler commands, so only listener mode is supporte
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- New state `weather.current.raining`: `true` while the rain rate is above a configurable value (tab 'Unit Settings', by default any rain) (#92)
+- New monitoring: `info.connection` shows whether the station delivers data, and a warning is logged if no data arrives for a configurable time (tab 'Monitoring', 15 minutes by default) (#7)
+- (@dfuhfggf33-web) Solar radiation keeps 2 decimals when converting between lx and W/m²: small values at dawn and dusk are no longer shown as 0, values in lx now have decimals (#281)
+
+### 2.3.0 (2026-12-28)
+- Fixed: the 10 minute average of the wind direction (`winddir_avg10m`, sent by Ecowitt gateways) overwrote the current wind direction and falsified `windheading`; it is stored in its own state `weather.current.winddir_avg10m` now (#291)
+- New sensor WN38 (black globe thermometer): `weather.current.bgt`, `weather.current.wbgt` and `weather.info.bgtbatt` (#291)
+- Fixed: all channels of the leaf wetness sensor WN35 were written to `weather.current.leafwetness`; each channel has its own state `weather.current.<n>.leafwetness` now, the old state is no longer updated for these sensors and is offered in the tab 'Cleanup'. New: battery `weather.info.<n>.leaf_batt` (#291)
+- Fixed: `weather.info.wh57batt` is a battery level from 0 to 5, not a voltage (#291)
+
 ### 2.2.0 (2026-12-24)
 - Tab 'Scheduler Settings': new button 'Search weather station' finds stations by UDP broadcast and by scanning a subnet, also in another network than ioBroker; select one in a dialog to fill in IP address and port (#26)
 
@@ -193,10 +214,6 @@ Station does not answer to scheduler commands, so only listener mode is supporte
 - Display unit mph now uses the exact factor 1.60934 like the listener conversion
 - (@GermanBluefox) The used listener port is reported to js-controller 8, which warns when a port is used twice
 - Removed the unmaintained `expr-eval` dependency (security alerts without a fix); unit conversions are plain functions now
-
-### 1.6.1 (2026-12-04)
-- Removed empty min/max limits stored by 1.3.0 (e.g. `soilad`), which caused "greater than max null" warnings on every update (#395)
-- Raised the solar radiation plausibility limit to 250000 lx so real readings above 200000 lx are accepted; the saturated value 300000 lx is still rejected (#395)
 
 ## Credits
 

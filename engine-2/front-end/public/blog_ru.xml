@@ -3,8 +3,28 @@
         <title><![CDATA[ ioBroker Blog ]]></title>
         <description><![CDATA[Новости, объявления и идеи о ioBroker]]></description>
         <link>https://www.iobroker.com/blog</link>
-        <lastBuildDate>Sat, 26 Dec 2026 06:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Wed, 30 Dec 2026 06:00:00 GMT</lastBuildDate>
         <ttl>1440</ttl>
+        <item>
+            <title><![CDATA[Итоги 2026 года]]></title>
+            <description><![CDATA[
+                <p>Дорогое сообщество ioBroker,</p>
+            ]]></description>
+            <link>https://www.iobroker.com/blog/2026_12_30</link>
+            <guid isPermaLink="true">https://www.iobroker.com/blog/2026_12_30</guid>
+            <dc:creator><![CDATA[ ioBroker ]]></dc:creator>
+            <pubDate>Wed, 30 Dec 2026 06:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Ежемесячный обзор ioBroker за декабрь 2026]]></title>
+            <description><![CDATA[
+                <p>В декабре репозиторий latest вырос с 895 до 931 адаптера, а в stable сейчас 728. В этом выпуске мы представляем 44 новых адаптера, а также 16 старых знакомых, которым удалось перебраться в stable.</p>
+            ]]></description>
+            <link>https://www.iobroker.com/blog/2026_12_28</link>
+            <guid isPermaLink="true">https://www.iobroker.com/blog/2026_12_28</guid>
+            <dc:creator><![CDATA[ ioBroker ]]></dc:creator>
+            <pubDate>Mon, 28 Dec 2026 06:00:00 GMT</pubDate>
+        </item>
         <item>
             <title><![CDATA[Здоровье: кот Мио поддерживает вашу систему ioBroker в чистоте]]></title>
             <description><![CDATA[

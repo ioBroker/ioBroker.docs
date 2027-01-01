@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.openepaperlink/docs/en/03-instance-and-access-points.md
 title: Instanz und Zugriffspunkte
-hash: Yq/qLth8mnbVCcagxberTrULfVn8GVNDqpFk3Dxl7Dw=
+hash: 8/mulYuLEQQvgy2LDzrElVZMaupd3/j9ujfFLX56d5w=
 ---
 # Instanz und Zugangspunkte
 
@@ -69,14 +69,24 @@ Weboberfläche des Zugangspunkts:
   sind in Europa nicht zulässig.
 - **Neustart** startet den Zugangspunkt neu (nach einer Bestätigungsabfrage). Die Tags behalten ihren Inhalt.
 - **Erneut einlesen** liest die Einstellungen erneut vom Zugangspunkt. Dies veranlasst den Zugangspunkt außerdem, andere Zugangspunkte im Netzwerk zu suchen.
-- **Schriften und Speicher:** zeigt den freien Speicher des Zugangspunkts und welche mitgelieferten Schriften fehlen. Mit **Hochladen** spielt der Adapter
-  sie auf alle Zugangspunkte (nach einer Bestätigungsabfrage, mit Prüfung des Speicherplatzes). Die JSON-Übertragung benötigt Schriften (siehe
-  [Layout-Editor](/#/docs/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md#fonts)).
-
-Bei mehreren Zugangspunkten sollten alle dieselben Schriften haben, weil jeder Zugangspunkt jedes Tag zeichnen kann.
+- **Schriftarten und Speicherplatz:** zeigt die Schriftarten aller APs nebeneinander, siehe [Schriftarten und Speicherplatz](#fonts-and-space).
 
 Die Einstellungen stehen außerdem als Datenpunkte unter `aps.<key>.settings.*` zur Verfügung. Der Adapter schreibt, was dort schreibbar ist,
 an den Zugangspunkt und liest es zurück.
+
+### Schriftarten und Speicherplatz
+
+![Tabelle "Schriftarten und Speicherplatz" mit zwei Access Points](../../../../../en/adapterref/iobroker.openepaperlink/docs/images/en/ap-fonts.png)
+
+Die JSON-Übertragung benötigt Schriftarten auf dem AP (siehe [Layout-Editor](/#/docs/adapterref/iobroker.openepaperlink/docs/en/05-layout-editor.md#fonts)). Alle APs sollten dieselben
+Schriftarten haben, da jeder AP ein Tag zeichnen kann. Die Tabelle befindet sich in den Einstellungen jedes APs und zeigt immer alle APs an:
+
+- Die Kopfzeile zeigt den freien Speicher jedes APs. Jede Zeile ist eine Schriftart mit ihrer Herkunft (mit dem Adapter mitgeliefert, vom Adapter erstellt, andere Herkunft) und Größe.
+- Für jeden AP steht dort **Auf dem AP**, **Nicht auf dem AP** oder **Andere Größe**. Name und Größe werden verglichen.
+- **Verwendet von Layouts** listet die gespeicherten Layouts auf, die diese Schriftart verwenden.
+- **Jetzt hochladen** spielt eine Schriftart auf jeden AP, der sie nicht besitzt (nach einer Bestätigungsabfrage und mit einer Prüfung des Speicherplatzes). Hat der AP eine andere Datei mit demselben Namen, heißt die Schaltfläche **Prüfen und ersetzen**: Sie ersetzt nach einer Bestätigungsabfrage eine frühere Version des Adapters, andere Dateien bleiben unverändert.
+
+**Schriftarten angleichen** zeigt alle Schriftarten des Adapters, die auf mindestens einem AP fehlen, mit Größe, Ziel-APs und dem anschließend freien Speicherplatz. Schriftarten, die bereits auf einem AP vorhanden sind oder die ein Layout benötigt, sind angehakt; die Haken können Sie ändern. Nur die Schaltfläche **Jetzt hochladen** startet die Übertragung. Anschließend zeigt jede Schriftart ihr Ergebnis. Das Angleichen ersetzt nur frühere Versionen des Adapters, andere Dateien bleiben unverändert. Der Adapter lädt keine Schriftarten anderer Herkunft hoch: Diese übertragen Sie über die Weboberfläche des APs. Für das Angleichen müssen alle APs online sein.
 
 ## Reiter "Geister"
 

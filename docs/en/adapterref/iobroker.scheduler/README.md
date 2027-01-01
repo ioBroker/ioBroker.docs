@@ -96,6 +96,9 @@ states, value lists and the holiday state) and shows it in the object browser.
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Sentry no longer sends a session on every page load of the settings, only errors are reported
+
 ### 2.3.1 (2026-12-11)
 * (@GermanBluefox) Added: admin shows which profiles use a state (message `getStateUsages`); its link opens the profile in the settings
 

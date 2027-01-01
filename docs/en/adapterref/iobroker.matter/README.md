@@ -181,7 +181,7 @@ All tests are written in TypeScript and executed directly without compilation:
 npm test
 ```
 
-Tests are located in the `test/` directory and use ts-node for direct TypeScript execution.
+Tests are located in the `test/` directory and use tsx for direct TypeScript execution.
 
 <!--
 	Placeholder for the next version (at the beginning of the line):

@@ -45,6 +45,10 @@ OnlyCat® is a registered trademarks of [VirtualV Trading Ltd.](https://www.only
   ### **WORK IN PROGRESS**
 -->
 
+### 0.7.0 (2026-12-29)
+
+* (Sickboy78) dependency updates
+
 ### 0.6.3 (2026-09-22)
 
 * (Sickboy78) dependency updates
@@ -65,11 +69,6 @@ OnlyCat® is a registered trademarks of [VirtualV Trading Ltd.](https://www.only
 * (Sickboy78) added rfid code to pet state
 * (Sickboy78) fixed some minor bugs
 * (Sickboy78) added more unit tests
-
-### 0.5.4 (2026-02-09)
-
-* (Sickboy78) added removal of deleted or renamed devices and transit policies
-* (Sickboy78) fixed bug if device has no events
 
 ## License
 

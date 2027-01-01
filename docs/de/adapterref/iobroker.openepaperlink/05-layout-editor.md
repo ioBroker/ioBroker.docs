@@ -1,5 +1,5 @@
 ---
-chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{"de":"ioBroker.openepaperlink"},"content":"de/adapterref/iobroker.openepaperlink/README.md"},"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md":{"title":{"de":"Sentry und Datenschutz"},"content":"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md"},"de/adapterref/iobroker.openepaperlink/01-requirements.md":{"title":{"de":"Voraussetzungen"},"content":"de/adapterref/iobroker.openepaperlink/01-requirements.md"},"de/adapterref/iobroker.openepaperlink/02-installation.md":{"title":{"de":"Installation"},"content":"de/adapterref/iobroker.openepaperlink/02-installation.md"},"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md":{"title":{"de":"Instanz und Access Points"},"content":"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md"},"de/adapterref/iobroker.openepaperlink/04-tags.md":{"title":{"de":"Etiketten"},"content":"de/adapterref/iobroker.openepaperlink/04-tags.md"},"de/adapterref/iobroker.openepaperlink/05-layout-editor.md":{"title":{"de":"Layout-Editor und Bibliothek"},"content":"de/adapterref/iobroker.openepaperlink/05-layout-editor.md"},"de/adapterref/iobroker.openepaperlink/06-images.md":{"title":{"de":"Bilder"},"content":"de/adapterref/iobroker.openepaperlink/06-images.md"},"de/adapterref/iobroker.openepaperlink/07-ai-picture.md":{"title":{"de":"KI-Bild"},"content":"de/adapterref/iobroker.openepaperlink/07-ai-picture.md"},"de/adapterref/iobroker.openepaperlink/08-states.md":{"title":{"de":"Datenpunkte"},"content":"de/adapterref/iobroker.openepaperlink/08-states.md"},"de/adapterref/iobroker.openepaperlink/09-monitoring.md":{"title":{"de":"Überwachung"},"content":"de/adapterref/iobroker.openepaperlink/09-monitoring.md"},"de/adapterref/iobroker.openepaperlink/10-script-interface.md":{"title":{"de":"Skript-Schnittstelle"},"content":"de/adapterref/iobroker.openepaperlink/10-script-interface.md"},"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md":{"title":{"de":"Fehlerbehebung"},"content":"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md"},"de/adapterref/iobroker.openepaperlink/13-examples.md":{"title":{"de":"Beispiele"},"content":"de/adapterref/iobroker.openepaperlink/13-examples.md"},"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md":{"title":{"de":"Tasten und LED"},"content":"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md"},"de/adapterref/iobroker.openepaperlink/15-pages.md":{"title":{"de":"Seiten"},"content":"de/adapterref/iobroker.openepaperlink/15-pages.md"},"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md":{"title":{"de":"Hinweis, Blockly und Etikettbild"},"content":"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md"}}}
+chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{"de":"ioBroker.openepaperlink"},"content":"de/adapterref/iobroker.openepaperlink/README.md"},"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md":{"title":{"de":"Sentry und Datenschutz"},"content":"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md"},"de/adapterref/iobroker.openepaperlink/01-requirements.md":{"title":{"de":"Voraussetzungen"},"content":"de/adapterref/iobroker.openepaperlink/01-requirements.md"},"de/adapterref/iobroker.openepaperlink/02-installation.md":{"title":{"de":"Installation"},"content":"de/adapterref/iobroker.openepaperlink/02-installation.md"},"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md":{"title":{"de":"Instanz und Access Points"},"content":"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md"},"de/adapterref/iobroker.openepaperlink/04-tags.md":{"title":{"de":"Etiketten"},"content":"de/adapterref/iobroker.openepaperlink/04-tags.md"},"de/adapterref/iobroker.openepaperlink/05-layout-editor.md":{"title":{"de":"Layout-Editor und Bibliothek"},"content":"de/adapterref/iobroker.openepaperlink/05-layout-editor.md"},"de/adapterref/iobroker.openepaperlink/06-images.md":{"title":{"de":"Bilder"},"content":"de/adapterref/iobroker.openepaperlink/06-images.md"},"de/adapterref/iobroker.openepaperlink/07-ai-picture.md":{"title":{"de":"KI-Bild"},"content":"de/adapterref/iobroker.openepaperlink/07-ai-picture.md"},"de/adapterref/iobroker.openepaperlink/08-states.md":{"title":{"de":"Datenpunkte"},"content":"de/adapterref/iobroker.openepaperlink/08-states.md"},"de/adapterref/iobroker.openepaperlink/09-monitoring.md":{"title":{"de":"Überwachung"},"content":"de/adapterref/iobroker.openepaperlink/09-monitoring.md"},"de/adapterref/iobroker.openepaperlink/10-script-interface.md":{"title":{"de":"Skript-Schnittstelle"},"content":"de/adapterref/iobroker.openepaperlink/10-script-interface.md"},"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md":{"title":{"de":"Fehlerbehebung"},"content":"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md"},"de/adapterref/iobroker.openepaperlink/13-examples.md":{"title":{"de":"Beispiele"},"content":"de/adapterref/iobroker.openepaperlink/13-examples.md"},"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md":{"title":{"de":"Tasten und LED"},"content":"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md"},"de/adapterref/iobroker.openepaperlink/15-pages.md":{"title":{"de":"Seiten"},"content":"de/adapterref/iobroker.openepaperlink/15-pages.md"},"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md":{"title":{"de":"Hinweis, Blockly und Etikettbild"},"content":"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md"},"de/adapterref/iobroker.openepaperlink/17-qr-code.md":{"title":{"de":"QR-Code"},"content":"de/adapterref/iobroker.openepaperlink/17-qr-code.md"}}}
 ---
 # Layout-Editor und Bibliothek
 
@@ -47,12 +47,26 @@ inzwischen anders gespeichert, speichert der Editor nicht und meldet die Version
 | Wert | Wert eines Datenpunkts mit Nachkommastellen, Faktor, Präfix, Einheit, Ersatztext; Datum und Uhrzeit mit Datumsformat |
 | Kasten | Rechteck mit Füllung, Rand und Eckenradius |
 | Linie, Kreis, Polygon | Formen |
-| Symbol | Symbol aus Material Design Icons oder Weather Icons |
+| Symbol | Symbol aus Material Design Icons oder Weather Icons, siehe [Symbolauswahl](#symbolauswahl) |
 | Trend | Pfeil nach Vergleich mit dem Vorwert oder dem Verlauf |
 | Füllstand | Balken zwischen Minimum und Maximum |
 | Bild | PNG oder JPEG aus der Dateiablage (siehe [Bilder](/#/docs/adapterref/iobroker.openepaperlink/06-images.md)) |
 | KI-Bild | Bild von einem KI-Dienst (siehe [KI-Bild](/#/docs/adapterref/iobroker.openepaperlink/07-ai-picture.md)) |
+| QR-Code | WLAN-Zugang, Link oder Text als Code zum Scannen (siehe [QR-Code](/#/docs/adapterref/iobroker.openepaperlink/17-qr-code.md)) |
 | Kurve | Verlauf eines oder mehrerer Datenpunkte aus `history`, `influxdb` oder `sql` |
+
+### Symbolauswahl
+
+![Dialog "Symbol wählen" mit der Gruppe "Tiere"](../../docs/images/de/symbol-picker.png)
+
+Ein Klick auf das Symbol in den Eigenschaften öffnet die Auswahl: 746 Material Design Icons (seit 0.10.0, vorher 173) und
+die Weather Icons, geordnet nach Gruppen wie Haus und Räume, Haushalt und Müll oder Tiere. Die Suche findet deutsche und
+englische Wörter ("Katze" und "cat" zeigen dasselbe Symbol, "Müll" geht auch als "muell").
+
+Welche Symbolschrift nötig ist, bestimmt der Adapter selbst und zeigt sie unter dem Symbol. Ein Symbol und seine Varianten
+teilen sich eine Schrift: Mit Varianten sind deshalb nur Symbole derselben Art (Material Design Icons oder Weather Icons)
+wählbar. Kommt der Name eines Symbols aus einem Parameter, legst du die Symbolschrift selbst fest: Sie bestimmt, welche
+Namen der Parameter haben darf.
 
 ### Datenpunkte binden
 
@@ -134,9 +148,11 @@ Nach einer Bildübertragung vergleicht der Adapter die Vorschau des AP mit seine
   unter **Pixelschriften**. Ab Firmware 3.01 gehen sie als JSON: Der Adapter erzeugt je Größe (10 bis 40 px) eine
   VLW-Datei und lädt sie nach Rückfrage hoch. Fehlen diese Dateien auf einem AP des Etiketts, geht das Layout als Bild.
   Größere Pixelschriften (bis 80 px) gehen immer als Bild; unter 10 px zeichnet die TrueType-Schrift.
-- **Symbolschriften:** Symbole brauchen für den JSON-Weg ihre Symbolschrift auf dem AP: `oepl-mdi.ttf` und `oepl-mdi-2.ttf`
-  (Material Design Icons, die zweite seit 0.7.0) oder `weathericons.ttf` (Weather Icons) (Hochladen im Editor oder unter **Schriften und Platz**). Ohne sie zeichnet der Adapter einfache Symbole als Formen
-  oder das Layout geht als Bild.
+- **Symbolschriften:** Symbole brauchen für den JSON-Weg ihre Symbolschrift auf dem AP: `oepl-mdi.ttf`,
+  `oepl-mdi-2.ttf` und `oepl-mdi-3.ttf` (Material Design Icons) oder `weathericons.ttf` (Weather Icons). Die dritte (seit
+  0.10.0, 103 kB) enthält alle Symbole der ersten beiden und 573 weitere; nötig ist sie nur für Layouts mit den neuen
+  Symbolen. Hochladen im Editor oder unter **Schriften und Platz**. Ohne die Schrift zeichnet der Adapter einfache Symbole
+  als Formen oder das Layout geht als Bild.
 - Der Textsatz folgt der Firmware des zeichnenden AP (TinyTTF ab Firmware 2.95), in der Vorschau und auf beiden Wegen.
 
 ## Parameter und Vorlagen
@@ -153,9 +169,9 @@ dasselbe Layout mit eigenen Werten.
 
 ![Dialog "Vorlage aus der Bibliothek"](../../docs/images/de/library.png)
 
-**Aus Bibliothek** öffnet 29 fertige Layouts: allgemeine Bausteine (Datum, Wert mit Trend, 2 und 4 Felder, Füllstand,
+**Aus Bibliothek** öffnet 31 fertige Layouts: allgemeine Bausteine (Datum, Wert mit Trend, 2 und 4 Felder, Füllstand,
 Kurve, Hinweis), vollständige Beispiele (Pegel, Pflanzenpflege, Gruß mit Erinnerung, Spruch des Tages, Türen und Fenster,
-Gerätestatus, Gerade läuft), [Quittieren](/#/docs/adapterref/iobroker.openepaperlink/14-buttons-and-led.md#vorlage-quittieren) für Etiketten mit Taste, das KI-Wetterbild mit Temperatur und Vorlagen für die [Beispiele](/#/docs/adapterref/iobroker.openepaperlink/13-examples.md) mit
+Gerätestatus, Gerade läuft), [Quittieren](/#/docs/adapterref/iobroker.openepaperlink/14-buttons-and-led.md#vorlage-quittieren) für Etiketten mit Taste, [Gäste-WLAN und Link als QR-Code](/#/docs/adapterref/iobroker.openepaperlink/17-qr-code.md), das KI-Wetterbild mit Temperatur und Vorlagen für die [Beispiele](/#/docs/adapterref/iobroker.openepaperlink/13-examples.md) mit
 Skripten (Essensplan, Einkaufsliste Bring und Alexa, Pinnwand, Müll und Termine, Wetter des Tages, Countdown,
 Solarstrom, Heizung nach Räumen, Lüftungshinweis, Batterie-Wächter, Grillthermometer, Serverstatus). Es gibt sie in
 allen 44 Größen der OpenEPaperLink-Etiketten.
@@ -207,7 +223,7 @@ JSON-Weg die Symbolschrift auf dem AP.
 
 - **Exportieren** lädt die gespeicherte Fassung als JSON-Datei herunter. Datenpunkt-IDs und Bildpfade stehen nicht in
   der Datei; sie werden zu Parametern ohne Vorgabe. So kannst du ein Layout weitergeben, ohne Pfade aus deinem System
-  zu verraten.
+  zu verraten. Das Passwort eines WLAN-Codes steht nie in der Datei.
 - **Importieren** liest eine exportierte Datei. Ist die ID schon vergeben, bekommt das Layout eine neue.
 
 ## Aus VIS importieren

@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.rpi2/README.md
 title: ioBroker.rpi2
-hash: 52j3pVfR87WN7H6cT+uZ0Y45+X/duYCzqPX6ToWpOEE=
+hash: H66ms15oZnKtGYctCVDI8hhsujjQd1X5jRAqMN1BVrc=
 ---
 # ioBroker.rpi2
 
@@ -126,6 +126,7 @@ Die Portnummerierung erfolgt über BCM (BroadComm Pins on Chip). Die vollständi
 
 - **Pull-Up** / **Pull-Down** -Schalter am internen Pull-Up-Widerstand des Eingangs. Bei _Pull-Up_ ist der Eingang aktiv-niedrig: Schließen Sie einen Schalter zwischen GPIO und GND an, und der Zustand ist `true` während der Schalter geschlossen ist. Bei Verwendung _eines Pull-Down-Widerstands_ wird der Schalter stattdessen an 3,3 V angeschlossen; der Zustand ist `true` solange es geschlossen ist. Ohne eines von beiden bleibt der Pull-Widerstand unverändert – entweder der Standardwert des Raspberry Pi (Pull-up für GPIO 0–8, Pull-down für alle anderen) oder der Wert, den Sie in der Konfiguration festgelegt haben. `config.txt` z.B. `gpio=17=pu` Die
 - **Entprellung/Abfrage (ms)** : Eine Änderung wird erst gemeldet, wenn die Eingabe für einen bestimmten Zeitraum stabil war, z. B. 20–50 ms bei Schaltern und Tasten. Dies wird vom Kernel durchgeführt; falls Ihr System dies nicht unterstützt, übernimmt der Adapter dies selbst und protokolliert eine Meldung.
+- **Rolle**: Was mit dem Eingang verbunden ist, z. B. ein Tür- oder Fensterkontakt, ein Bewegungs- oder Präsenzmelder, ein Wassersensor, ein Rauch- oder Brandmelder oder ein Regensensor. Wählen Sie diejenige Rolle, die am besten passt, oder den allgemeinen Sensor. Sie wird zur Rolle von `gpio.N.state` (`sensor.door`, `sensor.window`, ...), damit Smart-Home-Apps und Visualisierungen (z. B. Alexa, Matter, Material UI) den Eingang als solches Gerät darstellen können. Der Zustand muss `true` sein, solange der Kontakt geöffnet ist, Bewegung erkannt wird, der Alarm aktiv ist usw.; verwenden Sie _Invertieren_, wenn es sich umgekehrt verhält.
 
 ## DHTxx/AM23xx-Sensoren
 
@@ -161,6 +162,12 @@ Ohne den Kernel-Treiber greift der Adapter auf node-dht-sensor zurück. Dies fun
 	PLACEHOLDER for the next version:
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (Garfonso/Claude) **NEW**: The role of an input can be selected in the GPIO table, e.g. door or window contact, motion or presence detector, water leak sensor or smoke/fire detector. Smart home apps and visualizations can then show the input as such a device.
+- (Garfonso/Claude) **CHANGED**: Inputs have the role `sensor` instead of `indicator`, if no other role is selected.
+- (Garfonso/Claude) **ENHANCED**: The states have units (°C, %, MB, MHz, V, rpm, B, s).
+
 ### 5.1.0 (2026-12-26)
 
 - (GermanBluefox) **BREAKING**: The disk temperature has its own option *Disk temperature*, which is off by default. If you use `temperature.disk_temp`, enable the option after the update, otherwise the state is deleted (#479).

@@ -61,7 +61,7 @@ One entry per battery – create it with **+**:
    | Zendure via adapter **zendure-solarflow** | the device from the list; switch off that adapter's own automation for the device |
    | Victron GX via adapter **victron-gx** | the device from the list; ESS mode 3 (external control), "Modbus control" on in victron-gx; single-phase systems |
    | Fronius GEN24 via the **modbus** adapter | the device from the list; storage control enabled, Fronius GEN24 template of the modbus adapter, `StorCtl_Mod` = 3; evcc must not control this battery. The SunSpec scale factors (`…_SF` registers) are applied automatically if they are polled, so no factor needs to be entered in the modbus adapter |
-   | Marstek Venus via the **modbus** adapter (untested) | the device from the list. Only one program should access the Marstek via Modbus at a time (e.g. not evcc or a script as well). In the modbus adapter (one instance per battery): click "Load from template library" on the "Holding Registers" tab, choose "Marstek" and your model, and set "Max address gap to combine" to 0 in the general settings. If you would rather enter them by hand: registers 42000, 42010, 42020, 42021 (writable) and the state of charge – 34002 for generation 3 (Venus E 3.0), 32104 for Venus E / E Gen 2.0 / Venus C and for Venus A / Venus D; optionally the power (30006 for Venus E 3.0, A and D, otherwise 32202). They are found by their address. While the control runs, the adapter takes over the battery (RS485 control, force mode); when you switch the control off, the battery goes back to its own mode. evcc must not control this battery |
+   | Marstek Venus via the **modbus** adapter (untested) | the device from the list. Only one program should access the Marstek via Modbus at a time (e.g. not evcc or a script as well). In the modbus adapter (one instance per battery): click "Load from template library" on the "Holding Registers" tab, choose "Marstek" and your model, and set "Max address gap to combine" to 0 in the general settings. If you would rather enter them by hand: registers 42000, 42010, 42020, 42021 (writable) and the state of charge – 34002 for generation 3 (Venus E 3.0), 32104 for Venus E / E Gen 2.0 / Venus C and for Venus A / Venus D; optionally the power (30006 for Venus E 3.0, A and D, otherwise 32202). They are found by their address. While the control runs, the adapter takes over the battery (RS485 control, force mode); when you switch the control off, the battery goes back to its own mode. Set "Min. charge" at least to the discharge limit of the Marstek app (88 % depth of discharge = 12 %). evcc must not control this battery |
    | Other – choose data points yourself | the data points, see [Own data points](#own-data-points) |
    | Regulates itself - only observe | a battery that its own inverter already controls, e.g. Fronius GEN24 with BYD controlled by evcc; see [Battery that regulates itself](#battery-that-regulates-itself) |
 
@@ -128,7 +128,7 @@ All values are in the object tree under `evcc-battery-control.0`:
 
 | State | Meaning |
 |---|---|
-| `control.enabled` | switch the control on/off. Off = all batteries go to 0 W |
+| `control.enabled` | switch the control on/off. Off = all batteries go to 0 W; a battery with its own control (e.g. Marstek) gets it back |
 | `control.followOptimizer` | follow the suggestions of the evcc optimizer (off = only zero feed-in) |
 | `control.externalStop` | set to `true` by an [external watchdog](#external-watchdog-optional): all batteries go to 0 W and stay there until you set it back to `false` (also after a restart) |
 | `control.switchThreshold` | minimum power per battery for a switch between charging and discharging (protects the relay), default 100 W |
@@ -290,9 +290,11 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.evc
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.14.1 (2026-12-27)
 
 - (Schimi1983) Self test: the buttons to start and stop it are no longer shown in red in the object list as long as they were never pressed.
+- (Schimi1983) Batteries via another adapter or own data points, if their measured power is set: a battery that stops discharging at its own limit is no longer marked offline, so it is charged from the next surplus (and the other way round when it stops charging). The log and `devices.<name>.status` say so.
+- (Schimi1983) Batteries with their own control (e.g. Marstek): they get it back when the control is switched off while `control.externalStop` is set, and stay at 0 W when it is switched on again while `control.externalStop` is still set.
 
 ### 0.14.0 (2026-12-24)
 
@@ -318,15 +320,6 @@ Bug reports and ideas in the [issues](https://github.com/Schimi1983/ioBroker.evc
 ### 0.13.0 (2026-12-22)
 
 - (Schimi1983) Own data points, one each for charging and discharging: the adapter keeps to the smallest and largest power and the step they state (e.g. EcoFlow: 200-2900 W in steps of 100 W).
-
-### 0.12.3 (2026-12-22)
-
-- (Schimi1983) A battery whose "Include this battery" is unticked keeps its data points (incl. the self-test results); only batteries removed from the settings are deleted.
-- (Schimi1983) When no battery is reachable, evcc keeps the last state of charge instead of 0 %.
-- (Schimi1983) Fewer write commands: full batteries during grid charging, Zendure with own MQTT broker, own data points in percent or with a scale factor.
-- (Schimi1983) Own data points: a battery that stops reporting stays marked offline until it reports again; without a power data point a slowly changing state of charge no longer counts as a failure.
-- (Schimi1983) Direction test: correct test power for Fronius, works before the settings are complete, test power is stopped on a restart.
-- (Schimi1983) Device templates: each template is defined in one place; a test checks settings page, translations and README for every template.
 
 Older changes: CHANGELOG_OLD.md
 

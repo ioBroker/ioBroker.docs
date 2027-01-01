@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.blink/README.md
 title: ioBroker.blink
-hash: jkALJsw7B+hqWuBE3Gwz7XxQZD1mj7yhXJ92Rs0D6Y8=
+hash: UVMGUOmNxAWYQdbYUboRV81RUTE7KpbKZwiRck2o6UA=
 ---
 ![Логотип](../../../en/adapterref/iobroker.blink/admin/blink.png)
 
@@ -115,6 +115,14 @@ _Экземпляр Blink в ioBroker Admin со ссылкой на панел�
 - Поддерживает метаданные Smart Detection, если они доступны.
 - Хранит десять слотов истории видео для каждой камеры.
 - Поддерживает необязательное архивирование видео и навигацию по календарю.
+
+### Новое в версии 0.2.5
+
+- Исправлено отображение состояния обнаружения движения и управление его включением и выключением для камер Dunlin, включая Blink Pan 2K (проблема #85).
+- Изменения, внесенные в приложении Blink, синхронизируются с существующими состояниями обнаружения движения в ioBroker.
+- Команды управления движением подтверждаются через современный API Blink, прежде чем адаптер их подтвердит.
+- Исправлена ложноотрицательная диагностика системы LiveView, которая возникала, когда после обновления адаптера была удалена прежняя рабочая директория.
+- Для уже работающей установки не требуются новые зависимости времени выполнения или изменения конфигурации.
 
 ### Новое в версии 0.2.4
 
@@ -330,6 +338,15 @@ _Экземпляр Blink в ioBroker Admin со ссылкой на панел�
 | `commands.stop_live`     | логический | Остановить сеанс нативного LiveView, запущенный через `commands.start_live`.                                                   |
 | `commands.motion_detect` | логический | Включить или выключить обнаружение движения на камере (постоянный переключатель, не сбрасывается автоматически).               |
 | `commands.clear_session` | логический | Очистить сеанс авторизации (при проблемах со входом).                                                                          |
+
+#### Обнаружение движения на камерах Dunlin (v0.2.5)
+
+Для поддерживаемых камер Dunlin, таких как Blink Pan 2K, запишите `true` или
+`false` со значением `ack=false` в `blink.0.cameras.<CamID>.commands.motion_detect`.
+Адаптер подтверждает команду только после проверки запрошенной настройки по актуальным данным современного API Blink. Доступное только для чтения состояние `status.motion_detect_enabled` отражает подтвержденную настройку.
+Изменения, сделанные в приложении Blink, синхронизируются в ходе обычного опроса.
+Если современный статус временно недоступен, сохраняется последнее подтвержденное состояние; устаревший статус прежнего API не используется в качестве замены.
+Этот переключатель управляет обнаружением движения камеры, а не состоянием постановки на охрану всей системы Blink.
 
 ---
 
@@ -815,6 +832,15 @@ Older entries are available in CHANGELOG_OLD.md.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.2.5 (2026-12-28)
+
+- Fixed motion detection status and control for Dunlin cameras, including Blink Pan 2K ([#85](https://github.com/Pischleuder1/ioBroker.blink/issues/85)).
+- Verify motion commands against fresh modern API data before acknowledgement and serialize command/poll updates per camera.
+- Preserve the last confirmed motion status when modern API data is unavailable; do not fall back to stale legacy values for Dunlin.
+- Fixed false-negative runtime diagnostics caused by a removed adapter working directory after an update.
+- Updated transitive dependency resolutions for Axios and node-forge in the development lockfile.
+- Added regression tests for motion status, command coordination and runtime probe working directories.
+
 ### 0.2.4 (2026-12-25)
 
 - Keep the seven latest news entries in io-package.json and preserve older notes here.

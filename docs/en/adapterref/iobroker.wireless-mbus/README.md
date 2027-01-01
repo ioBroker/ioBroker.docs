@@ -107,9 +107,14 @@ A description is JSON, one entry per manufacturer code - the three letters of th
 The table above is a summary. Every field a description can hold, with what each one does to the
 value, is documented with the parser itself:
 [wireless-mbus-parser, "Describing a blob instead of decoding it"](https://github.com/lvogt/wireless-mbus-parser#describing-a-blob-instead-of-decoding-it)
-- the same link sits under the editor in the tab. **Insert an example** puts a description of a
-meter that does not exist into the editor, with one of every kind of field in it, which is the
-quickest way to start: replace its `XXX` with the manufacturer code of your meter.
+- the same link sits under the editor in the tab.
+
+**Load the built-in descriptions** puts the descriptions the parser ships into the editor, to look
+at, change or extend - to add a value it does not decode yet, for instance, or to use it as a
+template for another meter. A manufacturer that has a description in the editor already is left
+alone. There is no need to load them just to have such a meter decoded: the parser uses its own
+description as long as none is configured. A loaded one is a copy, so it stays as it is when a later
+version of the parser improves the original; remove it from the editor to go back to that one.
 
 If a manufacturer uses more than one kind of blob, describe each one as a layout with the device
 types and the VIF it belongs to - the first one that matches decodes the blob:
@@ -202,7 +207,9 @@ battery life of a PRIOS meter is reported in months rather than in years.
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
-* (ChL) Update wireless-mbus-parser to 1.6.0
+* (ChL) Update wireless-mbus-parser to 1.7.0
+* (ChL) The "Manufacturer specific data" tab loads the descriptions the parser ships into the editor, instead of an example of a meter that does not exist
+* (@GermanBluefox) The used serial port is reported to js-controller 8, which warns when a serial port is used twice
 
 ### 0.14.1 (2026-10-21)
 * (ChL) Fix the CUL receiver leaving the LQI at the end of every telegram: culfw appends the LQI and the RSSI, but only the RSSI was taken off. Telegrams of frame type B then failed with "Telegram data is too short!" and the meter was blocked after 10 of them (#325)

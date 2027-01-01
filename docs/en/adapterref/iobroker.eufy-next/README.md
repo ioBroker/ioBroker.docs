@@ -18,6 +18,14 @@ Manufacturer: [eufy (Anker Innovations)](https://www.eufy.com/). German descript
 
 The adapter is part of the ioBroker *Beta (latest)* repository and is published on npm as `iobroker.eufy-next`.
 
+## Installation
+
+Install from npm only: `iobroker url iobroker.eufy-next`, or Admin → custom URL → tab **npm** with
+`iobroker.eufy-next`. Do **not** install from GitHub (custom URL → tab **GitHub**, or a `tarball/main` URL): the
+compiled `build/` directory is not in the repository, so the start file `build/main.js` is missing and the instance
+fails with "start file not found". If you installed that way, uninstall and install again from npm; settings and
+objects are kept.
+
 ## How it works
 
 The adapter contains **no per-model code**. For every device it asks the SDK what that device exposes
@@ -168,6 +176,15 @@ Developer information: [DEVELOPMENT.md](/#/docs/adapterref/iobroker.eufy-next/DE
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+
+### 0.11.0 (2026-12-27)
+
+- (Exc3pt10n) Uses `@mega-yfue/eufy-sdk` 0.8
+- (Exc3pt10n) `ptz.presetGoto` moves the camera to a preset again: the SDK now sends the go-to command (6035), before it
+  sent the frame that saves a preset (6032)
+- (Exc3pt10n) New devices through the SDK, e.g. the locks T85F0, T85F1, T85D2 and T85P1
+- (Exc3pt10n) The SDK's new commands for vacuums (stop, wash/dry mops, mapping) and mowers (pause, resume, dock) carry
+  no description there, so the adapter creates no states for them; they can be called with `callAction`
 
 ### 0.10.0 (2026-12-24)
 

@@ -122,11 +122,14 @@ full per-widget option and is not deprecated, so nothing you report is a reason
 to wait with an upgrade.
 
 ## Changelog
-### **WORK IN PROGRESS**
+
+### 2.2.0 (2026-12-27)
 
 - (typhosj) Added **presets** to the editor for the Value, the Icon, the button, icon button, input, slider, progress, list, table and chart widgets, the HTML card, the alerts, the calendar, the top app bar and the on-screen keyboard: **Choose…** next to **Preset** in the Common group opens a dialog that shows each preset as a preview of the selected widget, in its theme, and applies it to every selected widget; the editor asks before it overwrites values you have set. A preset sets only the look (layout, font and icon sizes), never colors or content; empty fields show sample values in the preview. Before, the same look took several options set one by one on every widget
 - (typhosj) Fixed the **Value** widget breaking the value and its unit onto two lines when the widget is narrow; both now stay together
 - (typhosj) Fixed the **Slider** cutting off the value label above the knob (**show thumb label**): vis-2 clips every widget at its box, and the label sits above it, so at the usual height only its tip was left. The slider now lets content beyond its box show, as the Switch and the Input already do (found while preparing the widget presets)
+- (typhosj) Improved the time a view needs to respond again after it was opened, most noticeable on wall tablets: texts are checked for unsafe HTML only once instead of on every update
+- (typhosj) Improved the **charts** with an **animation duration** of 0: they no longer prepare the animation they do not show
 
 ### 2.1.0 (2026-12-16)
 
@@ -244,22 +247,6 @@ to wait with an upgrade.
 - (typhosj) Added **open the menu from n typed characters** to the Autocomplete widget: the menu only opens once that many characters are typed. The default `0` opens it on focus, as before
 - (typhosj) Fixed the menu of the Autocomplete widget staying open after leaving the field, and an empty menu box when the typed text matched no entry
 - (typhosj) Fixed the menu of the Select and Autocomplete widgets in the classic design: in the dark theme the highlighted entry could not be seen and the selected one barely, and in the light theme the highlight was faint. Both are clearly visible now. The **filled** field layout of the Select also gets a visible surface in the dark theme, where it used to draw a black tint on the dark page. Colors you set yourself and the Material 3 design are unchanged
-
-### 1.2.0 (2026-11-13)
-
-- (typhosj) Added an own date and time picker to the Input widget: with **picker** set to **Material picker**, a `date` or `time` field shows its value in the format of the device language, stays typable with a matching mask, and opens a Material 3 calendar or clock dial from an icon at the end of the field. **time format** follows the device language or forces 24 or 12 hours, and four colors style the dialog. The state still receives `YYYY-MM-DD` or `HH:MM`. Browsers draw their native date and time fields in their own UI language, which some kiosk WebViews get wrong; the new picker does not depend on that (Scrounger/ioBroker.vis-materialdesign#71)
-- (typhosj) Fixed the Dialog widgets making their own window see-through: **overlay opacity** was applied to the whole overlay, and the dialog sits inside it, so with the default of 0.6 the page shone through the dialog. Only the darkened background takes the opacity now, the dialog itself is fully opaque
-- (typhosj) Added two options to the Dialog widgets: **show footer with close button** can now be switched off, and **close icon in the header** puts a close cross at the right of the header, in its own color. The cross also works without a heading. A fullscreen dialog keeps its footer while it has no header cross, so it can always be closed
-- (typhosj) Fixed the week and day views of the Calendar widget leaving an empty strip right of the days: the width of a scrollbar was kept free even when nothing scrolled, so the grid ended short of the control buttons above it. Day header and time grid now scroll together, the header stays on top, and the columns reach the widget's right edge
-- (typhosj) Fixed the Pie chart crashing its view when value labels were shown with **minimal decimals** set above **maximal decimals**: the number formatting rejects that combination and took the whole chart down. The labels now show at least the minimal decimals, so a half-edited pair of fields no longer breaks the page
-- (typhosj) Fixed the legend of the JSON and Line History charts using other colors than the chart itself in Material 3: the legend boxes and texts now take the series colors that the bars and lines are drawn in
-- (typhosj) Fixed the legend of the Line History chart sitting outside the card: it is drawn inside the card now, like in the other charts
-- (typhosj) Fixed a legend placed to the left or right of a chart with a card: it now stays beside the chart instead of ending up above or below it
-- (typhosj) Changed the tooltip values of the charts: they show at most two decimals unless **text minimum decimals** or **text maximal decimals** are set. The Bar chart showed its value label text (formatted with the value label decimals, whole numbers when none were set), the Pie chart a whole number and the JSON chart the Chart.js default before, so the same number could look different from chart to chart
-- (typhosj) Fixed an explicitly chosen color of #44739e being replaced by the Material 3 theme color in the charts: that value is also the old default, so it was taken for "not set". A color you pick yourself is kept now
-- (typhosj) Changed every chart without a saved **position** in **tooltip layout** to anchor its tooltip at the nearest point ("nearest"), which is what the editor already showed. The Bar, Pie and Line History charts used the Chart.js "average" position before. A position you saved is kept
-- (typhosj) Fixed the legend of a Pie chart without a saved **legend position**: with the legend shown it is now placed to the right of the chart, as the editor shows; before, it was drawn on the left
-- (typhosj) Added the same card, legend, tooltip and value label options to every chart: Bar, Pie, Line History and JSON chart now offer the full set, so a setting you know from one chart is available in the others
 
 ## License
 

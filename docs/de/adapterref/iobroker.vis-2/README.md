@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.vis-2/README.md
 title: Visualisierung der nächsten Generation für ioBroker: vis-2
-hash: drGd58yMKkMrXPj0Ihaq6/7ZJXsNshRgB76zqwqJHgE=
+hash: TaVL1Ok+Jn+/auEIyX0ygQEoVaje4qChysh4DqAJI5I=
 ---
 ![Logo](../../../en/adapterref/iobroker.vis-2/packages/iobroker.vis-2/admin/vis-2.png)
 
@@ -29,6 +29,7 @@ Webvisualisierung für die ioBroker-Plattform.
 - [Berechtigungssystem](#permissions-system)
 - [Einstellungen](#settings)
 - [SVG und aktuelle Farbe](#svg-and-currentcolor)
+- [SVG-Bild mit Zuständen](#svg-picture-with-states)
 
 ## Lizenzanforderungen
 
@@ -319,6 +320,28 @@ Sie können das Schlüsselwort \`currentColor\` anstelle eines spezifischen Farb
 
 In diesem Fall übernimmt das SVG die Farbe des übergeordneten Elements. Wenn es beispielsweise in einem Menü verwendet wird und das Menü rot ist, wäre der Kreis ebenfalls rot.
 
+## SVG-Bild mit Zuständen
+
+Das Widget `SVG with states` (Satz `basic`) zeigt ein eigenes SVG-Bild, dessen Elemente den Werten von Datenpunkten folgen, z. B. der Plan einer Heizungsanlage, ein Tank oder ein Windpfeil. Ein neues Widget beginnt mit einem Beispielbild.
+
+Wählen Sie das Bild und drücken Sie `Edit` bei `Bindings`. Klicken Sie im Dialog auf ein Element im Bild oder in der Liste und fügen Sie eine Verknüpfung hinzu. Ein Klick im Bild findet den kleinsten Teil; dessen Gruppen stehen über den Verknüpfungen. Eine Verknüpfung kann Folgendes ändern:
+
+| Änderungen   | Wie                                                                                                                                                                                              |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Text         | Den Wert mit Einheit und Nachkommastellen                                                                                                                                                        |
+| Füllfarbe    | Von der Farbe am Minimum des Wertes bis zur Farbe am Maximum. Sind Minimum und Maximum gleich, wechselt die Farbe bei diesem Grenzwert. Der Zustand kann auch selbst eine Farbe sein (`#ff0000`) |
+| Linienfarbe  | Wie die Füllfarbe, für die Linie des Elements                                                                                                                                                    |
+| Sichtbarkeit | Sichtbar, während der Datenpunkt an, aus ist oder eine Bedingung erfüllt                                                                                                                         |
+| Opazität     | Der Wertebereich wird 0 bis 100 %, oder die von Ihnen eingegebenen Ergebnisse                                                                                                                    |
+| Drehung      | Der Wertebereich (0 bis 360) wird ein Winkel (0 bis 360°). Das Element dreht sich um seine Mitte oder um den Drehpunkt, der in % seiner Größe angegeben ist                                      |
+| Füllstand    | Nur der Teil des Elements bis zum Wert wird angezeigt, von unten oder von einer anderen Seite                                                                                                    |
+
+Solange ein Datenpunkt keinen Wert hat, ist das Element blass, ausgeblendet oder wie gezeichnet, und ein Text zeigt `–` oder Ihren eigenen Text. Eine Farbe ist die des Elements selbst: Ist eine Gruppe verknüpft, behalten deren Elemente mit eigener Farbe diese bei.
+
+Ein Element wird über seine `id` gefunden, sonst über seinen `title`. Hat es keines von beidem, erhält es einen Namen aus seinem Aussehen, sodass es wiedergefunden wird, wenn eine neue Version des Bildes mehr Elemente hat, aber nicht, nachdem es neu gezeichnet wurde. Der Dialog listet die Verknüpfungen auf, deren Element nicht mehr im Bild vorkommt, damit Sie ihnen ein anderes zuweisen können. Benennen Sie die Elemente im Zeichenprogramm, um das zu vermeiden (Inkscape: Objekteigenschaften; Illustrator, Figma: Name der Ebene).
+
+Das Bild wird nur gezeichnet: Skripte, Links, Animationen, HTML darin und alles, was es von anderswo laden würde, werden entfernt. Schriftarten müssen auf dem Gerät installiert sein, das die Seite anzeigt.
+
 ## Hintergrunddienste von Widget-Sets
 
 Die Laufzeitumgebung rendert nur die geöffnete Ansicht und Ansichten mit der Option „Immer rendern“. Ein Widget ist also nur so lange aktiv, wie seine Ansicht angezeigt wird. Ein Widget-Set kann **Hintergrunddienste** aufrufen, die unabhängig von der Ansicht ausgeführt werden müssen – beispielsweise ein Telefon, das angemeldet bleiben muss, um Anrufe entgegenzunehmen, und das den Dialog eines eingehenden Anrufs über der jeweils geöffneten Ansicht anzeigt.
@@ -437,6 +460,13 @@ IOB_URL=http://192.168.178.45:8082 npm run start  # an ioBroker on another machi
 -->
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (@GermanBluefox) New widget `SVG with states` (set `basic`): the elements of your own SVG picture show states as text, color, visibility, opacity, rotation or fill level. They are bound in a dialog, by a click in the picture (#785)
+
+### 2.20.21 (2026-12-23)
+* (@GermanBluefox) The set `google-fonts`, which brings only fonts, is no longer reported as "No widgets found"
+* (@GermanBluefox) Fixed dimmer widget switch state not updating after slider interaction (#778)
+
 ### 2.20.20 (2026-12-21)
 * (@GermanBluefox) The dialog to select an ID offers the views "Rooms" (room, then function) and "Functions" (function, then room) with the devices of type-detector, their types, the names and roles of their states and which of them are required; when only devices or channels can be selected, it shows their connection and error icons (gui-components 10.8.0)
 * (@GermanBluefox) The devices and states in the dialog to select an ID show their icons instead of the first letter of their type
@@ -474,15 +504,6 @@ IOB_URL=http://192.168.178.45:8082 npm run start  # an ioBroker on another machi
 ### 2.20.17 (2026-12-06)
 * (@GermanBluefox) The meter gauge (`tplJqplotGauge`) is laid out as the jqPlot widget did it again. Since it is drawn as SVG, it scaled a drawing of 460x280 into the widget: radii set in px, such as those of the colored bands, shrank with a smaller widget, so it looked like a small gauge inside a big one, and the title was written into the ring with `<br>` shown as text. The gauge is drawn in px of the real size now, with the title as HTML above it; the ticks run from min to max with small ticks between them, and the faint shadow of jqPlot is back (a shadow transparency of 0 turns it off)
 * (@GermanBluefox) The label of an input field (`tplValueInput`) with the look `outlined` - the one of every field that has no look set - is no longer cut off at the top, whatever the height of the widget. The look `filled` can be selected; the list offered `standard` twice
-
-### 2.20.16 (2026-12-05)
-* (@GermanBluefox) The runtime and the editor load their own `remoteEntry.js` with the version of vis-2 in the address. It is the only script whose name does not change with an update, and a cache that kept it - iobroker.pro allowed a year - paired the `remoteEntry.js` of an older vis-2 with the page of a newer one: vis-2 then waited forever and stayed black without a single message, over iobroker.pro in the visu app and in every browser that had opened it before the update
-* (@GermanBluefox) The page no longer throws `null is not an object (evaluating 'window.document.body...')` when its configuration arrives before the body: the background color is set once the body exists
-* (@GermanBluefox) Fixed detection of ID attributes with index >= 100 (e.g. jsontemplate) (#758)
-* (@GermanBluefox) The background of a view covers the whole page again when a kiosk browser styles the page itself. The Android app ioBroker.visu laid `background: white !important` over the page, so only the part that fitted into the window had the color of the view, and everything scrolled to, or shown after turning the device, was white
-* (@GermanBluefox) Export and import of a project report it when the server did not answer in time or the connection was lost. The web adapter 10 gave up on every request after 30 seconds and answered `timeout`, which vis-2 took for a success: the export of a large project stopped without a file and without a message. The web adapter 10.0.2 (`@iobroker/ws-server` 4.6.0) waits as long as the host is still packing, up to 10 minutes. The export is downloaded as a file instead of a `data:` address of the whole ZIP as text (#760)
-* (@GermanBluefox) The export of a project has the option "without images": the editor packs the other files itself, so the file stays small however many pictures the project has, e.g. to attach it to an issue. It can be combined with "anonymize". Imported into the same system, the project keeps the pictures it has
-* (@GermanBluefox) The anonymized export contains `vis-views.json` again when the project shows a picture from another folder (e.g. `/icons-mfd-svg/...`). The anonymizing threw there, so js-controller left the file out
 
 ## License
  Copyright (c) 2021-2026 Denis Haev, https://github.com/GermanBluefox <dogafox@gmail.com>,

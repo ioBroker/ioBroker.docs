@@ -70,6 +70,16 @@ It is suggested to use [socket class](https://github.com/ioBroker/socket-client)
 -->
 
 ## Changelog
+### 5.2.1 (2026-12-29)
+* (@GermanBluefox) Updated the login page: it asks for the code of the two-factor authentication, and after the login it opens web pages only
+
+### 5.2.0 (2026-12-28)
+* (@GermanBluefox) Updated `@iobroker/socket-classes` to 2.14.3: improved the check of the login and of the rights of users without administrator rights
+* (@GermanBluefox) Long requests, e.g. the export of a large vis-2 project, no longer end with "timeout" after 30 seconds
+* (@GermanBluefox) The client works again in Safari before 16.4 (iOS/iPadOS 15 and older)
+* (@GermanBluefox) Sessions end when the user is disabled or deleted or gets a new password
+* (@GermanBluefox) Updated packages
+
 ### 5.1.5 (2026-11-30)
 * (@GermanBluefox) Improved authentication
 * (@GermanBluefox) Updated packages
@@ -80,13 +90,6 @@ It is suggested to use [socket class](https://github.com/ioBroker/socket-client)
 * (@GermanBluefox) Removed news entries of versions that were not published to npm (#201)
 
 ### 5.1.3 (2026-10-14)
-* (@GermanBluefox) Updated packages
-
-### 5.1.2 (2026-10-04)
-* (@GermanBluefox) The copy of the browser client under `build/lib/socket.io.js` is refreshed by the build instead of staying behind. It had stopped at the version of April and still carried the query string of the page into the WebSocket address without encoding it again, so a page whose address contains an encoded `#` - a colour of a chart, for example - produced an address with a fragment, which a browser refuses to open a WebSocket to. Only web 8.x reads this copy; web 9.x takes the client from `@iobroker/ws-server-library` and was never affected
-
-### 5.1.1 (2026-09-24)
-* (@GermanBluefox) Added the HTTP/2 option (enabled by default, with HTTP/1.1 fallback, only used with HTTPS)
 * (@GermanBluefox) Updated packages
 
 ## License

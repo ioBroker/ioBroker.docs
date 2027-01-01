@@ -1,5 +1,5 @@
 ---
-chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{"de":"ioBroker.openepaperlink"},"content":"de/adapterref/iobroker.openepaperlink/README.md"},"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md":{"title":{"de":"Sentry und Datenschutz"},"content":"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md"},"de/adapterref/iobroker.openepaperlink/01-requirements.md":{"title":{"de":"Voraussetzungen"},"content":"de/adapterref/iobroker.openepaperlink/01-requirements.md"},"de/adapterref/iobroker.openepaperlink/02-installation.md":{"title":{"de":"Installation"},"content":"de/adapterref/iobroker.openepaperlink/02-installation.md"},"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md":{"title":{"de":"Instanz und Access Points"},"content":"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md"},"de/adapterref/iobroker.openepaperlink/04-tags.md":{"title":{"de":"Etiketten"},"content":"de/adapterref/iobroker.openepaperlink/04-tags.md"},"de/adapterref/iobroker.openepaperlink/05-layout-editor.md":{"title":{"de":"Layout-Editor und Bibliothek"},"content":"de/adapterref/iobroker.openepaperlink/05-layout-editor.md"},"de/adapterref/iobroker.openepaperlink/06-images.md":{"title":{"de":"Bilder"},"content":"de/adapterref/iobroker.openepaperlink/06-images.md"},"de/adapterref/iobroker.openepaperlink/07-ai-picture.md":{"title":{"de":"KI-Bild"},"content":"de/adapterref/iobroker.openepaperlink/07-ai-picture.md"},"de/adapterref/iobroker.openepaperlink/08-states.md":{"title":{"de":"Datenpunkte"},"content":"de/adapterref/iobroker.openepaperlink/08-states.md"},"de/adapterref/iobroker.openepaperlink/09-monitoring.md":{"title":{"de":"Überwachung"},"content":"de/adapterref/iobroker.openepaperlink/09-monitoring.md"},"de/adapterref/iobroker.openepaperlink/10-script-interface.md":{"title":{"de":"Skript-Schnittstelle"},"content":"de/adapterref/iobroker.openepaperlink/10-script-interface.md"},"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md":{"title":{"de":"Fehlerbehebung"},"content":"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md"},"de/adapterref/iobroker.openepaperlink/13-examples.md":{"title":{"de":"Beispiele"},"content":"de/adapterref/iobroker.openepaperlink/13-examples.md"},"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md":{"title":{"de":"Tasten und LED"},"content":"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md"},"de/adapterref/iobroker.openepaperlink/15-pages.md":{"title":{"de":"Seiten"},"content":"de/adapterref/iobroker.openepaperlink/15-pages.md"},"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md":{"title":{"de":"Hinweis, Blockly und Etikettbild"},"content":"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md"}}}
+chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{"de":"ioBroker.openepaperlink"},"content":"de/adapterref/iobroker.openepaperlink/README.md"},"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md":{"title":{"de":"Sentry und Datenschutz"},"content":"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md"},"de/adapterref/iobroker.openepaperlink/01-requirements.md":{"title":{"de":"Voraussetzungen"},"content":"de/adapterref/iobroker.openepaperlink/01-requirements.md"},"de/adapterref/iobroker.openepaperlink/02-installation.md":{"title":{"de":"Installation"},"content":"de/adapterref/iobroker.openepaperlink/02-installation.md"},"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md":{"title":{"de":"Instanz und Access Points"},"content":"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md"},"de/adapterref/iobroker.openepaperlink/04-tags.md":{"title":{"de":"Etiketten"},"content":"de/adapterref/iobroker.openepaperlink/04-tags.md"},"de/adapterref/iobroker.openepaperlink/05-layout-editor.md":{"title":{"de":"Layout-Editor und Bibliothek"},"content":"de/adapterref/iobroker.openepaperlink/05-layout-editor.md"},"de/adapterref/iobroker.openepaperlink/06-images.md":{"title":{"de":"Bilder"},"content":"de/adapterref/iobroker.openepaperlink/06-images.md"},"de/adapterref/iobroker.openepaperlink/07-ai-picture.md":{"title":{"de":"KI-Bild"},"content":"de/adapterref/iobroker.openepaperlink/07-ai-picture.md"},"de/adapterref/iobroker.openepaperlink/08-states.md":{"title":{"de":"Datenpunkte"},"content":"de/adapterref/iobroker.openepaperlink/08-states.md"},"de/adapterref/iobroker.openepaperlink/09-monitoring.md":{"title":{"de":"Überwachung"},"content":"de/adapterref/iobroker.openepaperlink/09-monitoring.md"},"de/adapterref/iobroker.openepaperlink/10-script-interface.md":{"title":{"de":"Skript-Schnittstelle"},"content":"de/adapterref/iobroker.openepaperlink/10-script-interface.md"},"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md":{"title":{"de":"Fehlerbehebung"},"content":"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md"},"de/adapterref/iobroker.openepaperlink/13-examples.md":{"title":{"de":"Beispiele"},"content":"de/adapterref/iobroker.openepaperlink/13-examples.md"},"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md":{"title":{"de":"Tasten und LED"},"content":"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md"},"de/adapterref/iobroker.openepaperlink/15-pages.md":{"title":{"de":"Seiten"},"content":"de/adapterref/iobroker.openepaperlink/15-pages.md"},"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md":{"title":{"de":"Hinweis, Blockly und Etikettbild"},"content":"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md"},"de/adapterref/iobroker.openepaperlink/17-qr-code.md":{"title":{"de":"QR-Code"},"content":"de/adapterref/iobroker.openepaperlink/17-qr-code.md"}}}
 ---
 # Instanz und Access Points
 
@@ -66,14 +66,32 @@ dieselben wie in der Weboberfläche des AP:
   Änderung hier braucht vor dem Speichern eine Rückfrage; ein Kanalwechsel lässt alle Etiketten den AP neu suchen. US-Kanäle sind in Europa nicht erlaubt.
 - **Neustart** startet den AP neu (mit Rückfrage). Die Etiketten behalten ihren Inhalt.
 - **Neu lesen** liest die Einstellungen erneut vom AP. Dabei sucht der AP auch nach anderen APs im Netz.
-- **Schriften und Platz:** zeigt den freien Speicher des AP und welche mitgelieferten Schriften fehlen. Mit
-  **Hochladen** legt der Adapter sie auf alle APs (nach Rückfrage, mit Platzprüfung). Schriften braucht der JSON-Weg
-  (siehe [Layout-Editor](/#/docs/adapterref/iobroker.openepaperlink/05-layout-editor.md#schriften)).
-
-Bei mehreren APs gilt: Alle APs sollten dieselben Schriften haben, denn jeder AP kann ein Etikett zeichnen.
+- **Schriften und Platz:** zeigt die Schriften aller APs nebeneinander, siehe [Schriften und Platz](#schriften-und-platz).
 
 Die Einstellungen stehen auch als Datenpunkte unter `aps.<schlüssel>.settings.*`. Was dort beschreibbar ist, schreibt der
 Adapter an den AP und liest es zurück.
+
+### Schriften und Platz
+
+![Tabelle "Schriften und Platz" mit zwei Access Points](../../docs/images/de/ap-fonts.png)
+
+Der JSON-Weg braucht Schriften auf dem AP (siehe [Layout-Editor](/#/docs/adapterref/iobroker.openepaperlink/05-layout-editor.md#schriften)). Alle APs sollten
+dieselben Schriften haben, denn jeder AP kann ein Etikett zeichnen. Die Tabelle steht in den Einstellungen jedes AP und
+zeigt immer alle APs:
+
+- Oben steht je AP der freie Speicher, in jeder Zeile eine Schrift mit Herkunft (mitgeliefert, vom Adapter erzeugt,
+  fremd) und Größe.
+- Je AP steht dort **vorhanden**, **fehlt** oder **andere Größe**. Verglichen werden Name und Größe.
+- **Benutzt von** nennt die gespeicherten Layouts, die diese Schrift verwenden.
+- **Hochladen** legt eine Schrift auf jeden AP, dem sie fehlt (nach Rückfrage, mit Platzprüfung). Liegt am AP eine
+  andere Datei mit demselben Namen, heißt der Knopf **Prüfen und ersetzen**: Eine frühere Fassung des Adapters ersetzt er
+  nach Rückfrage, jede andere Datei bleibt unverändert.
+
+**Schriften abgleichen** zeigt alle Schriften des Adapters, die auf mindestens einem AP fehlen, mit Größe, Ziel-APs und
+dem freien Platz danach. Angehakt sind die Schriften, die schon auf einem AP liegen oder die ein Layout braucht; die
+Haken lassen sich ändern. Erst der Knopf **Hochladen** startet die Übertragung, danach steht zu jeder Schrift das
+Ergebnis. Der Abgleich ersetzt nur frühere Fassungen des Adapters, andere Dateien bleiben unverändert. Fremde Schriften lädt der Adapter nicht hoch: Sie lassen
+sich in der Weboberfläche des AP übertragen. Zum Abgleichen müssen alle APs online sein.
 
 ## Reiter "Geister"
 

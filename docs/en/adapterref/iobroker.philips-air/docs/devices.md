@@ -1,5 +1,5 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.philips-air/README.md":{"title":{"en":"ioBroker.philips-air"},"content":"en/adapterref/iobroker.philips-air/README.md"},"en/adapterref/iobroker.philips-air/docs/devices.md":{"title":{"en":"Devices and settings"},"content":"en/adapterref/iobroker.philips-air/docs/devices.md"},"en/adapterref/iobroker.philips-air/docs/devices_de.md":{"title":{"en":"Geräte und Einstellungen"},"content":"en/adapterref/iobroker.philips-air/docs/devices_de.md"},"en/adapterref/iobroker.philips-air/docs/CX3550.md":{"title":{"en":"Philips/Versuni CX3550/01"},"content":"en/adapterref/iobroker.philips-air/docs/CX3550.md"},"en/adapterref/iobroker.philips-air/docs/CX7550.md":{"title":{"en":"Philips/Versuni CX7550/01"},"content":"en/adapterref/iobroker.philips-air/docs/CX7550.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.philips-air/README.md":{"title":{"en":"ioBroker.philips-air"},"content":"en/adapterref/iobroker.philips-air/README.md"},"en/adapterref/iobroker.philips-air/docs/devices.md":{"title":{"en":"Devices and settings"},"content":"en/adapterref/iobroker.philips-air/docs/devices.md"},"en/adapterref/iobroker.philips-air/docs/devices_de.md":{"title":{"en":"Geräte und Einstellungen"},"content":"en/adapterref/iobroker.philips-air/docs/devices_de.md"},"en/adapterref/iobroker.philips-air/docs/CX3550.md":{"title":{"en":"Philips/Versuni CX3550/01"},"content":"en/adapterref/iobroker.philips-air/docs/CX3550.md"},"en/adapterref/iobroker.philips-air/docs/CX7550.md":{"title":{"en":"Philips/Versuni CX7550/01"},"content":"en/adapterref/iobroker.philips-air/docs/CX7550.md"},"en/adapterref/iobroker.philips-air/AGENTS.md":{"title":{"en":"AGENTS.md - rules for contributors and their AI assistants"},"content":"en/adapterref/iobroker.philips-air/AGENTS.md"}}}
 ---
 # Devices and settings
 
@@ -36,6 +36,7 @@ Over CoAP the device pushes its status on its own, so there is no polling. Some 
 | Your device                                                                                          | Model to select |
 | ---------------------------------------------------------------------------------------------------- | --------------- |
 | AC2889 and the other classic purifiers, for example AC1214, AC2729, AC2939, AC3059, AC3829 or AC4236 | `AC2889`        |
+| AC0950/10 purifier                                                                                   | `AC0950`        |
 | AC3221                                                                                               | `AC3221`        |
 | AC3421/13 2-in-1 purifier/humidifier                                                                 | `AC3421`        |
 | AC3737/10 2-in-1 purifier/humidifier                                                                 | `AC3737`        |
@@ -43,13 +44,26 @@ Over CoAP the device pushes its status on its own, so there is no polling. Some 
 | CX7550/01 tower fan                                                                                  | `CX7550`        |
 | Anything else, or if you are unsure                                                                  | `Generic`       |
 
-The classic purifiers all report the same plain keys (`pwr`, `om`, `mode` and so on), which is why one entry covers the whole family. Confirmed on real hardware so far: AC2729, AC2889, AC3221, AC3421/13, AC3829, AC4236/14, CX3550/01 and CX7550/01.
+The classic purifiers all report the same plain keys (`pwr`, `om`, `mode` and so on), which is why one entry covers the whole family. Confirmed on real hardware so far: AC0950/10, AC2729, AC2889, AC3221, AC3421/13, AC3829, AC4236/14, CX3550/01 and CX7550/01.
 
 The model number on its own tells you nothing about the register set: the AC4236/14 carries a higher number than the AC3221, yet it is a classic device and needs `AC2889`. Pick the entry that matches the keys your device reports, not the one that looks closest to its name.
 
 If you are unsure, connect with `Generic` first and look at the raw keys under `unknownStates`: plain names such as `pwr` or `pm25` mean a classic device, keys such as `D03102` mean a next-generation device. If your device turns out to be a next-generation model that is not in the list, please open an issue with a debug log - that is how the CX7550/01 and the AC3221 were added.
 
 ## Notes on the individual models
+
+### The `AC0950` and its filter reset buttons
+
+The AC0950/10 is a next-generation purifier and is reached over CoAP. Tested on the device: mode, timer, the filter readings (they match the app) and resetting the cleaning counter.
+
+It has a single filter with two counters, and the adapter creates a reset button for each of them under `control`:
+
+| Button                | When to press it               | Counter it sets back              | Shown in the app as | Status                       |
+| --------------------- | ------------------------------ | --------------------------------- | ------------------- | ---------------------------- |
+| `resetFilterCleaning` | after cleaning the filter      | `filter.preFilterCleanInHours`    | Filter cleaning     | confirmed on the device      |
+| `resetFilterLife`     | after fitting a **new** filter | `filter.hepaFilterReplaceInHours` | Filter life         | not tested on the device yet |
+
+Write `true` to press a button. The adapter then sets the counter back to the total runtime the device itself reports (`preFilterTotalHours` or `hepaFilterTotalHours`). The buttons appear once the device has reported that total. A reset cannot be undone, so only use `resetFilterLife` when the filter has really been replaced.
 
 ### The 2-in-1 models `AC3421` and `AC3737`
 

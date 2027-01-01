@@ -80,13 +80,18 @@ DSP-W115 and other *newer* devices use a completely different protocol and a dif
   (If the device does not connect to your wifi or the device does not accept login via the PIN please try again. Press the button on the device until it lights up red in order to reset.
 
 ## Changelog
-### 2.1.1 (2026-12-15)
-- (copilot) Adapter requires node.js >= 22.19.0 now
-- (Garfonso) Dependencies have been updated
 <!-- 
 	Placeholder for next versions (this needs to be indented):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (Garfonso) Dependencies have been updated
+- (Garfonso) Siren: changes of the duration are acknowledged
+- (Garfonso) Auto detection takes MAC and model of websocket devices from mDNS and no longer logs in with an invalid PIN
+
+### 2.1.1 (2026-12-15)
+- (copilot) Adapter requires node.js >= 22.19.0 now
+- (Garfonso) Dependencies have been updated
 
 ### 2.1.0 (2026-10-12)
 - (Garfonso) feat: sensitivity, backoff time and detection of motion detectors can be changed with states

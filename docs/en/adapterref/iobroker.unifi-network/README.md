@@ -98,6 +98,7 @@ Tests against a real controller and recorded fixtures:
     Writes to `test/fixtures/local/<version>/events/{handled,ignored,unknown}/`. Enter at the prompt uses 15 minutes.
 
     - `-- --missing`: only writes files that do not exist yet
+    - `-- --client=<mac>`: records every message of one client with its time of arrival instead, e.g. to analyze a wrong online state. Writes a new file to `test/fixtures/local/client-traces/` on every run, the event fixtures are not changed
     - `-- --dry-run`: only shows which files would be written
     - `-- --no-anonymize`: stores the raw data without anonymization
 
@@ -118,6 +119,16 @@ Fixtures are stored in `test/fixtures/local/` and are git-ignored, as they conta
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 1.7.1 (2026-12-28)
+- (Scrounger) dependencies updated
+- (GermanBluefox) state `isOnline` of clients has the role `sensor.presence` instead of `indicator.reachable`
+- (krobipd) frequency of clients that roam to a 6 GHz radio (`6e`) is shown as `6 GHz`
+- (krobipd) selection lists of the settings are requested only once from the controller and loaded again after a failed request
+- (Scrounger) states are set back to the last confirmed value if a command is rejected
+- (Scrounger) WLAN blacklist / whitelist settings are shown if only WLAN is enabled
+- (Scrounger) `isOnline` of clients and guests that left the WLAN no longer changes back to `true`, if the controller sends them again without access point (#172)
+- (Scrounger) events of clients excluded by the blacklist / whitelist are ignored, log messages no longer show `undefined` as client name
+
 ### 1.7.0 (2026-12-09)
 - (Scrounger) Network >= 11.x types adopted
 - (Scrounger) dependencies updated
@@ -134,12 +145,6 @@ Fixtures are stored in `test/fixtures/local/` and are git-ignored, as they conta
 - (Scrounger) state properties (step, expert, icon) and timestamps updated correctly
 - (Scrounger) warning texts corrected
 - (Scrounger) performance optimizations
-
-### 1.6.1 (2026-11-20)
-
-- (Scrounger) bug fixes found by adapter checker
-- (Scrounger) bug fixes
-- (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
 
 ## License
 

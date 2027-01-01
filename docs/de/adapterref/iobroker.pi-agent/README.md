@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.pi-agent/README.md
 title: ioBroker.pi-Agent
-hash: lqUrW055ryXfr9nx4l/RXnrSW/1G3oWwX+rYKTQK1PM=
+hash: rAxOZpfwGru3BM9JaJdDcmY81aKwB2P7aYdV22b0Tqc=
 ---
 ![Logo](../../../en/adapterref/iobroker.pi-agent/admin/pi-agent.png)
 
@@ -356,14 +356,17 @@ sauber ist, und sie warnt nur, sie schützt nicht: Ein bösartiger Adapter läuf
 **Seite "Health" von admin** (admin mit Systemzustand, `getHealth`): Die Ergebnisse der letzten vollständigen Prüfung, der täglichen oder einer im Chat angeforderten, werden dort ebenfalls im Bereich "Sicherheit" angezeigt und fließen in dessen Bewertung ein: kritisch als Fehler, hoch und mittel als Warnung, niedrig als Information; Hinweise zählen nicht. Akzeptierte Befunde bleiben außen vor, bei ausgeschalteter Prüfung wird nichts gesendet, und admin erhält die Antwort sofort, ohne eine neue Prüfung.
 
 - **Pakete:** alle installierten Pakete und Versionen aus `package-lock.json` im ioBroker-Stammverzeichnis des Hosts, mit den
-  Adaptern, die jedes Paket einbinden (ohne Netzwerkzugriff).
-- **Bekannte bösartige und verwundbare Versionen** (Umfang `full`): Die Liste wird mit
-  [OSV.dev](https://osv.dev) abgeglichen (`querybatch`, Ökosystem npm). Es werden nur Paketnamen und Versionen gesendet. Eine bekannte
-  bösartige Version (`MAL-…`, OpenSSF-Liste bösartiger Pakete) ist **kritisch**; Schwachstellen zählen ab **hoch**
-  (Schweregrad der Datenbank oder ihr CVSS-3-Wert), mit der Version, die sie behebt. Pro Paketversion listet ein Befund alle seine Warnmeldungen auf. Ein Adapter ohne aktivierte Instanz auf diesem Host wird als `(off)` markiert. Die
+  Adaptern, die jedes Paket einbinden (ohne Netzwerkzugriff). Ohne diese Datei wird die Liste verwendet, die npm in
+  `node_modules/.package-lock.json` führt.
+- **Bekannte schadhafte und verwundbare Versionen** (Umfang `full`): Die Liste wird mit
+  [OSV.dev](https://osv.dev) (`querybatch`, Ökosystem npm) abgeglichen. Dabei werden nur Paketnamen und Versionen übermittelt. Eine bekannte
+  schadhafte Version (`MAL-…`, OpenSSF Malicious Packages) ist **kritisch**. `0.0.1-security`, der leere Platzhalter, den npm
+  anstelle eines entfernten Pakets veröffentlicht, ist ein Hinweis, sofern er kein Installationsskript enthält oder nicht von npm stammt.
+  Schwachstellen zählen ab **hoch** (Schweregrad der Datenbank oder CVSS-3-Wert), mit der Version, die sie behebt. Pro Paketversion
+  wird ein Befund ausgegeben, der alle zugehörigen Hinweise auflistet. Ein Adapter ohne aktivierte Instanz auf diesem Host wird als `(off)` markiert. Die
   Antworten werden einen Tag lang gespeichert.
-  Sie lässt sich im Reiter **Sicherheit** ausschalten ("Paketversionen mit OSV.dev prüfen", standardmäßig an). Ist osv.dev nicht erreichbar,
-  weist der Bericht unter `notChecked` darauf hin, statt fehlzuschlagen.
+  Dies kann im Tab **Sicherheit** deaktiviert werden ("Paketversionen mit OSV.dev prüfen", standardmäßig aktiviert). Ist
+  osv.dev nicht erreichbar, weist der Bericht unter `notChecked` darauf hin, statt fehlzuschlagen.
 - **Herkunft der Adapter:** nicht aus dem in Admin gewählten ioBroker-Repository, nicht aus npm installiert (GitHub, eine URL
   oder ein `.tgz`, `common.installedFrom`) - beides sind **Hinweise**, keine Alarme; bei Umfang `full` zusätzlich eine installierte Version,
   die nicht auf npm veröffentlicht ist.
@@ -373,7 +376,22 @@ sauber ist, und sie warnt nur, sie schützt nicht: Ein bösartiger Adapter läuf
 - **Neu seit der letzten Prüfung:** neue Adapter und Adapterversionen (Hinweise), Pakete, die hinzugekommen sind und bei der Installation ein Skript ausführen (`preinstall`, `install`, `postinstall`; **mittel**), sowie JavaScript-Skripte, die hinzugefügt oder geändert wurden und riskante Aufrufe verwenden (`exec`, `child_process`, `eval` **mittel**; `require`, Dateizugriff, Netzwerk **niedrig**). Jeder Fund, der bei der letzten Prüfung noch nicht vorhanden war, ist mit `new` markiert.
 - **Täglich und nach einer Installation** (Reiter **Sicherheit**, "Täglich prüfen und neue Funde melden", standardmäßig aktiviert, um 06:30 Uhr in der Zeitzone des Hauses): pi-agent führt die vollständige Prüfung selbstständig durch und ein weiteres Mal 10 Minuten nachdem ein Adapter installiert oder aktualisiert wurde. Es werden nur die neuen Funde gemeldet, nicht die Hinweise, und zwar an die Benachrichtigungen von ioBroker (die Glocke im Admin; kritische und hohe Funde als Alarm) sowie an die Messenger-Chats, jeweils wie dort ausgewählt. Die erste Prüfung meldet die Anzahlen einmal. Die Benachrichtigungen können vom Adapter notification-manager weitergeleitet werden. Die Nachrichten erscheinen in der Sprache des Systems. Mit "Nachrichten in der Sprache des Chats" erhält jeder Chat sie in seiner eigenen Sprache: die, die mit `ru`, `de`, … für Sprachnachrichten gewählt wurde, sonst die Sprache seiner letzten Nachrichten (Englisch, Deutsch oder Russisch; andere Sprachen erhalten die des Systems).
 - Der Umfang `quick` verwendet kein Netzwerk (Pakete, Herkunft, Konfiguration und geänderte Dateien); `full` (Standard) fragt zusätzlich OSV.dev und npm ab.
-- **Verhalten des Hosts** (Linux, Reiter **Sicherheit**, "Ports, Verbindungen und CPU überwachen", standardmäßig aktiviert): Alle 5 Minuten liest pi-agent aus `/proc`, welche Ports offen sind und von welchem Prozess, mit welchen öffentlichen Adressen die Prozesse des ioBroker-Benutzers kommunizieren und wie hoch deren CPU-Last ist. Es wird kein Befehl ausgeführt und nichts gesendet. Der Zustand wird in `security-behaviour.json` im Datenverzeichnis gespeichert. Zunächst lernt das System, was üblich ist (einen Tag für Ports und Prozesse, eine Woche für Adressen), und meldet danach eine Woche lang, was neu hinzugekommen ist: ein Port, der auf allen Schnittstellen offen ist (**mittel**; nur auf diesem Host: Hinweis), ein bisher nicht beobachteter Prozess des ioBroker-Benutzers (Hinweis), ein Netzwerk (IPv4 /24, IPv6 /48), mit dem ein Prozess bisher nicht kommuniziert hat (Hinweis), eine Verbindung zu einem Port, den Mining-Pools verwenden (**hoch**, sofort), sowie ein Prozess mit 80 % oder mehr eines CPU-Kerns über eine Stunde (**mittel** bei einem Adapter, **hoch** bei einem anderen Prozess des ioBroker-Benutzers). Verbindungen, die kürzer als die 5 Minuten zwischen zwei Messungen dauern, werden nicht erfasst. Ohne `/proc` (Windows, macOS) wird nur die CPU-Last der Instanzen dieses Hosts überwacht, und zwar aus den Zuständen `system.adapter.<instance>.cpu`, die js-controller auf jedem System schreibt. Ports, Verbindungen und andere Prozesse werden dort als nicht geprüft aufgeführt.
+- **Verhalten des Hosts** (Linux, Tab **Sicherheit**, "Ports, Verbindungen und CPU überwachen", standardmäßig aktiviert): Alle 5
+  Minuten liest pi-agent aus `/proc`, welche Ports offen sind und welcher Prozess sie nutzt, welche öffentlichen Adressen die Prozesse
+  des ioBroker-Benutzers ansprechen und wie hoch deren CPU-Last ist. Es wird kein Befehl ausgeführt und nichts gesendet. Der Zustand wird im
+  Datenverzeichnis in `security-behaviour.json` gespeichert. Zunächst lernt das System, was üblich ist (einen Tag für Ports und Prozesse,
+  eine Woche für Adressen), und meldet danach eine Woche lang, was neu auftritt: ein Port, der auf allen Schnittstellen offen ist (**mittel**; nur
+  auf diesem Host: Hinweis), ein Prozess des ioBroker-Benutzers, der zuvor nicht gesehen wurde (Hinweis), ein Netz (IPv4 /24, IPv6 /48), mit dem ein Prozess
+  zuvor nicht kommuniziert hat (Hinweis), eine Verbindung zu einem Port, den Mining-Pools verwenden (**hoch**, sofort, ein Befund pro Prozess,
+  Netz und Port; nicht für die Homematic-IP-Cloud des Adapters hmip), sowie ein Prozess mit
+  80 % oder mehr eines CPU-Kerns über eine Stunde (**mittel** für einen Adapter, **hoch** für einen anderen Prozess des ioBroker-
+  Benutzers). Verbindungen, die kürzer als die 5 Minuten zwischen zwei Messungen dauern, werden nicht erfasst. UDP-Ports aus dem Bereich, den das
+  System Clients zuweist (32768 bis 60999, sofern nicht geändert), werden nicht gemeldet, da jede Anfrage einen weiteren öffnet.
+  Ein Programm, das nach jedem Start einen TCP-Port aus diesem Bereich erhält (etwa der Player von Spotify Connect), ergibt einen Befund und nicht
+  einen pro Start; ein Port mehr als zuvor wird erneut gemeldet.
+  Kann das System die Sockets eines Prozesses nicht anzeigen, nennt der Bericht ihn unter `notChecked`.
+  Ohne `/proc` (Windows, macOS) wird nur die CPU-Last der Instanzen dieses Hosts überwacht, und zwar aus den Datenpunkten
+  `system.adapter.<instance>.cpu`, die js-controller auf jedem System schreibt. Ports, Verbindungen und andere Prozesse werden dort als nicht geprüft aufgeführt.
 - **Genauere Prüfung durch das Modell, nur auf Anfrage** (Werkzeug `security_review`): Fragen Sie etwa "Was wurde in X geändert?", "Sieh dir das Installationsskript von Y an" oder "Was macht das Skript Z?". EIN Paket, eine Datei oder ein Skript wird in einem eigenen Modellaufruf **ohne Werkzeuge** verarbeitet, als Daten zwischen Markierungen mit einem zufälligen Namen, mit der Regel, nichts darin zu befolgen. Der Agent selbst sieht den Code nie, sondern nur die Erklärung. Bei einem Paket, dessen Codedateien sich ohne neue Version geändert haben, werden die installierten Dateien mit derselben Version auf npm verglichen (das Tarball wird gegen die Integrität in `package-lock.json` geprüft), sodass das Modell den Unterschied sieht. Ohne eine solche Änderung: `package.json` und die Dateien, die sein Installationsskript ausführt, oder die genannten Dateien. Höchstens 40 000 Zeichen Code und 1 500 Tokens Antwort, ein Modellaufruf pro Prüfung (nicht, wenn das tägliche Tokenlimit erreicht ist). Das Protokoll nennt die Tokens und die Kosten. Die Antwort erklärt, was der Code tut. Sie ist niemals ein Urteil darüber, dass ein Paket sauber ist.
 - **Akzeptierte Funde** (Werkzeug `security_accept`): Sagen Sie "Das ist mein eigener Adapter von GitHub, der ist in Ordnung", dann bietet der Agent an, den Fund zu akzeptieren. Sie bestätigen dies im Chat. Ein akzeptierter Fund wird aus den Funden, den Anzahlen und den Nachrichten herausgenommen (die Antwort nennt, wie viele akzeptiert sind), bis sich etwas ändert: Eine neue Version des Pakets ist ein neuer Fund. Ein schädliches Paket kann nicht akzeptiert werden. Bitten Sie um die Liste der akzeptierten Funde oder darum, einen davon zurückzunehmen.
 
@@ -456,10 +474,20 @@ Ein Gespräch erinnert sich an alles Gesagte, aber die Gespräche kennen einande
 Die Gespräche finden statt `session.sqlite` im Instanzdatenverzeichnis, das die ioBroker-Sicherung nicht enthält. Die Registerkarte „ **Sicherung“** speichert sie dort, wo sie gespeichert werden:
 
 - **Die Funktion „Backup erstellen“** schreibt eine konsistente, gzip-komprimierte Kopie des Speichers zusammen mit der Zuordnung der Messenger-Chats in den Speicherordner. `pi-agent.0.storage/backups` (Admin → **Dateien** ). ioBroker- und BackItUp-Backups sichern diesen Ordner. Der Agent arbeitet während der Sicherung weiter.
-- **Automatische Datensicherung** : täglich (Standard) oder wöchentlich, gezählt ab der letzten Datensicherung, auch nach einem Neustart; eine fällige Datensicherung wird fünf Minuten nach dem Start ausgeführt. „Automatische Datensicherungen aufzubewahren“ (Standard 7) löscht die ältesten automatischen Datensicherungen; manuell erstellte Datensicherungen und Sicherheitskopien werden niemals gelöscht.
+- **Automatische Sicherung**: täglich (Standard) oder wöchentlich, gezählt ab der letzten Sicherung, auch nach einem Neustart. Eine fällige Sicherung
+  läuft fünf Minuten nach dem Start. "Automatische Sicherungen behalten" (Standard 7) löscht die ältesten automatischen
+  Sicherungen. Manuell erstellte Sicherungen und Sicherheitskopien werden nie gelöscht, außer den älteren Kopien vor einer Bibliotheksaktualisierung.
 - **Die Wiederherstellung** ersetzt die Konversationen durch die ausgewählte Sicherung und startet die Instanz neu. Die aktuellen Konversationen werden zuerst als Sicherheitskopie gespeichert (`pi-agent-prerestore-….sqlite.gz` Anfragen, die in der Warteschlange standen, werden verworfen.
-- **Vor einem Bibliotheks-Update**: Der erste Start mit einer anderen Version der Store-Bibliothek (Pi Durable) sichert zuerst die Unterhaltungen (`pi-agent-preupgrade-….sqlite.gz`, wird nie automatisch gelöscht). Neuere Versionen der Bibliothek schreiben den Store möglicherweise in einem Format, das ältere pi-agent-Versionen nicht lesen können; diese Kopie ist der Weg zurück. Schlägt das Kopieren fehl, wird der Store nicht geöffnet, und der Start wird beim nächsten Start erneut versucht.
-- **Kopieren auf einen externen Server (SFTP)** : Jedes Backup wird zusätzlich auf einen anderen Computer, z. B. ein NAS, per SFTP-Protokoll kopiert (ohne Mounten, ohne sudo). Der Upload wird wie folgt beschrieben: `.part` Die Datei wird nach Fertigstellung umbenannt; der Fingerabdruck des Servers kann so ermittelt werden. Verwenden Sie einen Benutzer, der ausschließlich Schreibrechte im Zielverzeichnis besitzt. Die Datei enthält den vollständigen Text der Konversationen und ist serverseitig nicht verschlüsselt.
+- **Vor einer Bibliotheksaktualisierung**: Beim ersten Start mit einer anderen Version der Store-Bibliothek (Pi Durable) werden zuerst die
+  Unterhaltungen gesichert (`pi-agent-preupgrade-….sqlite.gz`). Neuere Versionen der
+  Bibliothek können den Store in einem Format schreiben, das ältere pi-agent-Versionen nicht lesen können. Diese Kopie ist der Weg zurück. Schlägt
+  das Kopieren fehl, wird der Store nicht geöffnet und der Start beim nächsten Mal erneut versucht. Die neuesten zwei dieser
+  Kopien bleiben erhalten; ältere werden beim Start gelöscht, nachdem der Store erfolgreich geöffnet wurde. Sie verbleiben auf dem
+  ioBroker-Host und werden nicht auf den externen Server kopiert.
+- **Kopie auf einen externen Server (SFTP)**: Jede manuell oder automatisch erstellte Sicherung wird zusätzlich auf einen anderen Rechner kopiert, z. B. ein NAS, und zwar mit dem
+  Protokoll SFTP selbst (keine Einbindung, kein sudo). Die Übertragung wird als `.part` geschrieben und nach Abschluss umbenannt. Der
+  Fingerabdruck des Servers kann fest hinterlegt werden. Verwenden Sie einen Benutzer, der nur in das Zielverzeichnis schreiben darf. Die Datei enthält den
+  vollständigen Text der Unterhaltungen und ist auf dem Server nicht verschlüsselt.
 - **Wiederherstellung vom externen Server** , z. B. nach einer Neuinstallation: Geben Sie die SFTP-Einstellungen ein, aktivieren Sie die Kopierfunktion, speichern Sie die Daten und wählen Sie dann eine Sicherung auf dem Server aus.
 
 Die Staaten `backup.last`, `backup.size`, `backup.lastRemote` Und `backup.remoteError` Zeigen Sie das letzte Backup und die letzte Kopie an.
@@ -471,35 +499,28 @@ Die Staaten `backup.last`, `backup.size`, `backup.lastRemote` Und `backup.remote
     ### **WORK IN PROGRESS**
 -->
 
-### 0.16.1 (2026-12-26)
+### 0.16.7 (2026-12-27)
 
-- (GermanBluefox) New column "In jobs without confirmation" in the write permissions: background jobs may write these states without asking, also a job that reports only by voice. Off by default
+- (sadam6752-tech) Security check: a program that gets another TCP port from the system after every start (such as the player of Spotify Connect) is reported once and no longer after every restart
+- (sadam6752-tech) Security check: a program started through the dynamic loader is reported with its own name instead of `ld-linux-x86-64.so.2`
 
-### 0.16.0 (2026-12-23)
+### 0.16.6 (2026-12-27)
 
-- (sadam6752-tech) New, off by default: "What are my habits?" in a messenger or the admin chat sends a report of what is switched by hand at about the same time on most days, and of the values of scripts you regularly correct, computed from ioBroker.recorder on your host, without the language model
-- (sadam6752-tech) New, off by default: suggestions from the habits in the messenger, with a check against the past days, two buttons and a limit per week; nothing is switched or created
-- (sadam6752-tech) Fixed: a request that arrived while the instance started was not continued when the instance was restarted again before the answer
-- (sadam6752-tech) Fixed: "on", "1" or "yes" for a switch was written as `false`; an unclear value is now refused
-- (sadam6752-tech) Fixed: a job with an interval started its interval anew at every restart before its first run
-- (sadam6752-tech) Security check: a second change of the same package is reported again, also after the first one was accepted; a check without network or while npm installs something no longer forgets what was seen and accepted. Accepted "changed files" findings are shown once more after the update
-- (sadam6752-tech) Security check: logins, HTTPS and the Node.js version are no longer checked here, the page "Health" of admin (8.4 or newer) does that; without that page the report names them as not checked
-- (sadam6752-tech) An unexpected error in the background goes to the log instead of stopping the instance; an unreadable `telegram.chats` no longer prevents the start
-- (sadam6752-tech) `house_events` names the script that switched something
+- (sadam6752-tech) Security check: an adapter updated within a day after its new version was published is no longer reported as "not published on npm"; the list of versions is read again before that is reported
+- (sadam6752-tech) The SFTP library ssh2 is updated to 2.0.0 and @iobroker/adapter-core to 3.5.0
 
-### 0.15.6 (2026-12-22)
+### 0.16.5 (2026-12-27)
 
-- (GermanBluefox) `sendTo` "ask" takes `once: true`: the conversation starts anew, without the earlier questions in the history
+- (sadam6752-tech) Only the newest two copies made before a library update (`pi-agent-preupgrade-….sqlite.gz`) are kept. Until now they were never deleted and made the ioBroker backup larger with every library update; older ones are deleted at the first start with this version, once the conversations have been opened
 
-### 0.15.5 (2026-12-21)
+### 0.16.4 (2026-12-26)
 
-- (sadam6752-tech) The pi libraries (chord, pi-ai, pi-codemode, pi-durable, pi-schema) are updated from 1.8.0 to 1.10.0. 0.15.4 and older cannot continue the conversations after that; at the first start the conversations are saved first (`pi-agent-preupgrade-….sqlite.gz`), to go back install 0.15.4 and restore this copy
-- (sadam6752-tech) Code mode: the instructions no longer repeat the descriptions of all tools, which makes each request of a new conversation shorter; a script looks them up when it needs them
+- (sadam6752-tech) Security check: on a host without `package-lock.json` the packages were not checked at all; now the list npm keeps in `node_modules/.package-lock.json` is used. Known malicious and vulnerable versions there are reported for the first time after the update
 
-### 0.15.4 (2026-12-16)
+### 0.16.3 (2026-12-26)
 
-- (sadam6752-tech) Security check: the findings of the last full check are shown on the page "Health" of admin (message `getHealth`, area "Security"), without the settings admin checks itself and without notes and accepted findings
-- (sadam6752-tech) The pi libraries (chord, pi-ai, pi-codemode, pi-durable, pi-schema) are updated from 1.7.0 to 1.8.0. The store of the conversations gets schema 3, which 0.15.3 and older cannot use; at the first start the conversations are saved first (`pi-agent-preupgrade-….sqlite.gz`), to go back install 0.15.3 and restore this copy
+- (sadam6752-tech) Security check: the changing ports of UDP clients (32768 to 60999, or the range set on the host) are no longer reported as new open ports; those already found are dropped
+- (sadam6752-tech) Security check: when the system does not show whose connections those of a process are, the report names the process under "not checked", and connections to ports of mining pools are found anyway
 
 Older changes are listed in CHANGELOG_OLD.md.
 

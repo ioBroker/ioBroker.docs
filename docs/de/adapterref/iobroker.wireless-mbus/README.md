@@ -3,12 +3,12 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.wireless-mbus/README.md
 title: ioBroker.wireless-mbus
-hash: UTUPF4VCGlqBEEFT8DU2lu8fukM4O0YAx5zCw7Mi7kE=
+hash: SmBDwMXTABLpAQhd/wrWpeE6iGM2yiNc5Bc58vOIGc8=
 ---
 ![Logo](../../../en/adapterref/iobroker.wireless-mbus/admin/wireless-mbus.png)
 
-![installierte Anzahl](https://iobroker.live/badges/wireless-mbus-installed.svg)
-![stabile Version](https://iobroker.live/badges/wireless-mbus-stable.svg)
+![Anzahl installierter Adapter](https://iobroker.live/badges/wireless-mbus-installed.svg)
+![stabile-Version](https://iobroker.live/badges/wireless-mbus-stable.svg)
 
 # ioBroker.wireless-mbus
 
@@ -98,21 +98,23 @@ Die Beschreibung ist im JSON-Format, ein Eintrag pro Herstellercode – den drei
 }
 ```
 
-| Schlüssel             | was es tut                                                                                             |
-| --------------------- | ------------------------------------------------------------------------------------------------------ |
-| `byte`                | wobei der Wert im Blob beginnt, gezählt von Null (erforderlich)                                        |
-| `bytes`               | wie viele Bytes es sind (Standardwert 1)                                                               |
-| `bit` /`bits`         | ein einzelnes Bit oder ein umfassender Bereich wie `[0, 1]`, dieses Bytes                              |
+| Schlüssel             | was es tut                                                                                              |
+| --------------------- | ------------------------------------------------------------------------------------------------------- |
+| `byte`                | wobei der Wert im Blob beginnt, gezählt von Null (erforderlich)                                         |
+| `bytes`               | wie viele Bytes es sind (Standardwert 1)                                                                |
+| `bit` / `bits`        | ein einzelnes Bit oder ein umfassender Bereich wie `[0, 1]`, dieses Bytes                               |
 | `description`         | Welchen Wert es ist – er wird zum Namen des Bundesstaates (erforderlich, außer `flags` wird gegeben)    |
 | `flags`               | ein Name pro Bit des Bytes, `null` um es kurz zu überspringen – jeder Name wird zu einem eigenen Staat. |
-| `values`              | Namen für die Zahlen, die ein Feld enthalten kann, als Liste oder als Objekt wie `{ "4": "Water" }`    |
-| `unit`                | die Einheit des Staates                                                                                |
+| `values`              | Namen für die Zahlen, die ein Feld enthalten kann, als Liste oder als Objekt wie `{ "4": "Water" }`     |
+| `unit`                | die Einheit des Staates                                                                                 |
 | `legacyName`          | Die `VIF_…` Teil der staatlichen ID, siehe unten                                                        |
-| `storageNo`, `tariff` | die Aussage des Datensatzes, aus dem sie stammen, außer Kraft setzen.                                  |
+| `storageNo`, `tariff` | die Aussage des Datensatzes, aus dem sie stammen, außer Kraft setzen.                                   |
 
 Die obige Tabelle ist eine Zusammenfassung. Jedes Feld, das eine Beschreibung enthalten kann, und seine jeweilige Auswirkung auf den Wert sind in der Dokumentation des Parsers selbst beschrieben: [wireless-mbus-parser, „Beschreiben eines Blobs anstatt ihn zu dekodieren“.](https://github.com/lvogt/wireless-mbus-parser#describing-a-blob-instead-of-decoding-it)
 
-- Derselbe Link befindet sich unter dem Editor im entsprechenden Tab. **Mit „Beispiel einfügen“** wird eine Beschreibung eines nicht existierenden Zählers in den Editor eingefügt, die alle Feldtypen enthält. Dies ist der schnellste Weg, um zu beginnen: Ersetzen Sie dessen `XXX` mit dem Herstellercode Ihres Zählers.
+- derselbe Link befindet sich unter dem Editor im Tab.
+
+**Eingebaute Beschreibungen laden** fügt die Beschreibungen, die der Parser mitliefert, in den Editor ein, damit Sie sie ansehen, ändern oder erweitern können - zum Beispiel, um einen Wert hinzuzufügen, den der Parser noch nicht dekodiert, oder um sie als Vorlage für ein anderes Messgerät zu verwenden. Ein Hersteller, für den bereits eine Beschreibung im Editor vorhanden ist, bleibt unverändert. Zum Dekodieren eines Messgeräts müssen Sie sie nicht laden: Der Parser verwendet seine eigene Beschreibung, solange keine andere konfiguriert ist. Eine geladene Beschreibung ist eine Kopie, sie bleibt also unverändert, wenn eine spätere Version des Parsers das Original verbessert. Um zu der ursprünglichen Beschreibung zurückzukehren, entfernen Sie die geladene Beschreibung aus dem Editor.
 
 Wenn ein Hersteller mehr als einen Blob-Typ verwendet, beschreiben Sie jeden Typ als Layout mit den Gerätetypen und der zugehörigen VIF - der erste übereinstimmende Typ dekodiert den Blob:
 
@@ -163,6 +165,14 @@ Zwei ihrer Zustände sind anders benannt als in Version 0.11.x, da die Werte der
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (ChL) Update wireless-mbus-parser to 1.7.0
+* (ChL) The "Manufacturer specific data" tab loads the descriptions the parser ships into the editor, instead of an example of a meter that does not exist
+* (@GermanBluefox) The used serial port is reported to js-controller 8, which warns when a serial port is used twice
+
+### 0.14.1 (2026-10-21)
+* (ChL) Fix the CUL receiver leaving the LQI at the end of every telegram: culfw appends the LQI and the RSSI, but only the RSSI was taken off. Telegrams of frame type B then failed with "Telegram data is too short!" and the meter was blocked after 10 of them (#325)
+
+### 0.14.0 (2026-09-26)
 * (ChL) Every data state remembers the data record it was created for, and a value of a different record at the same position of a telegram is skipped instead of being written to it
 * (ChL) Name, unit and role of the data states follow the decoded telegram as long as nobody changed them; names you gave a state and states of earlier versions stay as they are, and the new option "Overwrite name, unit and role of the data states" sets them all back
 * (ChL) Fix the states of data records that a device did not have in its first telegram after a start of the adapter: they were written without being created
@@ -182,17 +192,6 @@ Zwei ihrer Zustände sind anders benannt als in Version 0.11.x, da die Werte der
 
 ### 0.12.3 (2026-09-07)
 * (ChL) Fix the CUL initialisation on the receivers that lose the first byte written after the line has been idle: every command is now sent with a separator in front of it, which is what gets lost instead of the command letter, and setting the mode waits for its confirmation rather than failing on a line that crossed it (#312)
-
-### 0.12.2 (2026-09-05)
-* (ChL) Add an option to only handle devices that already have an object tree, so that no new devices are created and no telegram of a device without one is reported
-* (ChL) Remember the record layout of a device, so that its compact telegrams are decoded right after a restart of the adapter
-* (ChL) Update wireless-mbus-parser to 1.3.1, which fixes the date of the current reading of a Techem meter - it used to be stamped with the year it was decoded in rather than with the year of the meter
-* (ChL) Report at the log level the message deserves: a receiver that stays away no longer writes an error with every attempt, what the hardware says about itself is a warning, and the noise of the air is debug
-
-### 0.12.1 (2026-09-05)
-* (ChL) Fix Techem and Diehl (PRIOS) meters, which 0.12.0 decoded wrongly or not at all - the states it wrote for them carry wrong names and values and can be deleted
-* (ChL) Fix the adapter stopping instead of blocking a device whose telegrams keep failing to decode
-* (ChL) A 64 bit measured value with a scaling factor is a number now, like every other measured value
 
 ## License
 

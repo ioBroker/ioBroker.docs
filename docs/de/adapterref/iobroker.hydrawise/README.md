@@ -3,7 +3,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.hydrawise/README.md
 title: ioBroker.hydrawise
-hash: AiuiMTnyXaA3/MZFrZTbYLzp2haB3rke2rMy/+RYqCk=
+hash: 00EVRgFHQvvqf34a0dAtjn+XOlPzfjz8V7hlvYOqVYg=
 ---
 ![Logo](../../../en/adapterref/iobroker.hydrawise/admin/hydrawise.jpg)
 
@@ -12,14 +12,14 @@ hash: AiuiMTnyXaA3/MZFrZTbYLzp2haB3rke2rMy/+RYqCk=
 ![node-lts](https://img.shields.io/node/v-lts/iobroker.hydrawise?style=flat-square)
 ![Libraries.io-Abhängigkeitsstatus für die neueste Version](https://img.shields.io/librariesio/release/npm/iobroker.hydrawise?label=npm%20dependencies&style=flat-square)
 ![GitHub](https://img.shields.io/github/license/sentiq/iobroker.hydrawise?style=flat-square)
-![GitHub-Repository-Größe](https://img.shields.io/github/repo-size/sentiq/iobroker.hydrawise?logo=github&style=flat-square)
+![GitHub repo size](https://img.shields.io/github/repo-size/sentiq/iobroker.hydrawise?logo=github&style=flat-square)
 ![GitHub-Commit-Aktivität](https://img.shields.io/github/commit-activity/m/sentiq/iobroker.hydrawise?logo=github&style=flat-square)
-![Letzter Commit auf GitHub](https://img.shields.io/github/last-commit/sentiq/iobroker.hydrawise?logo=github&style=flat-square)
-![GitHub-Probleme](https://img.shields.io/github/issues/sentiq/iobroker.hydrawise?logo=github&style=flat-square)
+![GitHub last commit](https://img.shields.io/github/last-commit/sentiq/iobroker.hydrawise?logo=github&style=flat-square)
+![GitHub-Issues](https://img.shields.io/github/issues/sentiq/iobroker.hydrawise?logo=github&style=flat-square)
 ![GitHub-Workflow-Status](https://img.shields.io/github/actions/workflow/status/sentiq/iobroker.hydrawise/test-and-release.yml?branch=master&logo=github&style=flat-square)
 ![Beta](https://img.shields.io/npm/v/iobroker.hydrawise.svg?color=red&label=beta)
-![Stabil](http://iobroker.live/badges/hydrawise-stable.svg)
-![Installiert](http://iobroker.live/badges/hydrawise-installed.svg)
+![Stabil](https://iobroker.live/badges/hydrawise-stable.svg)
+![Installiert](https://iobroker.live/badges/hydrawise-installed.svg)
 
 # ioBroker.hydrawise
 
@@ -49,9 +49,9 @@ Nur erforderlich, wenn GraphQL nicht verfügbar ist:
 
 | Objektbaum                                          | Quelle                          | Steuert die Bewässerung?                                        |
 | --------------------------------------------------- | ------------------------------- | --------------------------------------------------------------- |
-| `schedule.*`                                        | v1 REST                         | Ja (`setzone.php`)                                             |
+| `schedule.*`                                        | v1 REST                         | Ja (`setzone.php`)                                              |
 | `zones.*`                                           | v2 GraphQL                      | Ja (GraphQL-Mutationen), aber nur wenn Version 2 aktiviert ist. |
-| `water.*`, `sensors.*`, `weather.*`, `controller.*` | v2 GraphQL                      | Nur lesbar                                                      |
+| `water.*`, `sensors.*`, `weather.*`, `controller.*` | v2 GraphQL                      | nur lesen (`controller.online` / `controller.unreachable`)      |
 | `info.connection`                                   | Instanz (alle aktivierten APIs) | —                                                               |
 | `info.connectionV2`                                 | v2 GraphQL-only                 | —                                                               |
 
@@ -72,6 +72,12 @@ Das Standard-Abfrageintervall für GraphQL v2 beträgt **300 Sekunden** (Minimum
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 2.0.2 (2026-09-11)
+
+* (SentiQ) **FIXED**: Admin jsonConfig responsive sizes for repository checker
+* (SentiQ) **FIXED**: Admin jsonConfig uses `i18n: true` with translation files
+* (SentiQ) **FIXED**: HTTP request timeouts via AbortSignal.timeout instead of global setTimeout
+
 ### 2.0.1 (2026-09-03)
 
 * (SentiQ) **FIXED**: Instance `info.connection` follows every enabled API (v2-only no longer stays red)
@@ -93,13 +99,6 @@ Das Standard-Abfrageintervall für GraphQL v2 beträgt **300 Sekunden** (Minimum
 
 - (SentiQ) updated dependencies
 - (SentiQ) Adapter requires node.js >= 22 now
-
-### 1.0.5 (2025-12-05)
-
-- (SentiQ) updated js-controller dependency
-- (SentiQ) updated @iobroker/adapter-dev dependency
-
-[Older changelogs can be found there](CHANGELOG_OLD.md)
 
 ## License
 

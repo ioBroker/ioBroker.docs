@@ -38,6 +38,12 @@ or any associated subsidiaries, logos or trademarks.
 -->
 ### **WORK IN PROGRESS**
 - (copilot) Adapter requires node.js >= 22 now
+* Fix integration tests: update @iobroker/testing to 6.3.6 (required for JS-Controller 8)
+* Use adapter timers (this.setTimeout/this.clearTimeout) for polling
+* Fix jsonConfig schema warnings (explicit i18n, removed unknown property onlyIp4)
+* Extend @tsconfig/node22 and test on Windows in addition to Linux
+* Reduce common.news to the 7 latest entries
+* Updated dependencies
 ### 0.2.15 (2026-11-03)
 * Bump @types/node from 25.9.8 to 25.9.9
 

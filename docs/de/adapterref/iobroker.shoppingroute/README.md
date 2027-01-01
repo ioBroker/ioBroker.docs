@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.shoppingroute/README.md
 title: ShoppingRoute für ioBroker
-hash: xc1mcFH3clJmhicL19n4oCjtPFaHte1EdvUTRc26slw=
+hash: FTK5UqdprA9zMxV5cbMUcjZt4xYvo2dVrL4ePpY0pug=
 ---
 # ShoppingRoute für ioBroker
 
@@ -25,10 +25,10 @@ hash: xc1mcFH3clJmhicL19n4oCjtPFaHte1EdvUTRc26slw=
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
 </p>
 
-> **Aktuelle Version: 0.6.4 (2026-12-06).**
-> ShoppingRoute-Veröffentlichungen erscheinen im ioBroker-**latest**-Repository nach einer Aktualisierung des Indexes.
+> **Aktuelle Version: 0.6.5 (2026-12-27).**
+> ShoppingRoute-Releases erscheinen nach einer Aktualisierung des Index im ioBroker-**latest**-Repository.
 
-**Neu in 0.6.4:** Wartung der Abhängigkeiten für Build und Tests. Das Verhalten der Einkaufslisten von Alexa und Bring! bleibt unverändert.
+**Neu in 0.6.5:** Sicherere abschließende Überprüfung, wenn Amazon nach einem Schreibvorgang eine Artikel-ID ersetzt. Es wird nur ein eindeutiger Artikel mit dem exakt erwarteten Text akzeptiert; mehrdeutige Treffer, falsch beibehaltene IDs und unerwartete Löschungen lösen weiterhin den Sicherheitsstopp aus. Kompatible Abhängigkeits- und macOS-CI-Aktualisierungen sind enthalten.
 
 **Seit 0.6.1 - schnellere und sicherere Synchronisierung mit Bring! und Alexa:** Sobald eine neue bestätigte Zustandsänderung der Bring!-Liste oder eine Änderung der Alexa-Liste festgestellt wird, startet ShoppingRoute eine kurze, verzögerte Prüfung der Bridge, anstatt auf den nächsten 90-Sekunden-Abruf der Bridge zu warten. Als Rückfalloption bleibt eine Prüfung im 30-Sekunden-Takt erhalten, und ausgelastete Transaktionen werden nach drei Sekunden erneut eingeplant. Die Verifizierungsprüfungen sind auf die Anzahl der Anfragen abgestimmt, und Aktualisierungen des Anbieters können sie vorzeitig auslösen. Ursprünglich abgeschlossene Schreibvorgänge werden unabhängig von gleichzeitigen, nicht zusammenhängenden Änderungen durch Benutzer bestätigt, sodass eine veraltete Transaktion nachfolgende Abschlüsse nicht blockiert. Der Adapter meldet verspätete Bestätigungen einmalig als Warnungen, harte Fehler als Fehler und eine erfolgreiche Wiederherstellung einmalig als Informationsmeldung.
 
@@ -242,6 +242,14 @@ ShoppingRoute ist noch jung, daher ist Feedback aus der Praxis besonders wertvol
 Bitte nutzen Sie den [ioBroker-Tester-Thread](https://forum.iobroker.net/topic/85510/test-adapter-shoppingroute-v0.4.4) für allgemeines Feedback zu Tests und den [GitHub-Issue-Tracker](https://github.com/RaviniZib/ioBroker.shoppingroute/issues) für reproduzierbare Fehler oder Funktionsanfragen.
 
 ## Changelog
+### 0.6.5 (2026-12-27)
+- Fix final Amazon list verification after a uniquely identifiable item-ID replacement; preserve existing safety stops for ambiguous names, incorrect values, missing items and deletions. Add three regression tests.
+- Update compatible dependencies (`@iobroker/testing` 6.3.6, `@iobroker/adapter-core` 3.5.0, `@iobroker/adapter-dev` 2.0.0, Vite 8.4.4 and `@module-federation/vite` 1.26.3).
+- Run macOS CI jobs on the official `macos-15-intel` runner to avoid hosted ARM-runner capacity cancellations, while preserving Linux, Windows and all Node.js test versions.
+- Retain the compatible TypeScript 5.9.x toolchain; TypeScript 7.1.2 cannot be used with the current `@typescript-eslint` peer dependency range.
+- No automatic clearing or re-enabling of shopping lists, synchronization journals or safety-stop settings.
+- Updated transitive dependencies to resolve all currently reported runtime (`npm audit --omit=dev`) vulnerabilities. Remaining moderate development-only `mocha`/`glob`/`minimatch` advisories require upstream-compatible fixes; no forced downgrade of `@iobroker/testing` is used.
+
 ### 0.6.4 (2026-12-06)
 - Maintenance release: update Vite to 8.4.0 and `@module-federation/vite` to 1.25.1.
 - Update `@iobroker/testing` to 6.3.4 and align the repository-checker metadata test (#99, #100). Update Node 22 type definitions to 22.20.7 and the TypeScript base configuration to 22.0.7.

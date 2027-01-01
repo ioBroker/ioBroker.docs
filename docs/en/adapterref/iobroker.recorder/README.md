@@ -501,6 +501,9 @@ Requires Node.js 22.19 or newer (`node:sqlite`, no native module).
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.4.2 (2026-12-27)
+* (GermanBluefox) The line "Recording ... states" is logged only at the start and when the selection has changed, not whenever another adapter changes an object
+
 ### 0.4.1 (2026-12-26)
 * (GermanBluefox) Presence sensors are detected as devices (device type `presence`) and belong to the category "Motion and presence"
 
@@ -513,9 +516,6 @@ Requires Node.js 22.19 or newer (`node:sqlite`, no native module).
 
 ### 0.3.5 (2026-12-21)
 * (GermanBluefox) A temperature in °F is not recorded automatically if the same temperature is recorded in °C (e.g. `temperatureF` / `temperatureC`, `Ext.temperature100F` / `Ext.temperature100C` of Shelly devices)
-
-### 0.3.4 (2026-12-12)
-* (GermanBluefox) The integration tests use @iobroker/testing 6.3.4, which sets up the test installation of js-controller 8 (0.3.3 was not published because of this)
 
 ## License
 The MIT License (MIT)

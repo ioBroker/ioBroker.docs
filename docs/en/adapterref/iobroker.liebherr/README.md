@@ -70,6 +70,8 @@ For more information, see the official [Liebherr SmartDevice HomeAPI documentati
 - **Realtime updates:** Enables the HomeAPI SSE streams (enabled by default). Disable this to use polling only.
 - **Polling interval:** Time between full REST discovery and control resyncs, in seconds. The default is 300 seconds; valid values range from 30 to 86400 seconds.
 
+Network errors and temporary server failures (HTTP 500/503) trigger a retry after 30 seconds. Repeated failures double the delay up to 15 minutes. A successful polling cycle restores the configured interval. Failed cycles log the delay until the next attempt; recovery is also logged. Authentication and rate-limit errors retain their separate retry rules. Realtime streams start reconnecting after 5 seconds for transient failures.
+
 ## Object structure
 
 Devices and capabilities are created dynamically from the HomeAPI response. Device IDs are encoded into safe ioBroker object-ID segments.
@@ -128,6 +130,10 @@ Please report reproducible problems in the [GitHub issue tracker](https://github
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.1.1 (2026-12-27)
+
+* (Gaspode69) Retry transient polling failures after 30 seconds with capped exponential backoff and log retry delays and recovery
+
 ### 0.1.0 (2026-11-05)
 
 * (Gaspode69) Added writable IceMaker control with capability-based Max Ice support

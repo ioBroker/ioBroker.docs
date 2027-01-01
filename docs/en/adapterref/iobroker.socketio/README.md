@@ -86,6 +86,14 @@ Smaller values (e.g. 10000 and 5000) detect it sooner, at the cost of one ping p
 -->
 
 ## Changelog
+### 9.3.1 (2026-12-29)
+* (@GermanBluefox) Updated the login page: it asks for the code of the two-factor authentication, and after the login it opens web pages only
+
+### 9.3.0 (2026-12-28)
+* (@GermanBluefox) Updated `@iobroker/socket-classes` to 2.14.3: improved the check of the login and of the rights of users without administrator rights
+* (@GermanBluefox) Sessions end when the user is disabled or deleted or gets a new password
+* (@GermanBluefox) Updated packages
+
 ### 9.2.0 (2026-12-02)
 * (@GermanBluefox) Deprecated: socket.io is no longer supported by ioBroker, and this adapter is not developed further. Use the adapter ws instead; web 10 has its own socket and no longer uses a socketio instance. The adapter warns about it in the log at start
 
@@ -98,13 +106,6 @@ Smaller values (e.g. 10000 and 5000) detect it sooner, at the cost of one ping p
 * (@GermanBluefox) The listening port is reported to the registry of used resources of js-controller 8. Added `@iobroker/webserver` as a direct dependency
 * (@GermanBluefox) Admin 7.6.20+ is required. Added Ukrainian and missing translations. Compact mode no longer can exit the whole host process
 * (@GermanBluefox) Added `socket.io` as a direct dependency to fix the crash "socketClass is not a constructor" (#302)
-
-### 9.0.0 (2026-09-24)
-* (iobroker-bot) Adapter requires node.js >= 22 now.
-* (@GermanBluefox) Updated packages
-
-### 8.0.2 (2026-08-31)
-* (@GermanBluefox) Updated packages
 
 ## License
 

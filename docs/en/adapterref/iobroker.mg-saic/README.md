@@ -176,6 +176,12 @@ Admin reads the result of the adapter’s existing login attempts. The `getHealt
 
 The adapter is published on npm and available from ioBroker's Stable adapter repository.
 
+## Development
+
+Use Node.js 22.22.2 or newer. Run `npm ci`, then `npm run check`, `npm run lint`, `npm test` and `npm run build`. Use `npm run format` to apply the shared ioBroker Oxfmt style. The root Oxlint configuration also checks the React Admin sources.
+
+The adapter uses TypeScript 7 and tsx for unit tests. The separate `src-admin` build keeps TypeScript 6 because Module Federation generates declaration files with the classic TypeScript compiler API, which TypeScript 7 no longer provides.
+
 ## Support
 
 <a href="https://www.paypal.com/donate/?hosted_button_id=3RJQGSJNRSHUJ">

@@ -74,6 +74,18 @@ See [DEVELOPMENT.md](/#/docs/adapterref/iobroker.smartvis/DEVELOPMENT.md).
     ### **WORK IN PROGRESS**
 -->
 
+### 0.22.0 (2026-12-28)
+
+- (Exc3pt10n) CO₂ sensors without AQI: standalone numbers with role `value.co2` are shown as "Air quality" tiles with their ppm value; ESPHome sensors with the generic role `state`, unit `ppm` and CO₂ in the name are recognised too
+- (Exc3pt10n) Zigbee adapters: `available` is passed on as `indicator.maintenance.unreach` (true = not reachable), so devices that are gone show "not reachable"
+- (Exc3pt10n) Room climate per room: in the room settings (edit mode) the source for temperature and humidity can be chosen separately; without a choice, and when the chosen source has no value, the automatic order applies (thermostat, then sensor)
+- (Exc3pt10n) Manual energy sources in the instance settings ("Energy (manual)"): state IDs for PV, grid import/export, battery charge/discharge, state of charge and consumption – also covers adapters without a profile; history is attached automatically
+- (Exc3pt10n) More → Customizations: "Set as default for new devices" saves the customizations of the current device as the baseline for newly registered devices (administrators only; existing devices keep their own customizations)
+
+### 0.21.0 (2026-12-28)
+
+- (@GermanBluefox) type-detector updated to 6.4.0: presence sensors (role `sensor.presence`) are shown as devices of their own, next to the motion sensors; energy meters reporting active power with `value.power.active` are detected as electricity
+
 ### 0.20.3 (2026-12-24)
 
 - (Exc3pt10n) eufy-next ≥ 0.10.0: readable (and German) labels for the new choices of the camera settings (night vision, notification type, livestream and recording quality); the power mode of battery cameras is offered where eufy-next lists its choices. Older versions work as before

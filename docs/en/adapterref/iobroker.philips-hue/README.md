@@ -122,6 +122,15 @@ This adapter is an independent development and **not compatible** with the `hue`
 See [DEVELOPMENT.md](/#/docs/adapterref/iobroker.philips-hue/DEVELOPMENT.md).
 
 ## Changelog
+### 0.2.3 (2026-12-28)
+- (Exc3pt10n) Updated development dependencies (`@iobroker/testing` 6.3.6, `axios` 1.22.0)
+
+### 0.2.2 (2026-12-28)
+- (Exc3pt10n) Updated `@iobroker/adapter-core` to 3.5.0 (support for js-controller 8, fixes for `getConfig()` and translations)
+
+### 0.2.1 (2026-12-28)
+- (Exc3pt10n) Updated the type definitions of the ioBroker controller used for development (`@iobroker/types` 8)
+
 ### 0.2.0 (2026-12-09)
 - (Exc3pt10n) **Breaking:** object ids only contain ASCII characters, umlauts are transliterated (e.g. `Küche` → `Kueche`). Existing objects with other characters get a new id, update your scripts and visualizations
 - (Exc3pt10n) **Breaking:** the state `reachable` is replaced by `unreach` (role `indicator.maintenance.unreach`, `true` if the device is not reachable)

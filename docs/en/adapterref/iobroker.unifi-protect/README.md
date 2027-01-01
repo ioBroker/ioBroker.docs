@@ -18,6 +18,13 @@ Standard Ports if not changed by yourself:
  - Cloud Key Plus Gen2: 7443
  - UDM Pro: 443
 
+## Stored images
+The images of the last motion and the manual snapshots are stored in the storage of the instance. You find them in the tab "Files" of the admin and, with the web adapter, under `/unifi-protect.0/...`. They are not part of the ioBroker backup.
+
+If vis (not vis-2) is installed, the adapter additionally stores the images in `vis.0` under `/vis.0/unifi-protect/...`, so existing views and scripts continue to work.
+
+The states `lastMotionEvent.thumbnailUrl`, `lastMotionEvent.snapshotUrl` and `manualSnapshotUrl` of a camera contain the matching URL. Manual snapshots are never deleted automatically.
+
 ## Examples for getThumbnail and getSnapshot
 
 ```
@@ -64,6 +71,19 @@ This adapter would not have been possible without the great work of Peter Baumer
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 2.3.0 (2026-12-27)
+* (GermanBluefox) The adapter was ported to TypeScript and split into modules. Objects, states and settings stay the same
+* (GermanBluefox) If the controller is not reachable at the start of the adapter, the objects and the realtime connection are created as soon as it is reachable
+* (GermanBluefox) The objects of new cameras are created without a restart of the adapter
+* (GermanBluefox) Settings of the cameras that were read from the controller are no longer sent back to it. Changed settings must be written with `ack = false` and are acknowledged when the controller has accepted them
+
+### 2.2.0 (2026-12-27)
+* (GermanBluefox) The images are stored in the instance's own storage, so vis is not required anymore. If vis is installed, they are still stored in `vis.0` too, and the URLs stay the same
+
+### 2.1.2 (2026-12-26)
+* (GermanBluefox) `isMotionDetected` of the cameras is updated immediately by the realtime events and not only by polling
+* (GermanBluefox) Wrong types of states created by older versions are corrected at the start, so the message "has to be stringified" no longer appears
+
 ### 2.1.1 (2026-12-26)
 * (GermanBluefox) The realtime connection uses the configured port now. Before, it always used port 443
 
@@ -72,29 +92,8 @@ This adapter would not have been possible without the great work of Peter Baumer
 * (GermanBluefox) Show a hint if the image of the last motion cannot be downloaded, because its state is not selected
 * (GermanBluefox) New instances create the states of the last motion event again. The default selection used old names
 
-### 2.0.0 (2026-12-26)
-* (copilot, arteck) BREAKING: Adapter requires node.js >= 22.19.0, js-controller >= 6.0.11 and admin >= 7.7.22 now
-* (GermanBluefox) Old motion events are deleted again. Current Protect versions use UUIDs as event IDs, so the events and their images filled up the states database
-* (GermanBluefox) Images of motion events are only stored if the thumbnail is selected in the motions settings
-* (dg1lxs) Motion event objects are no longer created if "Get Motions" is disabled
-* (GermanBluefox) Polling no longer stops after the controller answered with an error
-* (boergl) Prevent adapter crash and restart loop if the Protect controller returns an error or no response
-* (jkl2e) Renew UniFi OS session proactively to avoid periodic "authorization failure" errors
-* (jkl2e) Keep the realtime events websocket alive with pings and reconnect immediately, so events are no longer lost during quiet periods
-* (jkl2e) Fix smart detection events being dropped as duplicates (event ids are UUIDs now)
-* (jkl2e) Fix wrong camera names in the log messages of realtime events
-
-### 1.0.1 (2024-06-06)
-* (Scrounger) A Problem accessing the 'manual snapshot' folder has been fixed.
-* (mcm1957) Dependencies have been updated
-
-### 1.0.0 (2024-03-28)
-* (mcm1957) BREAKING: Adapter requires node.js 18 and js-controller >= 5 now
-* (mcm1957) Adapter has been moved to iobroker-community-adapters organisation
-* (mcm1957) Dependencies have been updated
-
 ## Code Usage
-The code in [protect_api](https://github.com/iobroker-community-adapters/ioBroker.unifi-protect/blob/master/protect_api) is mostly copied from [hjdhjd's homebridge-unifi-protect](https://github.com/hjdhjd/homebridge-unifi-protect).
+The code in [protect_api](https://github.com/iobroker-community-adapters/ioBroker.unifi-protect/blob/master/src/protect_api) is mostly copied from [hjdhjd's homebridge-unifi-protect](https://github.com/hjdhjd/homebridge-unifi-protect).
 Thank you very much for providing this code. His codes license you can find [here](https://github.com/hjdhjd/homebridge-unifi-protect/blob/master/LICENSE.md).
 
 ## License

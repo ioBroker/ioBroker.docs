@@ -332,6 +332,12 @@ boxes and the timestamp into the picture.
 
 If in doubt use the snapshot widget, it has no such restriction.
 
+A click on the tile opens the camera big in a dialog. If the camera has events, the strip of the last ten lies below
+the picture there, "Live" first; without events the dialog shows the picture alone. A click on an event shows it in
+the place of the picture: in the Live widget its clip, or its snapshot where there is none or it cannot be loaded; in
+the Snapshot widget always the snapshot of the event, as the clips come from the web adapter. ‹ › and the arrow keys go
+through the events. The events are the history the adapter keeps, see "Event history per camera".
+
 ### Web components
 
 Both widgets also come as web components (`@iobroker/web-components`) for **Aura** and every other host
@@ -349,7 +355,8 @@ same fallback to single pictures. Devices keeps offering its own widgets instead
 | Poll interval, tile / fullscreen | only `<iob-frigate-snapshot>`: as in the widget |
 | Web instance, Frames per second | only `<iob-frigate-live>`: as in the widget |
 
-A click shows the camera bigger in a dialog of the host (720 px). Before that the element sends the
+A click shows the camera bigger in a dialog of the host (720 px), with the strip of the events
+as in the widgets above, if there are any. Before that the element sends the
 event `frigate-camera-click` with `{ instance, camera }`; a host that calls `preventDefault()` shows the
 camera itself.
 

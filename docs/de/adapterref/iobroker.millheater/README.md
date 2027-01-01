@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.millheater/README.md
 title: ioBroker.millheater
-hash: HsI0NeOHjnJApz+GoZCbKYylBX6dCFepMEKiIgFX+nw=
+hash: 3Yo+X3GBLe0jpHQwU1wyz+lJBgCiW2rjUBo+k0B4rns=
 ---
 ![Logo](../../../en/adapterref/iobroker.millheater/admin/millheater.png)
 
@@ -293,7 +293,7 @@ Die Quellenauswahl, die externen Datenpunkt-IDs und die Reset-Schaltfläche sind
 | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------- | :---: | :-------: |
 | `power_source`         | `mill`, `external` oder `none`; wählt die effektive Leistungsquelle                                                                      |         |   ✓   |     ✓     |
 | `power_source_id`      | Datenpunkt-ID der externen Leistung; wird nur verwendet, wenn `power_source=external`                                                    |         |   ✓   |     ✓     |
-| `power_max_age`        | Maximales Alter in Minuten eines positiven externen Leistungswerts für die Energieberechnung; `0` deaktiviert das Limit (max. 1440 Min.) | min     |   ✓   |           |
+| `power_max_age`        | Maximales Alter in Minuten eines positiven externen Leistungswerts für die Energieberechnung; `0` deaktiviert das Limit (max. 1440 Min.) | min     |   ✓   |     ✓     |
 | `power`                | Effektive Leistung aus der ausgewählten Quelle; behält bei Fehlern ihren letzten numerischen Wert bei                                    | W       |   ✓   |           |
 | `power_status`         | `ok`, `waiting`, `inactive`, `not_configured`, `missing`, `unavailable` oder `invalid`                                                   |         |   ✓   |           |
 | `energy_source`        | `power`, `external` oder `none`; wählt, wie die Gesamtenergie gezählt wird                                                               |         |   ✓   |     ✓     |
@@ -370,7 +370,7 @@ Diese Einstellungen steuern die Erkennung offener Fenster der Heizung. Deren akt
 | `drop_temperature_threshold`     | Temperaturabfall, der erforderlich ist, um ein offenes Fenster zu erkennen | °C       |   ✓   |     ✓     |
 | `drop_time_range`                | Zeitraum, in dem der Temperaturabfall ausgewertet wird                     | Sekunden |   ✓   |     ✓     |
 | `enabled`                        | Erkennung offener Fenster aktivieren oder deaktivieren                     |          |   ✓   |     ✓     |
-| `increase_temperature_threshold` | Von der Erkennungsfunktion verwendeter Temperaturanstieg                   | °C       |   ✓   |     ✓     |
+| `increase_temperature_threshold` | Zeitraum, in dem ein Temperaturanstieg zu erwarten ist                     | Sekunden |   ✓   |     ✓     |
 | `increase_time_range`            | Zeitraum, in dem der Temperaturanstieg ausgewertet wird                    | Sekunden |   ✓   |     ✓     |
 | `max_time`                       | Maximale Dauer eines Ereignisses der Erkennung offener Fenster             | Sekunden |   ✓   |     ✓     |
 

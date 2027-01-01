@@ -599,6 +599,11 @@ adapter.
     ### **WORK IN PROGRESS**
 -->
 
+### 0.9.2 (2026-12-27)
+
+- (sadam6752-tech) Dependencies updated: ssh2 2.0 (SFTP copy to the NAS), `@iobroker/adapter-core` 3.5,
+  `@iobroker/dm-utils` 3.3; tests no longer run on macOS
+
 ### 0.9.1 (2026-12-10)
 
 - (sadam6752-tech) New state `cameras.<camera>.unreachable` with the role `indicator.maintenance.unreach`
@@ -621,12 +626,6 @@ adapter.
 
 - (sadam6752-tech) The message `help` is declared (`supportedMessages.help`) and lists every command with `write`, so
   AI agents know which commands only read
-
-### 0.8.4 (2026-11-16)
-
-- (sadam6752-tech) Cameras: column _Online state_ and a login for UniFi Protect, so a camera behind an NVR shows
-  offline when it is off (the TCP check only reached the NVR)
-- (sadam6752-tech) Devices: _Record video_ and _Snapshot_ are greyed out on the card of an offline camera
 
 Older changes are in CHANGELOG_OLD.md.
 

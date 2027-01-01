@@ -157,6 +157,35 @@ A source must not depend on the value itself, also not over aliases or other sen
 
 The system health of admin reports a sensor that has had no value for an hour or has used a fallback source for a day, and one that has changed its source 10 times in 24 hours.
 
+### Device passports
+When a battery has to be changed, nobody knows which type is in the device or when it was changed last. The device passport keeps this: name, place, manufacturer, model, serial number, date of purchase, end of the warranty, type and number of batteries, a link to the manual, notes, invoices and a maintenance log. Open it with the button in the line of a device, or all passports with the button "Device passports" in the toolbar.
+
+What the adapter of the device tells (e.g. the model) is shown as detected. What you enter has priority and is never overwritten. The end of the warranty is not calculated from the date of purchase.
+
+**Only administrators can see and change the passports and open the invoices.**
+
+#### Which device a passport belongs to
+A passport has an ID of its own and is stored in this adapter (`devices.0.passports` and the files in `devices.0.passportFiles`), not in the objects of the device. So it stays when an adapter deletes these objects. It finds its device again by a fixed identifier:
+
+| Adapter                | Identifier                                                  |
+|------------------------|-------------------------------------------------------------|
+| `zigbee`               | IEEE address                                                |
+| `hm-rpc`               | address of the device                                       |
+| `shelly`               | MAC address                                                 |
+| `tuya`                 | UUID and MAC address                                        |
+| `matter`               | serial number, if the device tells it                       |
+| `ble`                  | public address                                              |
+| other adapters         | `native.mac` and `native.serialNumber` of the device object |
+
+- If exactly one passport has the identifier, the device is assigned without asking, also with a new ID or in another adapter. The history of the assignment shows it, and you can remove the assignment.
+- If the object has another identifier than before, the device was probably replaced. The passport and the system health of admin ask you. A new device gets a new passport with the same name, place and battery type, which refers to the old one. The old passport keeps its log and purchase data.
+- Without an identifier the passport follows the ID of the object. Check the assignment after you have paired such a device again.
+- A passport without a device stays in the list. You can assign any object by hand.
+
+An alias shows the passports of the devices it points to. For something without own objects, e.g. a lamp behind an actuator, create a passport for the alias itself. It stays when the alias is renamed.
+
+Passports are part of the backup of ioBroker. **If you delete the instance of this adapter, all passports are lost.** Their files, with the invoices, stay in `iobroker-data/files/devices.0.passportFiles` until you delete this folder by hand.
+
 ### Web components of other adapters
 Adapters can bring web components (`common.webComponents`, see [`@iobroker/web-components`](https://github.com/ioBroker/web-components)). In the edit mode, "Add widget" lists them with the widgets of their adapter, and a component becomes a tile like any other widget.
 
@@ -174,9 +203,14 @@ This adapter is built with the help of `type-detector`. All possible devices cou
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (@GermanBluefox) Updated axios to 1.23.0 (security fixes)
+
+### 4.5.0 (2026-12-26)
 * (@GermanBluefox) Added `tile.html`: shows a single widget for the mobile apps
+* (@GermanBluefox) The button "Delete" in the settings of a tile asks first: before, a click on it deleted the tile at once
 * (@GermanBluefox) Fixed: the channel `info` was missing, which the health check of admin reported
 * (@GermanBluefox) Added sensors with fallback sources: a read-only value that takes the next sensor when the preferred one fails (#782)
+* (@GermanBluefox) Added device passports: battery type, purchase data, invoices and a maintenance log that stay when a device is paired again (#781)
 * (@GermanBluefox) Added the device type `presence` (presence sensors, e.g. mmWave radar, and the presence of persons) with its own widget, and the symbol for present persons in the state of a room
 * (@GermanBluefox) Camera widget: privacy, night vision, image, speaker and microphone, status light, recording, pan/tilt/zoom with saved positions and a button to take a picture, for the states of Matter cameras
 * (@GermanBluefox) Media player widget: buttons for power, rewind and fast forward, and the genre. TV widget: rewind and fast forward also with own states
@@ -207,12 +241,6 @@ This adapter is built with the help of `type-detector`. All possible devices cou
 * (@GermanBluefox) Widgets: the themes "ioBroker Dark" and "ioBroker Light" are at the top of the theme list
 * (@GermanBluefox) Widgets: blinds in the ioBroker themes: the symbol has the size of the other symbols on a round plate again (it was bigger and oval and pushed the position onto the name), and the 1×1 and 1×½ tiles are worked as in the other themes: drag up/down (curtain: sideways) to set the position, tap to open, stop or close
 * (@GermanBluefox) Widgets: the buttons for the background image (upload, camera, browse) keep the width of their text in a narrow settings dialog and wrap to a second line, instead of the text running over the frame
-
-### 4.4.5 (2026-12-12)
-* (@GermanBluefox) Widgets: the texts of the sphere widget no longer grow beyond the tile; a long alarm text such as "Alarm: Wohnzimmer" ends with "…" instead of being cut off
-* (@GermanBluefox) Widgets: rooms get the modern line icons of gui-components that fit their name (sofa for the living room, pot for the kitchen, bed, bath, car, trees and more, also in English, Russian and other languages); in the ioBroker themes each kind of room has its own colour. The dated room icons of the admin give way to them, pictures and emojis picked by the user stay
-* (@GermanBluefox) Fixed the warnings of the repository checker: stray compiled files removed from `packages/dm-widgets/src`, the GUI notification uses an adapter timer, dependabot also watches `src-www` and `packages/dm-widgets`, the license is the last section of the README
-* (@GermanBluefox) Updated dependencies with security fixes (lodash, ws, follow-redirects, node-forge)
 
 ## Third-party notices
 The Aura themes of the widgets take their look - the palette, the shadows and the tile animations - from

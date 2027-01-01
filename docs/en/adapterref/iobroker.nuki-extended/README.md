@@ -42,7 +42,9 @@ This ioBroker adapter (formerly ioBroker.Nuki2) allows to control and monitor th
 
 ## Installation
 ### Nuki Bridge API
-How to get your hardware bridge token (does not work for software bridges):
+Start the instance, open its configuration and click `Search for bridges`. Press the button of the bridge within 30 seconds, then check and save the configuration.
+
+Alternatively, get the token of your hardware bridge manually (does not work for software bridges):
 
 1. Call ```http://<bridge_ip>:<bridge_port>/auth``` from any browser in your network. The bridge turns on its LED.
 2. Press the button of the bridge within 30 seconds.
@@ -62,6 +64,19 @@ Do the following, to use the Nuki Web API:
 2. Use this token in the nuki-extended adapter
 3. Make sure your nuki devices are published on the Nuki Web API (use the Smartphone App via Settings `Activate Nuki Web`)
 
+## Device manager
+All devices are shown with their state, door sensor and battery in the tab `Devices` of the instance settings and in the menu item `Config manager` of admin.
+They can also be locked, unlocked and opened there. Every action that opens the door, or may open it at the next ring, must be confirmed.
+
+## Web component
+The card `Nuki lock` (`<iob-nuki-lock>`) shows and controls a Smart Lock or an Opener in every host of [ioBroker web components](https://github.com/ioBroker/web-components), e.g. vis-2 (palette `Nuki Smartlock & Opener`).
+Select the instance and the device in the settings of the card, nothing else is required.
+
+- The ring around the lock is closed as long as the door is locked. It turns while the lock is moving, and a `?` or `!` is shown if it is not sure whether the door is locked.
+- Every action that opens the door, or may open it at the next ring, must be confirmed.
+- A small card shows only the state. A click on it opens the big card.
+- With the option `Only show, do not control` the card has no buttons. This is no access protection: use the rights of the ioBroker users for the states `_ACTION` for that.
+
 ## Channels & States
 If you successfully setup ioBroker.nuki-extended, the following channels and states are created:
 
@@ -71,6 +86,7 @@ A bridge will be created as device with the name pattern ```bridge__<name of bri
 | Channel | State | Description |
 |:------- |:----- |:----------- |
 | - | \_connected | Flag indicating whether or not the bridge is connected to the Nuki server |
+| - | unreachable | Flag indicating whether the bridge is offline or not connected to the Nuki server (inverted \_connected, checked every minute) |
 | - | name | Name of the bridge / server |
 | - | bridgeId | ID of the bridge / server |
 | - | bridgeIp | IP address of the bridge |
@@ -165,7 +181,7 @@ A lock will be created as device with the name pattern ```door__<name of door>``
 |:------- |:----- |:----------------------------- |
 | state | - | Current status of the lock |
 | state | batteryCritical | States critical battery level |
-| state | closed | Indication if door is closed (boolean of doorState) |
+| state | closed | Indication if door is closed (boolean of doorState), only with door sensor |
 | state | doorState | Current door-state of the Nuki |
 | state | lastAction | Last triggered action |
 | state | lockState | Current lock-state of the Nuki |
@@ -174,6 +190,19 @@ A lock will be created as device with the name pattern ```door__<name of door>``
 | state | ringToOpenTimer | Remaining ring to open time |
 | state | refreshed | Timestamp of last update |
 | state | trigger | The state trigger<br>`{"0": 'SYSTEM', "1": 'MANUAL', "2": 'BUTTON', "3": 'AUTOMATIC', "4": 'WEB', "5": 'APP'}` |
+
+#### Last opening
+
+The last successful opening from the activity log of the Nuki Web API. It is updated with the next polling of the Web API, not immediately.
+All states are written before `date`, so use `date` as trigger in scripts: it also changes if the same user opens the door again.
+
+| Channel | State | Description (possbile Values) |
+|:------- |:----- |:----------------------------- |
+| lastOpening | - | Last opening of the door |
+| lastOpening | name | User or device that has opened the door (empty if unknown, e.g. if opened by hand) |
+| lastOpening | action | Action that has opened the door |
+| lastOpening | trigger | Trigger of the opening<br>`{"0": 'SYSTEM', "1": 'MANUAL', "2": 'BUTTON', "3": 'AUTOMATIC', "4": 'WEB', "5": 'APP', "6": 'AUTO LOCK', "7": 'ACCESSORY', "254": 'NUKI MODE', "255": 'KEYPAD'}` |
+| lastOpening | date | Time of the opening |
 
 #### General Config
 
@@ -491,16 +520,43 @@ on({id: 'nuki-extended.0.openers.opener.state.ringStateUpdate', change: "any", a
 ```
 
 ## Changelog
-
-### **WORK IN PROGRESS**
-- (copilot) Adapter requires node.js >= 22.19.0 now
-
-Please see [release page](https://github.com/Zefau/ioBroker.nuki-extended/releases) for changelog and detailed information.
+Please see [release page](https://github.com/iobroker-community-adapters/ioBroker.nuki-extended/releases) for changelog and detailed information.
 
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 3.2.0 (2026-12-29)
+- (GermanBluefox) Added the web component `<iob-nuki-lock>` for vis-2 and other hosts: a card that shows and controls a Smart Lock or an Opener
+
+### 3.1.0 (2026-12-29)
+- (GermanBluefox) The devices can be viewed and controlled in the config manager of admin and in the settings of the instance. Opening the door must be confirmed
+- (GermanBluefox) An action that was rejected by the bridge is no longer reported as successful
+- (GermanBluefox) Added the channel `lastOpening`, which shows who opened the door, when and how (#415)
+
+### 3.0.0 (2026-12-28)
+- (copilot) Adapter requires js-controller >= 7.2.5 now
+- (copilot) Adapter requires admin >= 8.3.5 now
+- (copilot) Adapter requires node.js >= 22.19.0 now
+- (GermanBluefox) Fixed the actions LOCK_N_GO and LOCK_N_GO_WITH_UNLATCH (#562)
+- (GermanBluefox) Fixed `info.connection` being false after every second restart (#536)
+- (GermanBluefox) Replaced the deprecated `localLink` with `localLinks`
+- (GermanBluefox) Added state 'unreachable' (role 'indicator.maintenance.unreach') for bridges as inverted counterpart of '_connected' (#580)
+- (GermanBluefox) Action buttons are now reset after every use and not only after the first one
+- (GermanBluefox) Fixed a crash, if the callback cannot be added to the bridge, and report an occupied callback port
+- (GermanBluefox) The configuration dialog was redesigned (JsonConfig). The existing settings are kept
+- (GermanBluefox) The instance is shown as not connected, if neither a bridge nor the Nuki Web API is configured
+- (GermanBluefox) An interval below 5 seconds for polling the Nuki Web API is set to 5 seconds
+- (GermanBluefox) Actions are sent via the Nuki Web API, if the device is not known by a bridge (#403, #255)
+- (GermanBluefox) The devices are read once at the start, if the polling of the Nuki Web API is turned off (#324)
+- (GermanBluefox) Wrong types of existing states are corrected (#209)
+- (GermanBluefox) The battery states are written with all received data, so their time can be checked (#99)
+- (GermanBluefox) `closed` is also updated via the Nuki Bridge API
+- (GermanBluefox) The requests to the Nuki Web API reuse their connections, so there are fewer DNS requests (#270)
+- (GermanBluefox) `closed` is `false`, if the state of the door is unknown
+- (GermanBluefox) The tokens are stored encrypted now. Existing tokens are taken over automatically (#558)
+- (ooooli) Every ring of the Opener is written to `ringState` and not only the first one
+
 ### 2.8.2 (2026-05-14)
 - (mcm1957) Missing translations have been added.
 - (mcm1957) Dependencies have been updated
@@ -508,21 +564,6 @@ Please see [release page](https://github.com/Zefau/ioBroker.nuki-extended/releas
 ### 2.8.1 (2026-05-13)
 - (copilot) Migrated linting setup to ESLint 9 with the shared `@iobroker/eslint-config`.
 - (copilot) Resolved ESLint error findings in adapter core files and aligned linting ignores for legacy frontend scripts.
-
-### 2.8.0 (2026-05-13)
-- (copilot) Adapter requires node.js >= 22 now
-- (copilot) Adapter requires admin >= 7.7.22 now
-- (copilot) Adapter requires js-controller >= 6.0.11 now
-- (VierlingMt) Adding Nuki Smartlock 4.X and Pro Support, "toLowerCase" error fixed
-- (sbormann) Added deviceType 5 and fixed empty type variable
-- (mcm1957) Dependencies have been updated
-
-### 2.7.0 (2024-04-21)
-* (mcm1957) Adapter requires node.js 18 and js-controller >= 5 now
-* (mcm1957) Dependencies have been updated
-
-### 2.6.5 (2022-06-17)
-* (Apollon77) Fix some crash cases reported by Sentry
 
 ## License
 The MIT License (MIT)

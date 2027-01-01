@@ -652,6 +652,9 @@ Hier eine Liste der bisher aufgetretenen Probleme und deren Lösungen (sofern vo
 ---
 
 ## Changelog
+### **WORK IN PROGRESS**
+* (Eistee82) System health: no warning about local backups only, if the backup directory lies on a network share that was mounted by the system (fstab, bind mount of a container, symbolic link)
+
 ### 5.0.5 (2026-12-25)
 * (simatec) Dependencies updated
 * (simatec) Fix Google Drive and OneDrive only reading the first page of large folders: old backups were not deleted and backups were missing in the restore list. The first run after the update may delete many old backups at once

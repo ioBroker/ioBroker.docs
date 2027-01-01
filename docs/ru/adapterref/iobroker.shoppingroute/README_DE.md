@@ -4,15 +4,15 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.shoppingroute/README_DE.md
 title: ShoppingRoute für ioBroker
-hash: VgL8jC2d1OjnZwQTCKuqvrPbJPBsizTnOGMInj/y5ag=
+hash: lC3Y7c0lRXEKn4wpMgUL+slV+jFwaVC7m2XSJX2FSrs=
 ---
 # ShoppingRoute für ioBroker
 
 ![ShoppingRoute](../../../en/adapterref/iobroker.shoppingroute/admin/shoppingroute.png)
 
-**Текущая версия: 0.6.4 (06.12.2026).**
+**Текущая версия: 0.6.5 (27.12.2026).**
 
-**Новое в 0.6.4:** Техническое обслуживание инструментов сборки и тестирования. Поведение списков покупок не изменилось.
+**Что нового в 0.6.5:** Безопасная финальная проверка на случай, если Amazon заменит ID элемента после операции записи. Принимается только однозначно сопоставленный элемент с точно ожидаемым текстом. Неоднозначные сопоставления, неверные значения и отсутствующие элементы по-прежнему вызывают остановку в целях безопасности. Совместимые зависимости и macOS-CI обновлены.
 
 **Доступно с 0.6.3 (также в 0.6.4):** Представление списка покупок использует свежеподтвержденные данные Alexa вместо устаревших черновиков в браузере. Уже выполненные или удаленные элементы больше не отображаются снова, действующие ручные перемещения сохраняются. Кроме того, для скриптов и ИИ-агентов доступна команда `help` только для чтения.
 
@@ -210,6 +210,14 @@ ShoppingRoute sortiert nicht nur Artikel nach Märkten und Laufwegen, sondern ka
 ShoppingRoute ведет под **[MIT-Lizez](https://github.com/RaviniZib/ioBroker.shoppingroute/blob/main/LICENSE)** veröffentlicht. Frühere bereits veröffentlichte Versionen bleiben unter der der jeweils damals gültigen Lizenz.
 
 ## Changelog
+
+### 0.6.5 (27.12.2026)
+- Amazon-Endprüfung bei eindeutig ersetzter Artikel-ID korrigiert. Sicherheitsstopps bei doppelten Namen, falschen Artikelwerten, fehlenden Einträgen und nicht bestätigten Löschungen bleiben erhalten. Drei Regressionstests ergänzt.
+- Kompatible Abhängigkeiten aktualisiert: `@iobroker/testing` 6.3.6, `@iobroker/adapter-core` 3.5.0, `@iobroker/adapter-dev` 2.0.0, Vite 8.4.4 und `@module-federation/vite` 1.26.3.
+- macOS-CI auf den offiziellen `macos-15-intel`-Runner umgestellt, weil GitHub-ARM-Runner teilweise vor Testbeginn abgebrochen wurden. Linux-, Windows- und Node.js-Tests bleiben vollständig erhalten.
+- Kompatibles TypeScript 5.9.x beibehalten; TypeScript 7.1.2 widerspricht derzeit der Peer-Abhängigkeitsgrenze von `@typescript-eslint`.
+- Einkaufslisten, Synchronisationsjournale und bestehende Sicherheitsstopps werden durch das Update weder gelöscht noch eigenmächtig reaktiviert.
+- Transitive Abhängigkeiten aktualisiert: `npm audit --omit=dev` meldet keine Laufzeit-Schwachstellen mehr. Moderate Warnungen in den reinen Entwicklungswerkzeugen `mocha`/`glob`/`minimatch` bleiben bis zu einem kompatiblen Upstream-Fix; `@iobroker/testing` wird nicht zwangsweise zurückgestuft.
 
 ### 0.6.4 (06.12.2026)
 - Wartungsversion: Vite auf 8.4.0 und `@module-federation/vite` auf 1.25.1 aktualisiert.

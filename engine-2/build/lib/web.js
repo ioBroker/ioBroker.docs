@@ -9,6 +9,7 @@ import { configurePrerender, crawlerName, isCrawler, pickLanguage, renderPage } 
 import { DEFAULT_LANGUAGE, escapeHtml, isLanguage, readJson, walk } from './siteData.js';
 import { buildSitemapIndex, buildSitemapPart } from './sitemap.js';
 import { legacyTarget } from './legacyPages.js';
+import { staticPolicyPage } from './staticPolicy.js';
 import bodyParser from 'body-parser';
 import compression from 'compression';
 import cors from 'cors';
@@ -482,6 +483,28 @@ export default function init(config) {
             res.sendFile(shellFile);
         }
     };
+    /*
+     * The privacy policy without the app: the whole text in the first answer, for the checkers of
+     * the app stores that read no script and are not in the list of crawlers - see staticPolicy.ts.
+     */
+    app.app.get(['/privacy-static', '/privacy-static/'], (req, res, next) => {
+        const language = isLanguage(req.query.lang) ? req.query.lang : pickLanguage(req.get('accept-language'));
+        try {
+            const html = staticPolicyPage(publicDir, language, siteOrigin);
+            if (!html) {
+                next();
+                return;
+            }
+            res.setHeader('Content-Type', 'text/html; charset=utf-8');
+            res.setHeader('Cache-Control', 'public, no-cache');
+            res.setHeader('Vary', 'Accept-Language');
+            res.send(html);
+        }
+        catch (error) {
+            console.error(`Cannot render /privacy-static: ${String(error)}`);
+            next();
+        }
+    });
     app.app.get('/{*splat}', (req, res, next) => {
         const isAppRoute = APP_ROUTES.some(route => req.path === route || req.path.startsWith(`${route}/`));
         if (!isAppRoute) {

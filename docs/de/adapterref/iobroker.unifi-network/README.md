@@ -3,16 +3,16 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.unifi-network/README.md
 title: ioBroker.unifi-network
-hash: uv8S1xQb1vexSUe+7Wtib1bReMJFhXWvk6NSw0ldRZI=
+hash: CTJct9J0rhjb5E60/52D9Y3mVmSEoOHAOdMy8qRfjAA=
 ---
 ![Logo](../../../en/adapterref/iobroker.unifi-network/admin/unifi-network.png)
 
 ![NPM-Version](https://img.shields.io/npm/v/iobroker.unifi-network.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.unifi-network.svg)
 ![Anzahl der Installationen](https://iobroker.live/badges/unifi-network-installed.svg)
-![Aktuelle Version im stabilen Repository](https://iobroker.live/badges/unifi-network-stable.svg)
+![Aktuelle Version im Stable-Repository](https://iobroker.live/badges/unifi-network-stable.svg)
 ![NPM](https://nodei.co/npm/iobroker.unifi-network.png?downloads=true)
-![Testen und Release](https://github.com/Scrounger/ioBroker.unifi-network/workflows/Test%20and%20Release/badge.svg)
+![Testen und Veröffentlichen](https://github.com/Scrounger/ioBroker.unifi-network/workflows/Test%20and%20Release/badge.svg)
 ![Abdeckung](https://img.shields.io/badge/coverage-98%25-brightgreen)
 
 # ioBroker.unifi-network
@@ -104,6 +104,7 @@ Tests mit einem realen Controller und aufgezeichneten Testeinrichtungen:
    Schreibt in `test/fixtures/local/<version>/events/{handled,ignored,unknown}/`. Enter an der Eingabeaufforderung verwendet 15 Minuten.
 
    - `-- --missing`: Schreibt nur Dateien, die noch nicht existieren.
+   - `-- --client=<mac>`: protokolliert stattdessen jede Nachricht eines Clients mit ihrem Eingangszeitpunkt, z. B. um einen fehlerhaften Online-Status zu analysieren. Bei jedem Durchlauf wird eine neue Datei in `test/fixtures/local/client-traces/` geschrieben, die Event-Fixtures werden nicht verändert.
    - `-- --dry-run` Zeigt nur an, welche Dateien geschrieben würden.
    - `-- --no-anonymize`: Speichert die Rohdaten ohne Anonymisierung
 
@@ -125,6 +126,14 @@ Die Einrichtungsgegenstände werden gelagert in `test/fixtures/local/` Diese Dat
 	### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+- (Scrounger) dependencies updated
+- (GermanBluefox) state `isOnline` of clients has the role `sensor.presence` instead of `indicator.reachable`
+- (krobipd) frequency of clients that roam to a 6 GHz radio (`6e`) is shown as `6 GHz`
+- (krobipd) selection lists of the settings are requested only once from the controller and loaded again after a failed request
+- (Scrounger) states are set back to the last confirmed value if a command is rejected
+- (Scrounger) WLAN blacklist / whitelist settings are shown if only WLAN is enabled
+
+### 1.7.0 (2026-12-09)
 - (Scrounger) Network >= 11.x types adopted
 - (Scrounger) dependencies updated
 
@@ -146,16 +155,6 @@ Die Einrichtungsgegenstände werden gelagert in `test/fixtures/local/` Diese Dat
 - (Scrounger) bug fixes found by adapter checker
 - (Scrounger) bug fixes
 - (@GermanBluefox) Added the message "help": a description of all messages for AI agents (e.g. pi-agent), and common.supportedMessages.help
-
-### 1.6.0 (2026-11-17)
-
-- (Scrounger) enable / disable ports added #150
-- (Scrounger) momment replaced with day.js
-- (Scrounger) dependencies updated #116
-- (Scrounger) revert bug fix for expired token #124
-- (Scrounger) channel / device name undefined bug fix #116
-- (Scrounger) vpn client handling optimized
-- (Scrounger) event messages improved #122 #115
 
 ## License
 

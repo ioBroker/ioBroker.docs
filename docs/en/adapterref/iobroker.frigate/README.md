@@ -45,6 +45,12 @@ if it has an effect beyond returning information.
     Placeholder for the next version (at the beginning of the line):
   ### **WORK IN PROGRESS**
 -->
+### 3.8.0 (2026-12-27)
+- (copilot) Adapter requires js-controller >= 7.2.5 now
+- (copilot) Adapter requires admin >= 8.3.5 now
+- (@GermanBluefox) "Frigate Live" and "Frigate Snapshot" (devices widgets and web components): if the camera has events, the enlarged view shows the strip of the last events below the picture, like `iob-frigate-history`. A click on an event shows its clip ("Frigate Live") or its snapshot in the place of the picture; without events the dialog stays the picture alone
+- (@GermanBluefox) Dependencies have been updated, among them the MQTT broker (aedes 2) with several security fixes
+
 ### 3.7.0 (2026-12-18)
 - (@GermanBluefox) `iob-frigate-history`: a click on the tile opens a big dialog with the live picture and the strip of the events below it, where an event is chosen and shown in the place of the live picture (clip or snapshot, ‹ › and the arrow keys go through the events and back to live). The events on the tile are an overview only, as they are too small to choose from; the click sends `frigate-camera-click` like the other components instead of `frigate-event-click`
 
@@ -62,9 +68,6 @@ if it has an effect beyond returning information.
 - (@GermanBluefox) Every export in Frigate left 12 objects behind for good in `job_state.export.results.<camera>_<id>`, with the status "running" (a motion search one state per result): Frigate only reports the jobs that are queued or running. The objects of a job are now deleted as soon as it is no longer in `job_state`, and the job states from before the start are deleted at the start
 - (@GermanBluefox) New settings "Event history per camera" (off: only `events.history`) and "Event history as single states" (off: only the JSON). As single states each event takes about 34 objects, (cameras + 1) × the number of events, which brought installations with many cameras over the limit at which ioBroker warns about too many objects (5000 per instance). Objects that are no longer needed are deleted at the start. Both settings are on by default, so nothing changes until they are switched off. The history of each camera is now also written as JSON to `<camera>.history.json`
 - (@GermanBluefox) Dependencies have been updated; Dependabot now also updates the web components
-
-### 3.3.0 (2026-11-08)
-- (@GermanBluefox) Added the web components `iob-frigate-snapshot` and `iob-frigate-live` - the devices widgets "Frigate Snapshot" and "Frigate Live" for Aura and other hosts (`common.webComponents`). The names of the devices widgets are translated now
 
 ## License
 

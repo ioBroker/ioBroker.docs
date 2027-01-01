@@ -10,7 +10,7 @@ translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.ortsnetz-auslastung/README.md
 title: ioBroker.ortsnetz-auslastung - Анлейтунг
-hash: zhIQP9d0KHUuGk0kSWXJLA9YLdT1hEW6Nt00qRMhTWM=
+hash: pYJXhvaCgMO1SPAjDiIxp9CJOgzjX6qsrzjQ96fVuMA=
 ---
 # Инструкция по ioBroker.ortsnetz-auslastung
 
@@ -65,8 +65,8 @@ hash: zhIQP9d0KHUuGk0kSWXJLA9YLdT1hEW6Nt00qRMhTWM=
 Функция знает Tibber Pulse, считывающие головки адаптера Smartmeter и Shelly 3EM. Для других счетчиков выберите напряжение вручную. Shelly 3EM подходит только в том случае, если он измеряет всё домашнее подключение, а не отдельную группу розеток.
 
 **Что отправляется? (Конфиденциальность)**
-Местоположение, показания измерений и — один раз после каждого запуска — модель счетчика, мощность фотовольтаики и емкость аккумулятора, если вы их указали. Номера счетчиков, идентификаторы устройств, показания счетчиков и IP-адреса не передаются. На публичной карте местоположения округляются примерно до 100 м. Если вы позже очистите какое-либо из этих полей, адаптер удалит значение и на сервере.
-Емкость аккумулятора, уровень заряда и мощность сети публично отображаются у вашей точки на карте только тогда, когда вы включаете **Публично показывать данные аккумулятора и сети** (вкладка **Для опытных пользователей**, по умолчанию выключено). При выключении скрывается и предыдущая история.
+Местоположение, показания измерений и — после каждого запуска и один раз в день — модель счётчика, мощность PV и ёмкость аккумулятора, если вы их указали. Номера счётчиков, идентификаторы устройств, показания счётчиков и IP-адреса не передаются. На публичной карте местоположения округляются примерно до 100 м. Если вы позже очистите одно из этих полей, адаптер также удалит значение на сервере.
+Ёмкость аккумулятора, уровень заряда и мощность сети отображаются публично у вашей точки на карте только если вы включите **Показывать публично данные аккумулятора и сети** (вкладка **Для опытных пользователей**, по умолчанию выключено). При выключении этой опции скрывается и уже накопленная история.
 
 **Мое напряжение берется из скрипта или алиаса.**
 Адаптер принимает только подтвержденные значения (`ack: true`), так же как их записывают адаптеры. В скрипте записывайте значение с помощью `setState(id, wert, true)`.
@@ -109,6 +109,15 @@ hash: zhIQP9d0KHUuGk0kSWXJLA9YLdT1hEW6Nt00qRMhTWM=
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.4.2 (2026-12-27)
+
+- (Schimi1983) Meter model, PV size and battery capacity are sent again once a day and after a rejected measurement. The server deletes them after 72 hours without data; with a PV forecast every measurement was rejected after that until the next restart
+- (Schimi1983) Rounding could put the average slightly outside minimum and maximum, the server rejects such a measurement (only with meters that deliver 3 or more decimals)
+
+### 0.4.1 (2026-12-24)
+
+- (Schimi1983) A data point typed with a dot at the end no longer makes the instance restart again and again
+
 ### 0.4.0 (2026-12-14)
 
 - (Schimi1983) New option (Advanced, off by default): show battery and grid data publicly at your measuring point on the map (`publish_energy_data`, sent with every measurement)
@@ -129,36 +138,6 @@ hash: zhIQP9d0KHUuGk0kSWXJLA9YLdT1hEW6Nt00qRMhTWM=
 - (Schimi1983) At least 5 minutes between the first and the second measurement after a start
 - (Schimi1983) "Show values" uses the settings shown in the form, unsaved changes included
 - (Schimi1983) The compiled code is no longer stored in git (`common.nogit`)
-
-### 0.3.6 (2026-12-09)
-
-- (Schimi1983) Errors that escape the regular error handling of the upload timers are logged instead of being left unhandled
-- (Schimi1983) The German manual is registered in io-package.json (`common.docs`) so it also appears on iobroker.net
-- (Schimi1983) Configuration page: the tab bar keeps room for the buttons on small screens (responsive design)
-
-### 0.3.5 (2026-12-09)
-
-- (Schimi1983) Descriptions of the traffic light, storage recommendation, redispatch and site data states are translated into all admin languages
-
-### 0.3.4 (2026-12-09)
-
-- (Schimi1983) Request time limit uses AbortSignal instead of a plain timer (adapter checker E5005)
-
-### 0.3.3 (2026-12-09)
-
-- (Schimi1983) The instance turns green about one second after the start (quick check whether ortsnetz-auslastung.de answers); the first measurement follows after one minute again, with min/max/avg
-
-### 0.3.2 (2026-12-09)
-
-- (Schimi1983) Donation button in the settings shows the PayPal icon again
-- (Schimi1983) Object names are now available in all admin languages
-- (Schimi1983) First measurement is sent 10 seconds after the start (was 60), so the instance turns green sooner
-- (Schimi1983) Lower memory use: the request is sent without the fetch library, answers are limited in size
-- (Schimi1983) CI: macOS only tested with the minimum Node.js version, so a hanging runner no longer blocks the release
-
-### 0.3.1 (2026-12-09)
-
-- (Schimi1983) Settings: all texts of the new setup page translated into every admin language; note that a single phase is enough.
 
 Older changes: CHANGELOG_OLD.md
 

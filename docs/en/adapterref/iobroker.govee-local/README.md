@@ -30,6 +30,7 @@ For **Windows** Users: Please go to the settings and make sure you choose the co
 - hide the search interval when the discovery mode is not "Scan in interval"
 - add `deviceInfo.online` state per device, which turns `false` once a device did not answer 3 status requests in a row (#236)
 - add `deviceInfo.unreachable` state per device (role `indicator.maintenance.unreach`, inverse of `deviceInfo.online`) so typedetector, vis and iot detect offline devices (#349)
+- update dependencies: `axios`, `node-forge`, `semver` and `@iobroker/adapter-dev` (2.0.0) to fix security vulnerabilities
 
 ### 0.5.2 (2026-11-05)
 - update dependencies: `node-forge` (1.4.3) and `follow-redirects` (1.16.2) to fix security vulnerabilities

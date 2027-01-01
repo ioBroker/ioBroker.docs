@@ -130,6 +130,7 @@ If you enjoyed this project — or just feeling generous, consider buying me a b
 
 ### **WORK IN PROGRESS**
 
+- (HombachC) created missing parent channel `Settings.WB_<x>` for each configured wallbox (ioBroker Admin health check)
 - (HombachC) updated @iobroker/testing to 6.3.4
 - (HombachC) updated dependencies
 - (HombachC) run adapter tests on Ubuntu and Windows only (removed macOS from the GitHub Actions test matrix)

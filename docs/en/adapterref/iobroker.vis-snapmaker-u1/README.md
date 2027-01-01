@@ -26,7 +26,7 @@ The Print Controls widget offers a light button when the main adapter supports c
 
 ## Temperature history
 
-**Snapmaker U1 Temperature History** shows live curves for four nozzles, the print bed and the enclosure, if the selected instance reports those temperatures. Set a display range of 5–60 minutes (30 by default). It samples every 10 seconds while mounted, stores readings only in the open widget, and shows gaps instead of connecting across an outage. There is no backfill after opening or reloading, and no History, SQL or InfluxDB adapter is needed. It does not control any heaters. Each curve and its legend marker share a configurable color under Appearance. Leave a color unset to use the theme default.
+**Snapmaker U1 Temperature History** shows live curves for four nozzles, the print bed and the enclosure, if available. Select a display range of 5–60 minutes. With main adapter 0.0.22 or newer, when it supplies Moonraker's existing temperature cache, the widget loads it on opening and continues with live readings. Moonraker normally keeps about 20 minutes in memory; the cache is lost on printer restart and its actual length depends on the printer. No History, SQL or InfluxDB adapter is required. If the cache is unavailable, the graph starts when opened. Missing readings remain gaps. Each curve and its legend marker share a configurable color under Appearance.
 
 The control widget’s **Hide title** and **Hide status text** options work independently. Confirmation prompts and errors remain visible. The editor previews the runtime layout with controls disabled. The printer overview shows unavailable values while the printer connection is offline or unknown.
 
@@ -81,6 +81,10 @@ For releases, add English changes under `WORK IN PROGRESS` and run `npm run rele
 ## Changelog
 
 ### **WORK IN PROGRESS**
+
+### 0.0.25 (2026-12-28)
+
+- Restore the temperature chart from the printer’s existing memory after reopening.
 
 ### 0.0.24 (2026-12-25)
 

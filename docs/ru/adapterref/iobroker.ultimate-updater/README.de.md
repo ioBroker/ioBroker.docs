@@ -4,11 +4,11 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.ultimate-updater/README.de.md
 title: ioBroker.ultimate-updater
-hash: dDuyP2do4cUrcAHk08P4gJePutPhLs7jVWaCuoWSQoY=
+hash: eD0JHA/oTY1KQXM3HyQkjPYYRfFI5x7K+iGUIevD/RA=
 ---
 ![Логотип](../../../en/adapterref/iobroker.ultimate-updater/admin/ultimate-updater.png)
 
-![Версия NPM](https://img.shields.io/npm/v/iobroker.ultimate-updater.svg)
+![NPM-версия](https://img.shields.io/npm/v/iobroker.ultimate-updater.svg)
 ![Загрузки](https://img.shields.io/npm/dm/iobroker.ultimate-updater.svg)
 ![Количество установок](https://iobroker.live/badges/ultimate-updater-installed.svg)
 ![Текущая версия в стабильном репозитории](https://iobroker.live/badges/ultimate-updater-stable.svg)
@@ -52,6 +52,7 @@ hash: dDuyP2do4cUrcAHk08P4gJePutPhLs7jVWaCuoWSQoY=
 | Актуальный статус Vollständige            | Intervall zum Lesen aller Targets (минуты, стандартные 60). Nach einem bedeten Job будет соответствовать актуальному статусу.                                                                                                                                                                                                                                                                                             |
 | Job-Abfrageintervall                      | Часто список заданий включается: в режиме ожидания (стандартно 30 с) и в режиме ожидания (стандартно 2 с)                                                                                                                                                                                                                                                                                                                 |
 | Ausgenommen von «Alle aktualisieren»      | VM/CT, используйте Sammel-Update-Buttons (например, ioBroker-Container). Einzeln lassen sie sich weiterhin aktualisieren. Die Liste wird von der laufenden Instant geladen.                                                                                                                                                                                                                                               |
+| Включение хостов в массовое обновление    | Хосты Proxmox с ожидающими обновлениями обновляются кнопками массового обновления - всегда последними, после всех VM/CT. Автоматической перезагрузки нет. По умолчанию выключено.                                                                                                                                                                                                                                         |
 | Sammel-Updates umfassen                   | **Доступны виртуальные машины/CT** (стандартные) или **все виртуальные машины/CT** . «Все» функционируют только в том случае, если в Ultimate Updater активирована функция «Ultimate Updater» (`STOPPED_CONTAINER` /`STOPPED_VM` в дессен `update.conf`): Er startet sie dann für das Update und fährt sie danach wieder herunter. Sonst überspringt der Ultimate Updater является и вашим Джобсом, который вам нравится. |
 | Neustart-Buttons erlauben                 | Legt für Hosts/VMs/CTs, die einen Neustart brauchen, einen `reboot` -Кнопка ан. Standardmäßig aus.                                                                                                                                                                                                                                                                                                                        |
 | Больше ничего не известно о целях         | В случае ввода данных с хостов/виртуальных машин/CT, Ultimate Updater больше не работает (например, в Proxmox gelöscht). Стандартный вариант; Это вариант, который может быть полезен.                                                                                                                                                                                                                                    |
@@ -74,16 +75,16 @@ hash: dDuyP2do4cUrcAHk08P4gJePutPhLs7jVWaCuoWSQoY=
 
 ### Кнопки
 
-| Кнопка                  | Акция                                                                                                                                                                                                                                              |
-| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `targets.<…>.checkNow`  | Diesen Host/diese VM/diesen CT prüfen (kein Update)                                                                                                                                                                                                |
-| `targets.<…>.updateNow` | Diesen Host/diese VM/diesen CT aktualisieren (Количество хостов на обновление узла, Gäste werden nicht angefasst)                                                                                                                                  |
-| `checkAll`              | Alle Targets inklusive Hosts prüfen                                                                                                                                                                                                                |
-| `updateAllVmsCts`       | Обновить все VM/CT, для которых отображаются обновления (для актуальных данных предварительно `checkAll`); хосты и исключённые цели пропускаются                                                                                                   |
-| `updateSecurityOnly`    | **Полностью** обновите виртуальные машины/CT, отключите Sicherheitsupdates; Хозяева и другие цели были сверхвысокими. Der Ultimate Updater, если вы используете Sicherheits-Update, также включает в себя все обновления, установленные для целей. |
-| `bulk.stop`             | Обновление Laufendes Sammel для актуальных целей                                                                                                                                                                                                   |
-| `targets.<…>.reboot`    | Diesen Host/diese VM/diesen CT neu starten – nur vorhanden, когда Neustart-Buttons erlaubt sind und das Target einen Neustart braucht                                                                                                              |
-| `jobs.<Unit>.cancel`    | Diesen Job сокращенный – nur vorhanden, solange der Job läuft                                                                                                                                                                                      |
+| Кнопка                  | Акция                                                                                                                                                                                                                                                                                                            |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `targets.<…>.checkNow`  | Diesen Host/diese VM/diesen CT prüfen (kein Update)                                                                                                                                                                                                                                                              |
+| `targets.<…>.updateNow` | Diesen Host/diese VM/diesen CT aktualisieren (Количество хостов на обновление узла, Gäste werden nicht angefasst)                                                                                                                                                                                                |
+| `checkAll`              | Alle Targets inklusive Hosts prüfen                                                                                                                                                                                                                                                                              |
+| `updateAllVmsCts`       | Обновить все VM/CT с отображаемыми обновлениями (для актуальных данных предварительно `checkAll`); исключенные цели пропускаются, хосты - только при включенной настройке "Включить хосты" (тогда последними)                                                                                                    |
+| `updateSecurityOnly`    | **Полное** обновление VM/CT, имеющих открытые обновления безопасности; исключенные цели пропускаются, хосты - только при включенной настройке "Включить хосты" (тогда последними). Ultimate Updater не поддерживает обновления только безопасности, поэтому устанавливаются все ожидающие обновления этих целей. |
+| `bulk.stop`             | Обновление Laufendes Sammel для актуальных целей                                                                                                                                                                                                                                                                 |
+| `targets.<…>.reboot`    | Diesen Host/diese VM/diesen CT neu starten – nur vorhanden, когда Neustart-Buttons erlaubt sind und das Target einen Neustart braucht                                                                                                                                                                            |
+| `jobs.<Unit>.cancel`    | Diesen Job сокращенный – nur vorhanden, solange der Job läuft                                                                                                                                                                                                                                                    |
 
 Es wird nie autotisch actualisiert или neu gestartet – nur per Knopfdruck. Solange ein Job läuft, werden weitere Aktionen abgelehnt.
 
@@ -131,6 +132,10 @@ Beim allerersten Start wird nichts gemeldet; der aktuelle Stand wird nur erfasst
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+
+- (ipod86) Neue Einstellung: Proxmox-Hosts beim Sammel-Update mitnehmen (zuletzt, standardmäßig aus)
+
 ### 0.2.3 (2026-12-02)
 * (ipod86) Fix: ausgeschaltete VMs/CTs (nicht geprüft, daher ohne Update-Zahlen) folgen bei Sammel-Updates wieder der Einstellung für ausgeschaltete VMs/CTs; 0.2.2 wurde nicht veröffentlicht
 

@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.sainlogic/docs/en/README.md
 title: Anleitung: Felder und Aufräumen
-hash: SbZ6q4v8E9pRNeL1G00p15jRPBBz8b5HHi3eQC+XZNA=
+hash: ciImMGVope03sOxN8qwCk0UWbRHFdYY/ofvNhyxl5kU=
 ---
 # Anleitung: Felder und Bereinigung
 
@@ -185,7 +185,7 @@ Hinweis: Im Modus "Nur die unten eingeschalteten Felder" müssen Scheduler-Felde
 
 Belassen Sie den Feldmodus auf **Alle bekannten Felder erstellen**. Schalten Sie die unerwünschten Felder in der Übersicht aus und speichern Sie. Optional können Sie sie anschließend im Reiter "Bereinigung" löschen.
 
-Hinweis: `weather.current.windheading` (Windrichtung als Himmelsrichtung) wird aus `winddir` berechnet. Wenn Sie `winddir` ausschalten, wird auch die Himmelsrichtung nicht mehr aktualisiert.
+Hinweis: `weather.current.windheading` (Himmelsrichtung) wird aus `winddir` berechnet. Das Deaktivieren von `winddir` stoppt auch die Himmelsrichtung. Auf dieselbe Weise wird `weather.current.raining` aus den Regenraten `rain` und `rain_piezo` berechnet.
 
 ### Batterie- und Signalwerte nicht anlegen
 

@@ -1,10 +1,10 @@
 ---
-chapters: {"pages":{"en/adapterref/iobroker.philips-air/README.md":{"title":{"en":"ioBroker.philips-air"},"content":"en/adapterref/iobroker.philips-air/README.md"},"en/adapterref/iobroker.philips-air/docs/devices.md":{"title":{"en":"Devices and settings"},"content":"en/adapterref/iobroker.philips-air/docs/devices.md"},"en/adapterref/iobroker.philips-air/docs/devices_de.md":{"title":{"en":"Geräte und Einstellungen"},"content":"en/adapterref/iobroker.philips-air/docs/devices_de.md"},"en/adapterref/iobroker.philips-air/docs/CX3550.md":{"title":{"en":"Philips/Versuni CX3550/01"},"content":"en/adapterref/iobroker.philips-air/docs/CX3550.md"},"en/adapterref/iobroker.philips-air/docs/CX7550.md":{"title":{"en":"Philips/Versuni CX7550/01"},"content":"en/adapterref/iobroker.philips-air/docs/CX7550.md"}}}
+chapters: {"pages":{"en/adapterref/iobroker.philips-air/README.md":{"title":{"en":"ioBroker.philips-air"},"content":"en/adapterref/iobroker.philips-air/README.md"},"en/adapterref/iobroker.philips-air/docs/devices.md":{"title":{"en":"Devices and settings"},"content":"en/adapterref/iobroker.philips-air/docs/devices.md"},"en/adapterref/iobroker.philips-air/docs/devices_de.md":{"title":{"en":"Geräte und Einstellungen"},"content":"en/adapterref/iobroker.philips-air/docs/devices_de.md"},"en/adapterref/iobroker.philips-air/docs/CX3550.md":{"title":{"en":"Philips/Versuni CX3550/01"},"content":"en/adapterref/iobroker.philips-air/docs/CX3550.md"},"en/adapterref/iobroker.philips-air/docs/CX7550.md":{"title":{"en":"Philips/Versuni CX7550/01"},"content":"en/adapterref/iobroker.philips-air/docs/CX7550.md"},"en/adapterref/iobroker.philips-air/AGENTS.md":{"title":{"en":"AGENTS.md - rules for contributors and their AI assistants"},"content":"en/adapterref/iobroker.philips-air/AGENTS.md"}}}
 translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.philips-air/docs/devices_de.md
 title: Устройства и настройки
-hash: pbT0w4VQERHrgDhlE52rbVVJwdEu32vrmMhv2q1yPJc=
+hash: zR6aYxZlO+jVzwT3LdsCOJmzqRfn4/Rqjt3Na2okEvg=
 ---
 # Устройства и настройки
 
@@ -40,6 +40,7 @@ _English version: [Devices and settings](/#/docs/adapterref/iobroker.philips-air
 | Ваше устройство                                                                                             | Модель для выбора |
 | ----------------------------------------------------------------------------------------------------------- | ----------------- |
 | AC2889 и другие классические очистители воздуха, например AC1214, AC2729, AC2939, AC3059, AC3829 или AC4236 | `AC2889`          |
+| AC0950/10 Воздухоочиститель                                                                                 | `AC0950`          |
 | AC3221                                                                                                      | `AC3221`          |
 | AC3421/13, очиститель/увлажнитель 2 в 1                                                                     | `AC3421`          |
 | AC3737/10, очиститель/увлажнитель 2 в 1                                                                     | `AC3737`          |
@@ -47,13 +48,26 @@ _English version: [Devices and settings](/#/docs/adapterref/iobroker.philips-air
 | CX7550/01, башенный вентилятор                                                                              | `CX7550`          |
 | Всё остальное или в сомнительных случаях                                                                    | `Generic`         |
 
-Классические очистители воздуха передают одни и те же простые ключи (`pwr`, `om`, `mode` и так далее), поэтому одна запись охватывает всё семейство. На реальном оборудовании подтверждены следующие модели: AC2729, AC2889, AC3221, AC3421/13, AC3829, AC4236/14, CX3550/01 и CX7550/01.
+Классические воздухоочистители сообщают одни и те же простые ключи (`pwr`, `om`, `mode` и так далее), поэтому одна запись охватывает всё семейство. На реальном оборудовании подтверждены пока следующие модели: AC0950/10, AC2729, AC2889, AC3221, AC3421/13, AC3829, AC4236/14, CX3550/01 и CX7550/01.
 
 Один только номер модели не говорит о наборе регистров: AC4236/14 имеет более высокий номер, чем AC3221, но это классическое устройство и ему нужен `AC2889`. Выбирайте запись, которая соответствует ключам, передаваемым вашим устройством, а не ту, что ближе всего по названию.
 
 Если вы не уверены, сначала подключитесь с `Generic` и посмотрите необработанные ключи в `unknownStates`: простые названия, например `pwr` или `pm25`, означают классическое устройство, а ключи вида `D03102` означают устройство нового поколения. Если окажется, что ваше устройство относится к не перечисленной модели нового поколения, пожалуйста, создайте issue с отладочным логом: так были добавлены CX7550/01 и AC3221.
 
 ## Примечания к отдельным моделям
+
+### Устройство `AC0950` и его кнопки сброса фильтра
+
+AC0950/10 - воздухоочиститель нового поколения, доступный через CoAP. На устройстве протестированы режим, таймер, значения фильтра (они совпадают с приложением) и сброс счётчика очистки.
+
+В нём один фильтр с двумя счётчиками. Для каждого из них адаптер создаёт под `control` отдельную кнопку:
+
+| Кнопка                | Когда нажимать                     | Сбрасываемый счётчик              | Название в приложении | Стоять                          |
+| --------------------- | ---------------------------------- | --------------------------------- | --------------------- | ------------------------------- |
+| `resetFilterCleaning` | после очистки фильтра              | `filter.preFilterCleanInHours`    | Очистка фильтра       | подтверждено на устройстве      |
+| `resetFilterLife`     | после установки **нового** фильтра | `filter.hepaFilterReplaceInHours` | Срок службы фильтра   | на устройстве пока не проверено |
+
+Для нажатия кнопки запишите `true`. Адаптер сбрасывает счётчик до общего времени работы, которое сообщает само устройство (`preFilterTotalHours` или `hepaFilterTotalHours`). Кнопки появляются, как только устройство передаст это значение. Сброс нельзя отменить, `resetFilterLife` поэтому используйте его только после фактической замены фильтра.
 
 ### Модели 2 в 1 `AC3421` и `AC3737`
 

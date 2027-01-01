@@ -409,6 +409,9 @@ engineering work of the projects `MieleRESTServer` (akappner),
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.7.7 (2026-12-26)
+- (SmarthomeElektroniker) Login: the log now shows one line per household Miele returns: which server, how many devices, with or without GroupKey, and whether your appliances announce it. Households without a GroupKey used to be skipped silently (issue #36). Thanks to woupi
+
 ### 0.7.6 (2026-12-24)
 - (SmarthomeElektroniker) When an appliance refuses the request, the log now names the cause and what to do instead of just "No Miele devices found": **HTTP 404** usually means that the appliance does not know the GroupID from the settings, **HTTP 403** that the GroupKey does not match (issue #36). Thanks to woupi
 - (SmarthomeElektroniker) Login: the adapter asks both Miele servers for all households of the account and takes the one your appliances announce in the network. Until now it was always the first one. If none matches, the result says so and what to do; a stored key that fits is not overwritten then (issue #36). Thanks to woupi

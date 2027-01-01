@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.sainlogic/README.md
 title: ioBroker.sainlogic
-hash: HV/DQ6QPCuZeoj0X1SQjmYPpNBeBNuhS1eWgWb3aAU0=
+hash: tBjk01u4ub7uw42hXGnrv36pIfmfjbMaVpN6fLz7VcU=
 ---
 ![Логотип](../../../en/adapterref/iobroker.sainlogic/admin/sainlogic.png)
 
@@ -120,9 +120,19 @@ Scheduler запустится и подключится к метеостанц
 
 Если вы используете шлюз Ecowitt с водяными таймерами WFC01, укажите IP-адрес шлюза как 'Gateway IP Address' на вкладке 'Scheduler'. Шлюз опрашивается с интервалом Scheduler, поэтому Scheduler должен быть включен. Каждое устройство создается как канал `gateway.<device id>` со значениями состояния, расхода и расхода воды. Точки данных доступны только для чтения.
 
+### Мониторинг
+
+Состояние `info.connection` равно `true`, пока все активные источники передают данные: слушатель, метеостанция и шлюз, опрашиваемый планировщиком. Экземпляр отображается в админке зелёным только в этом случае. Если источник не передает данные в течение времени, заданного на вкладке 'Monitoring' (по умолчанию 15 минут), `info.connection` меняется на `false`, и однократно записывается предупреждение с именем источника. Когда данные снова поступают, это также записывается в журнал.
+
+Выберите время больше интервала отправки данных вашей станцией. Для планировщика ожидается как минимум три его интервала. Значение 0 отключает мониторинг: `info.connection` тогда остается `true` после первых полученных данных.
+
 ### Единицы
 
 На вкладке 'Unit Settings' можно выбрать единицы отображения для осадков (мм, дюймы), температуры (°C, °F), давления (гПа, inHg, мм рт. ст.), скорости ветра (км/ч, mph, м/с, узлы, fpm) и солнечной радиации (лк, Вт/м²). При смене единицы существующие точки данных и их текущие значения пересчитываются.
+
+### Определение дождя
+
+`weather.current.raining` равно `true`, пока текущая интенсивность дождя (`weather.current.rain` или `weather.current.rain_piezo`) превышает значение 'Raining above (mm/h)' на вкладке 'Unit Settings', иначе `false`. По умолчанию (0) учитывается любой дождь. Состояние обновляется при каждом значении интенсивности дождя, которое отправляет станция; если поля обеих интенсивностей дождя отключены, оно не обновляется. Оно зависит от интенсивности, передаваемой станцией, поэтому после первых капель и после окончания дождя изменение может произойти не сразу.
 
 ### Полученные поля
 
@@ -179,6 +189,17 @@ Lisa за ее [код для перевода градусов направле
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- New state `weather.current.raining`: `true` while the rain rate is above a configurable value (tab 'Unit Settings', by default any rain) (#92)
+- New monitoring: `info.connection` shows whether the station delivers data, and a warning is logged if no data arrives for a configurable time (tab 'Monitoring', 15 minutes by default) (#7)
+- (@dfuhfggf33-web) Solar radiation keeps 2 decimals when converting between lx and W/m²: small values at dawn and dusk are no longer shown as 0, values in lx now have decimals (#281)
+
+### 2.3.0 (2026-12-28)
+- Fixed: the 10 minute average of the wind direction (`winddir_avg10m`, sent by Ecowitt gateways) overwrote the current wind direction and falsified `windheading`; it is stored in its own state `weather.current.winddir_avg10m` now (#291)
+- New sensor WN38 (black globe thermometer): `weather.current.bgt`, `weather.current.wbgt` and `weather.info.bgtbatt` (#291)
+- Fixed: all channels of the leaf wetness sensor WN35 were written to `weather.current.leafwetness`; each channel has its own state `weather.current.<n>.leafwetness` now, the old state is no longer updated for these sensors and is offered in the tab 'Cleanup'. New: battery `weather.info.<n>.leaf_batt` (#291)
+- Fixed: `weather.info.wh57batt` is a battery level from 0 to 5, not a voltage (#291)
+
 ### 2.2.0 (2026-12-24)
 - Tab 'Scheduler Settings': new button 'Search weather station' finds stations by UDP broadcast and by scanning a subnet, also in another network than ioBroker; select one in a dialog to fill in IP address and port (#26)
 
@@ -204,10 +225,6 @@ Lisa за ее [код для перевода градусов направле
 - Display unit mph now uses the exact factor 1.60934 like the listener conversion
 - (@GermanBluefox) The used listener port is reported to js-controller 8, which warns when a port is used twice
 - Removed the unmaintained `expr-eval` dependency (security alerts without a fix); unit conversions are plain functions now
-
-### 1.6.1 (2026-12-04)
-- Removed empty min/max limits stored by 1.3.0 (e.g. `soilad`), which caused "greater than max null" warnings on every update (#395)
-- Raised the solar radiation plausibility limit to 250000 lx so real readings above 200000 lx are accepted; the saturated value 300000 lx is still rejected (#395)
 
 ## License
 

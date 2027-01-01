@@ -56,6 +56,8 @@ https://www.iobroker.com/blog/2026_12_04
 https://www.iobroker.com/blog/2026_12_10
 https://www.iobroker.com/blog/2026_12_11
 https://www.iobroker.com/blog/2026_12_26
+https://www.iobroker.com/blog/2026_12_28
+https://www.iobroker.com/blog/2026_12_30
 https://www.iobroker.com/docs/about/brand.md
 https://www.iobroker.com/docs/about/story.md
 https://www.iobroker.com/docs/admin/adapter.md

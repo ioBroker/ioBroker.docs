@@ -4,14 +4,14 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.lovelace/docs/en/features.md
 title: Merkmale
-hash: K4Ud19XiQBgEQYCJycsIxzNb1xlk+ZAzhLitpux+v0c=
+hash: dTF+/nSCh/Jiho8bB4KLvB2/0IJMwtexPNd1JF3m0Is=
 ---
 ![Logo](../../../../../en/adapterref/iobroker.lovelace/admin/lovelace.png)
 
 # Merkmale
 
 - [Benachrichtigungen](#notifications)
-- [Sprachsteuerung](#voice-control)
+- [Assistent: Chat und Sprachsteuerung](#assist-chat-and-voice-control)
 - [Video / Live-Streams](#video--live-streams)
 - [Fernseher](#televisions)
 - [Wo ein Datenpunkt verwendet wird](#where-a-datapoint-is-used)
@@ -34,9 +34,22 @@ setState('lovelace.0.notifications.add', '{"message": "Message text", "title": "
 setState('lovelace.0.notifications.add', 'Message text'); // short version
 ```
 
-## Sprachsteuerung
+## Assistent: Chat und Sprachsteuerung
 
-Alle Befehle der Weboberfläche werden in die `lovelace.X.conversation` Staat mit `ack=false` Sie können ein Skript schreiben, das auf die Anfrage reagiert und antwortet:
+Die Sprechblase oben in einem Dashboard (auf einem schmalen Bildschirm: "Assistent" im Menü mit den drei Punkten) öffnet einen Dialog für Fragen und Befehle in einfacher Sprache. Wer antwortet, bestimmen Sie.
+
+### ioBroker.assistant
+
+Wählen Sie in den Einstellungen des Adapters eine Instanz von [ioBroker.assistant](https://github.com/ioBroker/ioBroker.assistant) als **Assistenten-Instanz** aus. Der Dialog spricht dann mit dem Assistenten: Dieser kennt Ihre Geräte, beantwortet Fragen und schaltet Dinge.
+
+- Jeder Benutzer des Frontends hat eine eigene Unterhaltung, sodass eine Nachfrage wie "und in der Küche?" funktioniert. Der Assistent betrachtet die Frage als von `lovelace.0:<user>` kommend.
+- **Sprache:** Schalten Sie den Sprachteil von ioBroker.assistant ein (Spracherkennung und, falls Antworten gesprochen werden sollen, eine Stimme). Der Dialog erhält dann ein Mikrofon. Die Aufnahme endet von selbst, sobald Sie aufhören zu sprechen; der Assistent erkennt sie, und seine Antwort wird angezeigt und, sofern er eine Stimme hat, gesprochen. Nach einer Antwort, die eine Frage ist, hört der Dialog erneut zu.
+- Browser geben das Mikrofon nur auf Seiten frei, die über `https` (oder von `localhost`) geladen wurden. Ohne diese hat der Dialog kein Mikrofon, unabhängig davon, was der Assistent kann.
+- Hinter einem Reverse-Proxy muss eine gesprochene Antwort ankommen, bevor der Proxy das Warten abbricht (nginx: `proxy_read_timeout`, standardmäßig 60 Sekunden): Der Browser fordert sie an, sobald Sie zu sprechen beginnen.
+
+### Eigenes Skript
+
+Ohne eine Assistenten-Instanz wird jede Frage in den Datenpunkt `lovelace.X.conversation` mit `ack=false` geschrieben. Sie können ein Skript schreiben, das auf die Anfrage reagiert und antwortet:
 
 ```js
 on({id: 'lovelace.0.conversation', ack: false, change: 'any'}, obj => {

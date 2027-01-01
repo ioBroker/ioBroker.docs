@@ -1,9 +1,10 @@
 ---
+chapters: {"pages":{"en/adapterref/iobroker.espresense/README.md":{"title":{"en":"ioBroker.espresense"},"content":"en/adapterref/iobroker.espresense/README.md"},"en/adapterref/iobroker.espresense/docs/protocol-nlui-ble.md":{"title":{"en":"Protocol nlui-ble, version 1"},"content":"en/adapterref/iobroker.espresense/docs/protocol-nlui-ble.md"}}}
 translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.espresense/README.md
 title: ioBroker.espresense
-hash: wvXT+bfrHs/9Rq9i2eDMSYxLwaaib9mu6inUmZqPUrM=
+hash: V+tBB40iFemWPfjnFY78qqFzqe3z5KCiD2Cb4n21q1k=
 ---
 ![Logo](../../../en/adapterref/iobroker.espresense/admin/espresense.png)
 
@@ -21,6 +22,8 @@ hash: wvXT+bfrHs/9Rq9i2eDMSYxLwaaib9mu6inUmZqPUrM=
 Dieser Adapter verbindet ioBroker mit [ESPresense](https://espresense.com). ESPresense ist eine Firmware für ESP32-Boards
 ("Nodes"): Jeder Node scannt nach Bluetooth-Low-Energy-(BLE-)Geräten wie Smartphones, Smartwatches und Beacons, schätzt
 deren Entfernung anhand der Signalstärke (RSSI) und veröffentlicht die Ergebnisse per MQTT.
+
+**Hardware:** Für den Betrieb genügen gewöhnliche ESP32-Boards, z. B. ein einfaches ESP32-Entwicklungsboard für wenige Euro mit der Firmware ESPresense. Jedes von ESPresense unterstützte Board funktioniert. NSPanels sind eine optionale zusätzliche Art von Empfängern und keine Voraussetzung.
 
 Der Adapter:
 
@@ -48,15 +51,18 @@ Fehler und Funktionswünsche: [GitHub-Issues](https://github.com/ticaki/ioBroker
 - [Kalibrierung](#calibration)
 - [iPhones und andere Apple-Geräte](#iphones-and-other-apple-devices)
 - [NSPanels als Empfänger](#nspanels-as-receivers)
+- [Widget für vis und vis-2](#widget-for-vis-and-vis-2)
 - [Staaten](#states)
 - [Fehlerbehebung / Häufig gestellte Fragen](#troubleshooting--faq)
 - [Hintergrund: Lernen](#background-learning)
+- [Protokoll für Empfänger mit eigener Firmware](#protocol-for-receivers-with-their-own-firmware)
 
 ## Anforderungen
 
 - Node.js >= 22.19, js-controller >= 6.0.11, admin >= 7.6.20
-- Mindestens ein ESP32-Knoten mit der [ESPresense-Firmware](https://espresense.com/firmware/) **v5 oder neuer** (getestet mit v5.0.1). Ältere Knoten melden weiterhin Daten, aber Einstellungen, Kalibrierung sowie Ein- und Ausgänge folgen der v5-API; der Adapter protokolliert für Knoten mit einer älteren Firmware eine Warnung.
-  Ein Knoten genügt für den Start. Um Räume zu lernen oder eine Position zu ermitteln, benötigen Sie mindestens 3 Knoten, aber nicht in jedem Raum einen.
+- Mindestens ein gewöhnliches ESP32-Board (ein "Node") mit der Firmware [ESPresense](https://espresense.com/firmware/) **v5 oder neuer** (getestet mit v5.0.1). Ältere Nodes melden weiterhin Daten, Einstellungen, Kalibrierung und Ein-/Ausgänge folgen jedoch der v5-API; der Adapter protokolliert eine Warnung für Nodes mit einer älteren Firmware.
+  Ein Node reicht für den Einstieg. Um Räume zu erlernen oder eine Position zu bestimmen, benötigen Sie mindestens 3 Nodes, aber nicht in jedem Raum einen.
+  Alles in diesem Adapter funktioniert allein mit ESP32-Nodes: Räume, Anwesenheit, Position, Lernen und das Widget.
 - Ein MQTT-Broker: der in diesen Adapter eingebaute oder ein bestehender (Mosquitto, der ioBroker-MQTT-Adapter, ...).
 
 ## Aufstellen
@@ -373,6 +379,10 @@ iPhones und Apple Watches verwenden zufällige, wechselnde MAC-Adressen. Ohne we
 
 ## NSPanels als Empfänger
 
+Dieser Teil ist optional und nur für diejenigen gedacht, die ohnehin NSPanels besitzen; der Adapter benötigt sie nicht. Der Reiter _NSPanels_ wird nur angezeigt, wenn der Adapter nspanel-lovelace-ui installiert ist oder wenn [Empfänger mit eigener Firmware](#protocol-for-receivers-with-their-own-firmware) im Reiter _Erweitert_ eingeschaltet sind.
+
+Die Panels benötigen eine spezielle Tasmota-Firmware mit dem BLE-Treiber. Wenn Sie diese nutzen möchten, fragen Sie ticaki danach, z. B. im [Forenthread](https://forum.iobroker.net/topic/71189/test-adapter-espresense).
+
 NSPanels mit einem Tasmota-Image mit BLE-Treiber (`nlui-ble`) können neben oder anstelle zusätzlicher ESPresense-Knoten als Empfänger verwendet werden. Jedes Panel wird zu einem Raum. Die Panels liefern nur Rohwerte; der Adapter erkennt die Geräte und berechnet die Entfernung, mit denselben Geräte-IDs wie bei den ESPresense-Knoten. Dies ist eine zweite, optionale MQTT-Verbindung (Reiter _NSPanels_, standardmäßig aus). Die erste Verbindung bleibt erforderlich; die Geräteliste und die Schlüssel angemeldeter Telefone stammen von dort.
 
 1. Aktivieren Sie _Mit den NSPanels verbinden_ und speichern Sie. Drücken Sie in den Einstellungen des NSPanel-Adapters die Schaltfläche für den MQTT-Zugang, wählen Sie dann hier die Instanz aus, drücken Sie _Zugang abrufen_ und **speichern** (das Passwort wird nur einmal übertragen). Bei einem externen Broker oder einem älteren NSPanel-Adapter geben Sie die Daten von Hand ein. Der interne Broker verwendet ein selbstsigniertes Zertifikat: Schalten Sie _Zertifikat prüfen_ aus.
@@ -388,15 +398,43 @@ Zum Beenden schalten Sie den Scanner aus und speichern **bevor** Sie die Verbind
 
 Nach einem Ausfall eines Panels oder seines Brokers (z. B. einem Neustart des NSPanel-Adapters) bleiben die letzten Werte 60 s gültig. Die Log-Stufe _debug_ zeigt für jedes Gerät, welche ID, Distanz und Raum gewählt wurden und warum; Schlüssel werden niemals protokolliert.
 
-| Zustand                                       | Beschreibung                                                                                                 |
-| --------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| `info.panelConnection`                        | Mit dem MQTT-Broker der Panels verbunden                                                                     |
-| `panels.epoch`                                | Nummer der zuletzt an die Panels gesendeten Konfiguration                                                    |
-| `panels.<mac>.name`, `room`, `ip`, `firmware` | Panel und sein Raum                                                                                          |
-| `panels.<mac>.online`, `scanning`             | Panel meldet sich / BLE-Scanner läuft                                                                        |
-| `panels.<mac>.configConfirmed`                | Das Panel verwendet die Konfiguration dieses Adapters; `false` seit Minuten: ein anderes Programm steuert es |
-| `panels.<mac>.scannerRequested`               | Der Scanner wurde von diesem Adapter eingeschaltet                                                           |
-| `panels.<mac>.lost`                           | BLE-Pakete verloren seit dem letzten Bericht                                                                 |
+| Zustand                                         | Beschreibung                                                                                                 |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `info.scannerConnection`                        | Verbunden mit dem MQTT-Broker der Panels (`info.panelConnection` bis 2.1)                                    |
+| `scanners.epoch`                                | Nummer der zuletzt an die Panels gesendeten Konfiguration                                                    |
+| `scanners.<mac>.name`, `room`, `ip`, `firmware` | Panel und sein Raum                                                                                          |
+| `scanners.<mac>.online`, `scanning`             | Panel meldet sich / BLE-Scanner läuft                                                                        |
+| `scanners.<mac>.configConfirmed`                | Das Panel verwendet die Konfiguration dieses Adapters; `false` seit Minuten: ein anderes Programm steuert es |
+| `scanners.<mac>.scannerRequested`               | Der Scanner wurde von diesem Adapter eingeschaltet                                                           |
+| `scanners.<mac>.lost`                           | BLE-Pakete verloren seit dem letzten Bericht                                                                 |
+
+Bis Version 2.1 wurden diese Zustände `panels.*` genannt. Der Adapter übernimmt, was er benötigt, und entfernt die alten. Geräte mit eigener Firmware (siehe [das Protokoll](#protocol-for-receivers-with-their-own-firmware)) erscheinen hier ebenfalls.
+
+## Widget für vis und vis-2
+
+Das Widget _Gerätekarte_ (Widget-Set `espresense`) zeigt die Karte des Reiters _Grundriss_ in einer Ansicht von vis oder vis-2: das Bild oder den Plan von home3d mit den Geräten an ihren Orten. Empfänger werden nicht angezeigt. Angezeigt werden die Geräte mit einem Symbol, also diejenigen, die in den Einstellungen ausgewählt wurden, mit denselben Symbolen, Farben und Namen.
+
+![Zwei Widgets in einer Ansicht: mit der Auswahl der Etage sowie fest auf eine Etage eingestellt, mit Möbeln und dunklen Farben](../../../en/adapterref/iobroker.espresense/img/widget-map.png)
+
+_Links: die Auswahl der Etage mit der Anzahl der Geräte je Etage. Rechts: ein zweites Widget, fest auf eine Etage eingestellt, nur ein Gerät, mit Möbeln und dunklen Farben._
+
+Bei einem Plan mit mehreren Etagen wird eine davon angezeigt; Schaltflächen über der Karte wählen eine andere aus und zeigen an, wie viele Geräte sich auf jeder Etage befinden. Ein Gerät, dessen Etage nicht bekannt ist, wird auf allen Etagen angezeigt.
+
+| Attribut                     | Bedeutung                                                                                                                  |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Beispiel                     | Nummer der Adapter-Instanz, `0` für `espresense.0`                                                                         |
+| Etage                        | Name der Etage, die zuerst angezeigt wird; leer: die Basisetage des Plans                                                  |
+| Etage auswählen              | Schaltflächen für die Etagen anzeigen. Ohne sie bleibt das Widget auf der oben genannten Etage, z. B. ein Widget pro Etage |
+| Nur diese Geräte             | Namen der anzuzeigenden Geräte, durch Komma getrennt; leer: alle                                                           |
+| Namen der Räume / der Geräte | Beschriftungen in der Karte                                                                                                |
+| Möbel                        | Umrisse der Möbel aus home3d                                                                                               |
+| Dunkle Farben                | für einen dunklen Hintergrund; der Hintergrund selbst wird mit den CSS-Einstellungen des Widgets festgelegt                |
+
+![Das Widget im Editor von vis-2 mit seinen Attributen](../../../en/adapterref/iobroker.espresense/img/widget-editor.png)
+
+_Das Widget im Editor von vis-2: Widget-Set `espresense` in der Palette, die Attribute rechts. In vis 1 sieht es genauso aus._
+
+Das Widget fragt den Adapter alle 2 Sekunden ab, solange seine Ansicht sichtbar ist; es benötigt keine Datenpunkte. Der Benutzer von vis benötigt daher das Recht, Nachrichten zu senden (`sendTo`), was der Standard ist. Nach der Installation oder Aktualisierung des Adapters werden vis und vis-2 neu gestartet, um das Widget zu übernehmen; fehlt es, führen Sie `iobroker upload vis` oder `iobroker upload vis-2` aus.
 
 ## Staaten
 
@@ -404,19 +442,19 @@ Nach einem Ausfall eines Panels oder seines Brokers (z. B. einem Neustart des NS
 
 ### `devices.<id>.*`
 
-| Zustand              | Typ                            | Einheit | Beschreibbar | Beschreibung                                                                                                                                                                                                                                                                             |
-| -------------------- | ------------------------------ | ------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `presense`           | boolescher Wert                |         | –            | `true`, solange mindestens ein Node das Gerät meldet (innerhalb von `max_distance_ioBroker`, falls gesetzt); wird nach unseenTime auf `false` zurückgesetzt. Rolle `indicator.reachable`, aus Kompatibilitätsgründen beibehalten - verwenden Sie für neue Einrichtungen `room` / `home`. |
-| `room`               | Zeichenkette                   |         | –            | Nächstgelegenes Gerät (ESPresense-Knoten oder NSPanel) nach Distanz, dessen ID darunter steht `rooms.*`, oder `not_home`; wie in 1.0, auch mit gelernten Punkten. Der Raum des Geräts steht in `roomId`/`roomName`                                                                       |
-| `roomId`             | Zeichenkette                   |         | –            | Aktueller [ioBroker-Raum](#rooms-of-iobroker) (`enum.rooms.…`), `not_home`, oder leer, wenn der Raum keinen hat. Empfohlen                                                                                                                                                               |
-| `roomName`           | Zeichenkette                   |         | –            | Name des aktuellen Raums in der Systemsprache; leer, wenn `not_home`. Empfohlen                                                                                                                                                                                                          |
-| `roomDistance`       | Nummer                         | M       | –            | Entfernung zum Node des aktuellen Raums (wird bei Raumwechsel oder Änderung >= 0,2 m aktualisiert)                                                                                                                                                                                       |
-| `home`               | boolescher Wert                |         | –            | [Zuhause](#coming-home) (nur mit Eingang oder Eingangsraum). Für Anwesenheit empfohlen                                                                                                                                                                                                   |
-| `setHome`, `setAway` | boolescher Wert (Schaltfläche) |         | Ja           | Gerät von Hand auf zuhause oder abwesend setzen (nur mit Eingang)                                                                                                                                                                                                                        |
-| `presenceEvent`      | Zeichenkette                   |         | –            | Letztes Anwesenheitsereignis: `arrived` oder `left` (nur mit Eingang oder Eingangsraum)                                                                                                                                                                                                  |
-| `position`           | Array (JSON)                   | M       | –            | Position `[x,y,z]` (behält den letzten Wert, wenn das Gerät weg ist oder sich in einem Raum befindet, der nicht auf der Karte ist; `positionQuality` = `-100` bedeutet keine Position)                                                                                                   |
-| `positionHome3d`     | Zeichenkette (JSON)            | M       | –            | Position im Adapter home3d: `{"x":3.42,"y":3.9,"z":-1.85,"reference":"home3d.0/default/main"}`. Nur mit einem festen [Grundriss aus 3D Home](#floor-plan-from-3d-home). Behält den letzten Wert, wenn das Gerät weg ist: prüfen Sie `roomId` auf `not_home`                              |
-| `positionQuality`    | Nummer                         | M       | –            | RMS-Residuum der Positionsanpassung: 0 = perfekt, größer = weniger zuverlässig, `-100` = keine Position. Mit gelernten Punkten: erwarteter Fehler in Metern                                                                                                                              |
+| Zustand              | Typ                            | Einheit | Beschreibbar | Beschreibung                                                                                                                                                                                                                                                                         |
+| -------------------- | ------------------------------ | ------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `presense`           | boolescher Wert                |         | –            | `true`, solange mindestens ein Node das Gerät meldet (innerhalb von `max_distance_ioBroker`, falls gesetzt); wird nach unseenTime auf `false` zurückgesetzt. Rolle `sensor.presence`, aus Kompatibilitätsgründen beibehalten - verwenden Sie für neue Einrichtungen `room` / `home`. |
+| `room`               | Zeichenkette                   |         | –            | Nächstgelegenes Gerät (ESPresense-Knoten oder NSPanel) nach Distanz, dessen ID darunter steht `rooms.*`, oder `not_home`; wie in 1.0, auch mit gelernten Punkten. Der Raum des Geräts steht in `roomId`/`roomName`                                                                   |
+| `roomId`             | Zeichenkette                   |         | –            | Aktueller [ioBroker-Raum](#rooms-of-iobroker) (`enum.rooms.…`), `not_home`, oder leer, wenn der Raum keinen hat. Empfohlen                                                                                                                                                           |
+| `roomName`           | Zeichenkette                   |         | –            | Name des aktuellen Raums in der Systemsprache; leer, wenn `not_home`. Empfohlen                                                                                                                                                                                                      |
+| `roomDistance`       | Nummer                         | M       | –            | Entfernung zum Node des aktuellen Raums (wird bei Raumwechsel oder Änderung >= 0,2 m aktualisiert)                                                                                                                                                                                   |
+| `home`               | boolescher Wert                |         | –            | [Zuhause](#coming-home) (nur mit Eingang oder Eingangsraum). Für Anwesenheit empfohlen                                                                                                                                                                                               |
+| `setHome`, `setAway` | boolescher Wert (Schaltfläche) |         | Ja           | Gerät von Hand auf zuhause oder abwesend setzen (nur mit Eingang)                                                                                                                                                                                                                    |
+| `presenceEvent`      | Zeichenkette                   |         | –            | Letztes Anwesenheitsereignis: `arrived` oder `left` (nur mit Eingang oder Eingangsraum)                                                                                                                                                                                              |
+| `position`           | Array (JSON)                   | M       | –            | Position `[x,y,z]` (behält den letzten Wert, wenn das Gerät weg ist oder sich in einem Raum befindet, der nicht auf der Karte ist; `positionQuality` = `-100` bedeutet keine Position)                                                                                               |
+| `positionHome3d`     | Zeichenkette (JSON)            | M       | –            | Position im Adapter home3d: `{"x":3.42,"y":3.9,"z":-1.85,"reference":"home3d.0/default/main"}`. Nur mit einem festen [Grundriss aus 3D Home](#floor-plan-from-3d-home). Behält den letzten Wert, wenn das Gerät weg ist: prüfen Sie `roomId` auf `not_home`                          |
+| `positionQuality`    | Nummer                         | M       | –            | RMS-Residuum der Positionsanpassung: 0 = perfekt, größer = weniger zuverlässig, `-100` = keine Position. Mit gelernten Punkten: erwarteter Fehler in Metern                                                                                                                          |
 
 ### `devices.<id>.<node>.*` (ein Kanal pro Node, der das Gerät empfängt)
 
@@ -502,6 +540,9 @@ Alle beschreibbaren Knoteneinstellungen (`absorption`, `rx_offset_rssi`, `ref_rs
 
 ## Fehlerbehebung / Häufig gestellte Fragen
 
+**Funktioniert es mit gewöhnlichen ESP32-Boards, oder brauche ich NSPanels?**
+Gewöhnliche ESP32-Boards mit der Firmware ESPresense sind der Normalfall und für alles ausreichend. NSPanels sind nur eine zusätzliche Art von Empfängern für diejenigen, die sie besitzen.
+
 **Alle Distanzen sind zu kurz (oder zu lang).** Der rssi\@1m des Geräts stimmt nicht. Verwenden Sie `calibrate2m` (oder setzen Sie `settings.<id>.config.rssi_at_1m`). Wenn die Distanzen bei 2 m stimmen, aber weiter entfernt falsch sind, passen Sie `absorption` an. Wenn nur ein Knoten abweicht, verwenden Sie dessen `rx_offset_rssi`.
 
 **Geräte werden im falschen Raum oder an falscher Position angezeigt, obwohl alles kalibriert ist.**
@@ -581,11 +622,38 @@ In einer realen Wohnung wichen einzelne Signale um bis zu 23 dB von den erwartet
 
 Typischer Gewinn in einer Simulation mit Wänden, Rauschen und wechselnder Haltung (4 Empfänger, 7 Räume, 3 davon ohne Empfänger): Der richtige Raum wurde in 76 % statt 49 % der Fälle gefunden, der Positionsfehler (Median) betrug 1,5 m statt 2,3 m. Reale Wohnungen unterscheiden sich davon. _Prüfen_ und der abschließende Test zeigen die Werte Ihrer eigenen Wohnung.
 
+## Protokoll für Empfänger mit eigener Firmware
+
+**Erfordert Version 2.2.0 oder neuer dieses Adapters.** Experimentell: Version 1 des Protokolls kann sich noch ändern.
+
+ESPresense-Nodes erkennen die Geräte selbst. Dieses Protokoll ist für den umgekehrten Fall gedacht: ein Gerät, das nur Bluetooth Low Energy empfangen kann und MQTT unterstützt, z. B. ein Smart Speaker oder ein Display mit einer eigenen Firmware. Es liefert Rohwerte; der Adapter erkennt die Geräte (auch iPhones mit wechselnden Adressen), filtert, glättet und berechnet die Entfernung. Kein Schlüssel wird jemals an das Gerät übertragen. Die NSPanels mit ihrem Tasmota-Treiber verwenden dasselbe Protokoll.
+
+**Ein iPhone benötigt weiterhin mindestens einen ESPresense-Node:** Ein Telefon wird an einem Node registriert, und sein Schlüssel stammt von dort. Ohne ein registriertes Telefon sieht ein solcher Empfänger nur Geräte mit fester Identität, z. B. Beacons. Ein Node reicht aus.
+
+- **Spezifikation:** [docs/protocol-nlui-ble.md](/#/docs/adapterref/iobroker.espresense/docs/protocol-nlui-ble.md).
+  Sie ist in sich abgeschlossen, mit allen Feldern, dem erwarteten Verhalten des Geräts, Testvektoren und einer Checkliste, sodass sich eine Firmware allein daraus schreiben lässt, durch eine Person oder durch eine KI.
+- **Einschalten:** Reiter _Erweitert_ > _Empfänger mit eigener Firmware_. Die Geräte verbinden sich mit demselben Broker wie die ESPresense-Nodes. Ihre Einstellungen (Scanner, Räume, Gerätesuche) befinden sich im Reiter _NSPanels_, ihre Zustände unterhalb von `scanners.<mac>`. Der Scanner muss dort eingeschaltet sein, andernfalls hört der Adapter nur zu.
+- Wenn Ihre Firmware die Geräte selbst erkennen kann, benötigen Sie dies nicht: Veröffentlichen Sie im Format von ESPresense (`espresense/devices/<device id>/<node>`), das mit jeder Version funktioniert.
+
 ## Changelog
 <!--
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+- (ticaki) Settings on small screens: the bar of the tabs stays readable, and all headings have their widths (Responsive Design Initiative)
+- (ticaki) Floor plan from 3D Home: buildings drawn as very thick walls (a neighbouring house, a garage) no longer make the plan unreadable, they are left out
+
+### 2.2.0 (2026-12-28)
+- (ticaki) Receivers with their own firmware: any device that delivers raw BLE readings can be a receiver now, over the normal MQTT connection of the adapter. Switch it on in the tab *Advanced*; the protocol is described in `docs/protocol-nlui-ble.md`
+- (ticaki) The protocol tells what was open for a second firmware: the share of listening as a hint, behaviour after a lost connection, the median, the own beacon on older Bluetooth controllers. fixed #247
+- (ticaki) The states of the NSPanels are called `scanners.*` and `info.scannerConnection` instead of `panels.*` and `info.panelConnection`; rooms and settings are taken over
+
+### 2.1.0 (2026-12-27)
+- (ticaki) New widget *Device map* for vis and vis-2: the map with the devices at their places, without receivers; with several floors the floor can be chosen
+- (ticaki) `presense` of the devices has the role `sensor.presence` instead of the deprecated `indicator.reachable`: a phone that left is away, not unreachable
+- (ticaki) The tab *NSPanels* is only shown when the adapter nspanel-lovelace-ui is installed (needs admin 8.4 or newer, older versions show it always). It now tells that the panels need a special Tasmota firmware and whom to ask for it
+
 ### 2.0.0 (2026-12-26)
 - (ticaki) **BREAKING** for scripts: the single values per receiver below `devices.<id>.<receiver>` (`distance`, `distanceConverted`, `rssi`, `rawRssi`, `rssiVar`, `var`, `int`) are only written every 10 minutes now. To get distances and signal levels on change again (at most every 4 seconds), choose *Current* under *Write the single values per receiver* in the tab *Advanced*. Room, position and presence do not depend on them
 - (ticaki) New tab *Setup*: leads step by step from the connection over the devices to learned rooms and a final test, on a phone or a computer. A map is optional: none, a picture or the plan of the adapter home3d (3D Home)
@@ -632,12 +700,6 @@ Typischer Gewinn in einer Simulation mit Wänden, Rauschen und wechselnder Haltu
 
 ### 0.6.3 (2025-02-06)
 * (ticaki) Position quality added. 0 is best value
-
-### 0.6.1 (2025-02-06)
-* (ticaki) downgrade level to 8.0.1
-
-### 0.6.0 (2025-02-05)
-* (ticaki) Position determination with permitted massive deviation added.
 
 ## License
 MIT License

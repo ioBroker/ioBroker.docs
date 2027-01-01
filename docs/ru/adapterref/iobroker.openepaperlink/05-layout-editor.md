@@ -1,10 +1,10 @@
 ---
-chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{"de":"ioBroker.openepaperlink"},"content":"de/adapterref/iobroker.openepaperlink/README.md"},"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md":{"title":{"de":"Sentry und Datenschutz"},"content":"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md"},"de/adapterref/iobroker.openepaperlink/01-requirements.md":{"title":{"de":"Voraussetzungen"},"content":"de/adapterref/iobroker.openepaperlink/01-requirements.md"},"de/adapterref/iobroker.openepaperlink/02-installation.md":{"title":{"de":"Installation"},"content":"de/adapterref/iobroker.openepaperlink/02-installation.md"},"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md":{"title":{"de":"Instanz und Access Points"},"content":"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md"},"de/adapterref/iobroker.openepaperlink/04-tags.md":{"title":{"de":"Etiketten"},"content":"de/adapterref/iobroker.openepaperlink/04-tags.md"},"de/adapterref/iobroker.openepaperlink/05-layout-editor.md":{"title":{"de":"Layout-Editor und Bibliothek"},"content":"de/adapterref/iobroker.openepaperlink/05-layout-editor.md"},"de/adapterref/iobroker.openepaperlink/06-images.md":{"title":{"de":"Bilder"},"content":"de/adapterref/iobroker.openepaperlink/06-images.md"},"de/adapterref/iobroker.openepaperlink/07-ai-picture.md":{"title":{"de":"KI-Bild"},"content":"de/adapterref/iobroker.openepaperlink/07-ai-picture.md"},"de/adapterref/iobroker.openepaperlink/08-states.md":{"title":{"de":"Datenpunkte"},"content":"de/adapterref/iobroker.openepaperlink/08-states.md"},"de/adapterref/iobroker.openepaperlink/09-monitoring.md":{"title":{"de":"Überwachung"},"content":"de/adapterref/iobroker.openepaperlink/09-monitoring.md"},"de/adapterref/iobroker.openepaperlink/10-script-interface.md":{"title":{"de":"Skript-Schnittstelle"},"content":"de/adapterref/iobroker.openepaperlink/10-script-interface.md"},"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md":{"title":{"de":"Fehlerbehebung"},"content":"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md"},"de/adapterref/iobroker.openepaperlink/13-examples.md":{"title":{"de":"Beispiele"},"content":"de/adapterref/iobroker.openepaperlink/13-examples.md"},"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md":{"title":{"de":"Tasten und LED"},"content":"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md"},"de/adapterref/iobroker.openepaperlink/15-pages.md":{"title":{"de":"Seiten"},"content":"de/adapterref/iobroker.openepaperlink/15-pages.md"},"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md":{"title":{"de":"Hinweis, Blockly und Etikettbild"},"content":"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md"}}}
+chapters: {"pages":{"de/adapterref/iobroker.openepaperlink/README.md":{"title":{"de":"ioBroker.openepaperlink"},"content":"de/adapterref/iobroker.openepaperlink/README.md"},"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md":{"title":{"de":"Sentry und Datenschutz"},"content":"de/adapterref/iobroker.openepaperlink/11-sentry-and-privacy.md"},"de/adapterref/iobroker.openepaperlink/01-requirements.md":{"title":{"de":"Voraussetzungen"},"content":"de/adapterref/iobroker.openepaperlink/01-requirements.md"},"de/adapterref/iobroker.openepaperlink/02-installation.md":{"title":{"de":"Installation"},"content":"de/adapterref/iobroker.openepaperlink/02-installation.md"},"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md":{"title":{"de":"Instanz und Access Points"},"content":"de/adapterref/iobroker.openepaperlink/03-instance-and-access-points.md"},"de/adapterref/iobroker.openepaperlink/04-tags.md":{"title":{"de":"Etiketten"},"content":"de/adapterref/iobroker.openepaperlink/04-tags.md"},"de/adapterref/iobroker.openepaperlink/05-layout-editor.md":{"title":{"de":"Layout-Editor und Bibliothek"},"content":"de/adapterref/iobroker.openepaperlink/05-layout-editor.md"},"de/adapterref/iobroker.openepaperlink/06-images.md":{"title":{"de":"Bilder"},"content":"de/adapterref/iobroker.openepaperlink/06-images.md"},"de/adapterref/iobroker.openepaperlink/07-ai-picture.md":{"title":{"de":"KI-Bild"},"content":"de/adapterref/iobroker.openepaperlink/07-ai-picture.md"},"de/adapterref/iobroker.openepaperlink/08-states.md":{"title":{"de":"Datenpunkte"},"content":"de/adapterref/iobroker.openepaperlink/08-states.md"},"de/adapterref/iobroker.openepaperlink/09-monitoring.md":{"title":{"de":"Überwachung"},"content":"de/adapterref/iobroker.openepaperlink/09-monitoring.md"},"de/adapterref/iobroker.openepaperlink/10-script-interface.md":{"title":{"de":"Skript-Schnittstelle"},"content":"de/adapterref/iobroker.openepaperlink/10-script-interface.md"},"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md":{"title":{"de":"Fehlerbehebung"},"content":"de/adapterref/iobroker.openepaperlink/12-troubleshooting.md"},"de/adapterref/iobroker.openepaperlink/13-examples.md":{"title":{"de":"Beispiele"},"content":"de/adapterref/iobroker.openepaperlink/13-examples.md"},"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md":{"title":{"de":"Tasten und LED"},"content":"de/adapterref/iobroker.openepaperlink/14-buttons-and-led.md"},"de/adapterref/iobroker.openepaperlink/15-pages.md":{"title":{"de":"Seiten"},"content":"de/adapterref/iobroker.openepaperlink/15-pages.md"},"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md":{"title":{"de":"Hinweis, Blockly und Etikettbild"},"content":"de/adapterref/iobroker.openepaperlink/16-notice-blockly-image.md"},"de/adapterref/iobroker.openepaperlink/17-qr-code.md":{"title":{"de":"QR-Code"},"content":"de/adapterref/iobroker.openepaperlink/17-qr-code.md"}}}
 translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.openepaperlink/05-layout-editor.md
 title: Редактор макетов и библиотека
-hash: oZK34fCkWi+rHeVqjiyXUZ1CC7pNe55HB4OJxPoQNVM=
+hash: RU0vW+z+LTbwa0n3GvzZ1mfFbgDRJIoOFw2WXPCpC3M=
 ---
 # Редактор макетов и библиотека
 
@@ -43,18 +43,31 @@ hash: oZK34fCkWi+rHeVqjiyXUZ1CC7pNe55HB4OJxPoQNVM=
 
 **Элементы:**
 
-| Элемент                    | За что                                                                                                                     |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| текст                      | Фиксированный текст или текст из точки данных, с шрифтом, размером, цветом, выравниванием, сокращением с многоточием       |
-| Ценить                     | Значение точки данных с десятичными знаками, множителем, префиксом, единицей, текстом замены; дата и время с форматом даты |
-| Прямоугольник              | Прямоугольник с заливкой, рамкой и радиусом скругления углов                                                               |
-| Линия, круг, многоугольник | Фигуры                                                                                                                     |
-| символ                     | Символ из Material Design Icons или Weather Icons                                                                          |
-| тренд                      | Стрелка по сравнению с предыдущим значением или историей                                                                   |
-| Уровень заполнения         | Полоса между минимумом и максимумом                                                                                        |
-| Изображение                | PNG или JPEG из файлового хранилища (см. [Изображения](/#/docs/adapterref/iobroker.openepaperlink/06-images.md))           |
-| ИИ-изображение             | Изображение от сервиса ИИ (см. [ИИ-изображение](/#/docs/adapterref/iobroker.openepaperlink/07-ai-picture.md))              |
-| Кривая                     | Ход одной или нескольких точек данных из `history`, `influxdb` или `sql`                                                   |
+| Элемент                    | За что                                                                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| текст                      | Фиксированный текст или текст из точки данных, с шрифтом, размером, цветом, выравниванием, сокращением с многоточием                  |
+| Ценить                     | Значение точки данных с десятичными знаками, множителем, префиксом, единицей, текстом замены; дата и время с форматом даты            |
+| Прямоугольник              | Прямоугольник с заливкой, рамкой и радиусом скругления углов                                                                          |
+| Линия, круг, многоугольник | Фигуры                                                                                                                                |
+| символ                     | Символ из Material Design Icons или Weather Icons, см. [Выбор символа](#symbolauswahl)                                                |
+| тренд                      | Стрелка по сравнению с предыдущим значением или историей                                                                              |
+| Уровень заполнения         | Полоса между минимумом и максимумом                                                                                                   |
+| Изображение                | PNG или JPEG из файлового хранилища (см. [Изображения](/#/docs/adapterref/iobroker.openepaperlink/06-images.md))                      |
+| ИИ-изображение             | Изображение от сервиса ИИ (см. [ИИ-изображение](/#/docs/adapterref/iobroker.openepaperlink/07-ai-picture.md))                         |
+| QR-код                     | Доступ к WLAN, ссылка или текст в виде кода для сканирования (см. [QR-код](/#/docs/adapterref/iobroker.openepaperlink/17-qr-code.md)) |
+| Кривая                     | Ход одной или нескольких точек данных из `history`, `influxdb` или `sql`                                                              |
+
+### Выбор символа
+
+![Диалог «Выбрать символ» с группой «Животные»](../../../de/docs/images/de/symbol-picker.png)
+
+Щелчок по символу в свойствах открывает выбор: 746 Material Design Icons (с версии 0.10.0, ранее 173) и
+Weather Icons, сгруппированные по категориям, например «Дом и комнаты», «Хозяйство и мусор» или «Животные». Поиск находит немецкие и
+английские слова («Katze» и «cat» показывают один и тот же символ, «Müll» находится также как «muell»).
+
+Какой шрифт символов нужен, адаптер определяет сам и показывает его под символом. Символ и его варианты
+используют один шрифт, поэтому с вариантами можно выбрать только символы одного вида (Material Design Icons или Weather Icons).
+Если имя символа берется из параметра, шрифт символов вы задаете сами: он определяет, какие имена может иметь параметр.
 
 ### Привязка точек данных
 
@@ -122,8 +135,11 @@ hash: oZK34fCkWi+rHeVqjiyXUZ1CC7pNe55HB4OJxPoQNVM=
 
 - **Шрифты TrueType на AP:** В комплекте поставляются Barlow и Signika. Для пути JSON шрифт должен находиться на всех AP; загрузите его на вкладке **Настройки AP** в разделе **Шрифты и место**. Если шрифта на AP нет, макет выводится как изображение, пока он не будет загружен.
 - **Пиксельные шрифты** (Barlow SemiBold Pixel, Barlow Regular Pixel, от 16 px Barlow SemiBold Pixel жирный): растровые шрифты на основе Barlow для мелких текстов, нарисованные целыми пикселями, без выпадения штрихов. Выбор производится для каждого текста и значения в разделе **Пиксельные шрифты**. Начиная с прошивки 3.01 они передаются как JSON: адаптер создаёт для каждого размера (от 10 до 40 px) файл VLW и после запроса загружает его. Если этих файлов нет на AP этикетки, макет выводится как изображение. Пиксельные шрифты большего размера (до 80 px) всегда выводятся как изображение; до 10 px текст рисует шрифт TrueType.
-- **Символьные шрифты:** для пути через JSON символам нужны их символьные шрифты на AP: `oepl-mdi.ttf` и `oepl-mdi-2.ttf`
-  (Material Design Icons, второй с версии 0.7.0) или `weathericons.ttf` (Weather Icons) (загрузка в редакторе или в **Шрифты и место**). Без них адаптер рисует простые символы как фигуры или макет уходит как изображение.
+- **Шрифты символов:** для пути через JSON символам нужны их шрифты на AP: `oepl-mdi.ttf`,
+  `oepl-mdi-2.ttf` и `oepl-mdi-3.ttf` (Material Design Icons) или `weathericons.ttf` (Weather Icons). Третий (с
+  0.10.0, 103 kB) содержит все символы первых двух и еще 573 дополнительных; он нужен только для макетов с новыми
+  символами. Загрузите его в редакторе или в разделе **Шрифты и место**. Без шрифта адаптер рисует простые символы
+  как фигуры, либо макет выводится как изображение.
 - Набор текста соответствует прошивке рисующего AP (TinyTTF начиная с прошивки 2.95), как в предпросмотре, так и на обоих путях.
 
 ## Параметры и шаблоны
@@ -138,7 +154,7 @@ hash: oZK34fCkWi+rHeVqjiyXUZ1CC7pNe55HB4OJxPoQNVM=
 
 ![Диалог «Шаблон из библиотеки»](../../../de/docs/images/de/library.png)
 
-**Из библиотеки** открывает 29 готовых макетов: общие блоки (дата, значение с трендом, 2 и 4 поля, уровень заполнения, кривая, подсказка), полные примеры (уровень воды, уход за растениями, приветствие с напоминанием, цитата дня, двери и окна, состояние устройства, что сейчас идет), [Подтверждение](/#/docs/adapterref/iobroker.openepaperlink/14-buttons-and-led.md#vorlage-quittieren) для ярлыков с кнопкой, погодное изображение ИИ с температурой и шаблоны для [примеров](/#/docs/adapterref/iobroker.openepaperlink/13-examples.md) со скриптами (план питания, список покупок Bring и Alexa, доска объявлений, мусор и события, погода на день, обратный отсчет, солнечная энергия, отопление по комнатам, подсказка о проветривании, контроль батареи, термометр для гриля, состояние сервера). Они есть во всех 44 размерах ярлыков OpenEPaperLink.
+**Из библиотеки** открывает 31 готовый макет: общие блоки (дата, значение с трендом, 2 и 4 поля, уровень заполнения, кривая, подсказка), полные примеры (уровень воды, уход за растениями, приветствие с напоминанием, изречение дня, двери и окна, состояние устройства, «Что сейчас идет»), [подтверждение](/#/docs/adapterref/iobroker.openepaperlink/14-buttons-and-led.md#vorlage-quittieren) для этикеток с кнопкой, [гостевой WLAN и ссылка как QR-код](/#/docs/adapterref/iobroker.openepaperlink/17-qr-code.md), ИИ-изображение погоды с температурой и шаблоны для [примеров](/#/docs/adapterref/iobroker.openepaperlink/13-examples.md) со скриптами (план питания, список покупок Bring и Alexa, доска объявлений, мусор и события, погода на день, обратный отсчет, солнечная энергия, отопление по комнатам, подсказка о проветривании, контроль батареи, термометр для гриля, состояние сервера). Они доступны во всех 44 размерах этикеток OpenEPaperLink.
 
 - **Сначала размер:** если в редакторе выбран целевой ярлык, сверху показан его размер с пометкой "Размер выбранного ярлыка", а список показывает шаблоны этого размера. Без ярлыка размер выбирается самостоятельно ("Выбрать размер ярлыка"): сначала размеры ваших ярлыков, затем все размеры OpenEPaperLink с количеством типов.
 - **Монтаж:** если ярлык висит повернутым на 90°, выберите "Повернуто на 90°". Тогда список показывает шаблоны с поменянными местами шириной и высотой, и копия подходит к этому ярлыку. Направление поворота, влево или вправо, задается в [диалоге ярлыка](/#/docs/adapterref/iobroker.openepaperlink/04-tags.md#etikett-gedreht-montieren). У квадратных ярлыков это поле отсутствует.
@@ -168,7 +184,7 @@ hash: oZK34fCkWi+rHeVqjiyXUZ1CC7pNe55HB4OJxPoQNVM=
 
 ## Экспорт и импорт
 
-- **Экспортировать** загружает сохранённую версию как файл JSON. Идентификаторы точек данных и пути к изображениям в файл не попадают; они становятся параметрами без значения по умолчанию. Так вы можете передать макет, не раскрывая пути из вашей системы.
+- **Экспорт** загружает сохраненную версию в виде файла JSON. Идентификаторы точек данных и пути к изображениям в файл не записываются; они превращаются в параметры без значения по умолчанию. Так вы можете передать макет, не раскрывая пути из вашей системы. Пароль от WLAN-кода никогда не сохраняется в файле.
 - **Импортировать** читает экспортированный файл. Если идентификатор уже занят, макет получает новый.
 
 ## Импорт из VIS

@@ -3,8 +3,28 @@
         <title><![CDATA[ ioBroker Blog ]]></title>
         <description><![CDATA[News, announcements and ideas about ioBroker]]></description>
         <link>https://www.iobroker.com/blog</link>
-        <lastBuildDate>Sat, 26 Dec 2026 06:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Wed, 30 Dec 2026 06:00:00 GMT</lastBuildDate>
         <ttl>1440</ttl>
+        <item>
+            <title><![CDATA[Year in Review 2026]]></title>
+            <description><![CDATA[
+                <p>Dear ioBroker community,</p>
+            ]]></description>
+            <link>https://www.iobroker.com/blog/2026_12_30</link>
+            <guid isPermaLink="true">https://www.iobroker.com/blog/2026_12_30</guid>
+            <dc:creator><![CDATA[ ioBroker ]]></dc:creator>
+            <pubDate>Wed, 30 Dec 2026 06:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[ioBroker Monthly Review December 2026]]></title>
+            <description><![CDATA[
+                <p>In December, the latest repository grew from 895 to 931 adapters, and the stable repository now\nholds 728. We introduce 44 new adapters in this issue, plus 16 familiar ones that have made the jump\nto stable.</p>
+            ]]></description>
+            <link>https://www.iobroker.com/blog/2026_12_28</link>
+            <guid isPermaLink="true">https://www.iobroker.com/blog/2026_12_28</guid>
+            <dc:creator><![CDATA[ ioBroker ]]></dc:creator>
+            <pubDate>Mon, 28 Dec 2026 06:00:00 GMT</pubDate>
+        </item>
         <item>
             <title><![CDATA[Health check: Mio the cat keeps your ioBroker system clean]]></title>
             <description><![CDATA[

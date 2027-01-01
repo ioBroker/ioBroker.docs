@@ -4,7 +4,7 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.snapmaker-u1/README-German.md
 title: ioBroker.snapmaker-u1
-hash: 6s640bfsWOdqeeHp8RMJE63aBO9sa3PysNFY3ZpDPyk=
+hash: 4/q4Pt3drMoGLPjoQuONPmnaY9aXrbQeXZpFw46ut80=
 ---
 ![Logo](../../../en/adapterref/iobroker.snapmaker-u1/admin/snapmaker-u1.png)
 
@@ -32,6 +32,10 @@ Deutscher ioBroker-Adapter zur lokalen Überwachung eines [Snapmaker U1](https:/
 - Automatisch erkannte, schreibgeschützte Lüfter-/RPM- und Temperatursensorwerte unter `printer.fans.*` und `printer.sensors.*` Die
 - AFC-/Spoolman-Status und Lane-Metadaten via Moonraker; native Spoolman-API für Restgewichte und Warnungen unter `snapmaker-u1.N.spoolman`.
 - Abgesicherte Druck-, Toolhead- und Extrusionssteuerung für PAXX12.
+
+## Temperaturspeicher
+
+Wenn Moonraker `/server/temperature_store` bereitstellt, enthält `printer.history.temperatures` eine begrenzte, schreibgeschützte Momentaufnahme für die Temperatur-Widgets. Sie wird ungefähr alle zehn Sekunden aktualisiert. Der Adapter liest den vorhandenen Arbeitsspeicher von Moonraker und legt kein Archiv an; ein ioBroker-History-Adapter wird nicht benötigt. Der Drucker hält normalerweise etwa 20 Minuten vor, abhängig von seiner Konfiguration, und leert den Speicher beim Neustart. Ist der Endpunkt nicht verfügbar, bleibt der Datenpunkt leer und die Widgets zeigen Live-Werte.
 
 ## Kameras, Vorschau und Lüfter
 
@@ -118,6 +122,10 @@ Snapmaker und U1 sind Marken ihrer jeweiligen Inhaber. Dies ist ein unabhängige
 Bei fehlender Druckerverbindung werden schreibgeschützte Live-Messwerte auf `null` mit ioBroker-Qualität `0x42` (Gerät nicht verbunden) gesetzt. Nach Wiederverbindung erscheinen neue Messwerte. Historische Daten und schreibbare Steuerungen einschließlich der beiden kombinierten Lüftergeschwindigkeits-Datenpunkte bleiben erhalten. Skripte müssen bei Live-Werten `null` berücksichtigen.
 
 ## Änderungsprotokoll
+
+### 0.0.22 (2026-12-28)
+
+- Vorhandenen Moonraker-Temperaturspeicher für die VIS-Widgets bereitstellen.
 
 ### 0.0.21 (2026-12-25)
 

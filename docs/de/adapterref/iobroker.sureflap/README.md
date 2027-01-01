@@ -3,13 +3,13 @@ translatedFrom: en
 translatedWarning: Wenn Sie dieses Dokument bearbeiten möchten, löschen Sie bitte das Feld "translationsFrom". Andernfalls wird dieses Dokument automatisch erneut übersetzt
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/de/adapterref/iobroker.sureflap/README.md
 title: ioBroker.sureflap
-hash: 9d04pkfbCIH58wtvJOMhYfqmtr2sCbcDD4pbmXvp+Eg=
+hash: zt5obcvNEnwHPAOB4NBc6HXIu14hYGof6TUDmeQngcM=
 ---
-![Stabile Version](http://iobroker.live/badges/sureflap-stable.svg)
-![NPM-Version](http://img.shields.io/npm/v/iobroker.sureflap.svg)
+![Stabile Version](https://iobroker.live/badges/sureflap-stable.svg)
+![NPM-Version](https://img.shields.io/npm/v/iobroker.sureflap.svg)
 ![Downloads](https://img.shields.io/npm/dm/iobroker.sureflap.svg)
-![Anzahl der Installationen (aktuell)](http://iobroker.live/badges/sureflap-installed.svg)
-![Test und Freigabe](https://github.com/Sickboy78/ioBroker.sureflap/workflows/Test%20and%20Release/badge.svg)
+![Anzahl der Installationen (neueste)](https://iobroker.live/badges/sureflap-installed.svg)
+![Testen und Veröffentlichen](https://github.com/Sickboy78/ioBroker.sureflap/workflows/Test%20and%20Release/badge.svg)
 ![NPM](https://nodei.co/npm/iobroker.sureflap.png?downloads=true)
 
 <p align="center">
@@ -63,7 +63,120 @@ Die folgenden Zustände können geändert werden und werden auf Ihrem Gerät bzw
 
 Der Adapter erzeugt die folgende hierarchische Struktur:
 
-Adapter<br> ├ HAUSHALTSNAME<br> │ ├ HUB\_NAME<br> │ │ ├ online<br> │ │ ├ Seriennummer<br> │ │ ├ Signal<br> │ │ │ ├ device\_rssi<br> │ │ │ └ hub\_rssi<br> │ │ ├ Version<br> │ │ │ ├ Firmware<br> │ │ │ └ Hardware<br> │ │ ├ Steuerung<br> │ │ │ └ LED-Modus<br> │ │ ├ FELAQUA\_NAME<br> │ │ │ ├ Batterie<br> │ │ │ ├ Akkustand in Prozent<br> │ │ │ ├ online<br> │ │ │ ├ Seriennummer<br> │ │ │ ├ Signal<br> │ │ │ │ ├ device\_rssi<br> │ │ │ │ └ hub\_rssi<br> │ │ │ ├ Version<br> │ │ │ │ ├ Firmware<br> │ │ │ │ └ Hardware<br> │ │ │ ├ Wasser<br> │ │ │ │ ├ fill\_percent<br> │ │ │ │ ├ last\_filled\_at<br> │ │ │ │ └ Gewicht<br> │ │ │ └ Steuerung<br> │ │ │ └ Haustiere<br> │ │ │ └ HAUSTIERNAME<br> │ │ │ └ zugewiesen<br> │ │ ├ FEEDER\_NAME<br> │ │ │ ├ Batterie<br> │ │ │ ├ Akkustand in Prozent<br> │ │ │ ├ online<br> │ │ │ ├ Seriennummer<br> │ │ │ ├ Signal<br> │ │ │ │ ├ device\_rssi<br> │ │ │ │ └ hub\_rssi<br> │ │ │ ├ Version<br> │ │ │ │ ├ Firmware<br> │ │ │ │ └ Hardware<br> │ │ │ ├ Schüsseln<br> │ │ │ │ └ 0..1<br> │ │ │ │ ├ fill\_percent<br> │ │ │ │ ├ food\_type<br> │ │ │ │ ├ last\_filled\_at<br> │ │ │ │ ├ Last\_zeroed\_at<br> │ │ │ │ ├ Ziel<br> │ │ │ │ └ Gewicht<br> │ │ │ └ Steuerung<br> │ │ │ ├ Haustiere<br> │ │ │ │ └ HAUSTIERNAME<br> │ │ │ │ └ zugewiesen<br> │ │ │ └ close\_delay<br> │ │ └ FLAP\_NAME<br> │ │ ├ Batterie<br> │ │ ├ Akkustand in Prozent<br> │ │ ├ curfew\_active<br> │ │ ├ last\_enabled\_curfew<br> │ │ ├ online<br> │ │ ├ Seriennummer<br> │ │ ├ Steuerung<br> │ │ │ ├ Haustiere<br> │ │ │ │ └ HAUSTIERNAME<br> │ │ │ │ ├ zugewiesen<br> │ │ │ │ └ Typ<br> │ │ │ ├ Ausgangssperre\_aktiviert<br> │ │ │ ├ aktuelle\_Ausgangssperre<br> │ │ │ └ Sperrmodus<br> │ │ ├ Signal<br> │ │ │ ├ device\_rssi<br> │ │ │ └ hub\_rssi<br> │ │ └ Version<br> │ │ ├ Firmware<br> │ │ └ Hardware<br> │ ├ Geschichte<br> │ │ └ json<br> │ │ └ 0..24<br> │ └ Haustiere<br> │ └ HAUSTIERNAME<br> │ ├ innen<br> │ ├ Name<br> │ ├ seit<br> │ ├ Essen<br> │ │ ├ letztes\_Essen<br> │ │ ├ Zeitaufwand<br> │ │ ├ times\_eaten<br> │ │ └ trocken..nass<br> │ │ └ Gewicht<br> │ ├ Bewegung<br> │ │ ├ letzte\_Richtung<br> │ │ ├ last\_flap<br> │ │ ├ last\_flap\_id<br> │ │ ├ letzte\_Zeit<br> │ │ ├ time\_spent\_outside\_<br> │ │ └ times\_outside<br> │ └ Wasser<br> │ ├ letztes\_mal\_betrunken<br> │ ├ Zeitaufwand<br> │ ├ times\_drunk<br> │ └ Gewicht<br> └ Info<br> ├ all\_devices\_online<br> ├ Verbindung<br> ├ letzte Aktualisierung<br> ├ Offline-Geräte<br> └ Version<br>
+Adapter<br>
+├ HOUSEHOLD\_NAME<br>
+│ ├ HUB\_NAME<br>
+│ │ ├ offline<br>
+│ │ ├ online<br>
+│ │ ├ serial\_number<br>
+│ │ ├ signal<br>
+│ │ │ ├ device\_rssi<br>
+│ │ │ └ hub\_rssi<br>
+│ │ ├ version<br>
+│ │ │ ├ firmware<br>
+│ │ │ └ hardware<br>
+│ │ ├ control<br>
+│ │ │ └ led\_mode<br>
+│ │ ├ FELAQUA\_NAME<br>
+│ │ │ ├ battery<br>
+│ │ │ ├ battery\_percentage<br>
+│ │ │ ├ offline<br>
+│ │ │ ├ online<br>
+│ │ │ ├ serial\_number<br>
+│ │ │ ├ signal<br>
+│ │ │ │ ├ device\_rssi<br>
+│ │ │ │ └ hub\_rssi<br>
+│ │ │ ├ version<br>
+│ │ │ │ ├ firmware<br>
+│ │ │ │ └ hardware<br>
+│ │ │ ├ water<br>
+│ │ │ │ ├ fill\_percent<br>
+│ │ │ │ ├ last\_filled\_at<br>
+│ │ │ │ └ weight<br>
+│ │ │ └ control<br>
+│ │ │     └ pets<br>
+│ │ │        └ PET\_NAME<br>
+│ │ │           └ assigned<br>
+│ │ ├ FEEDER\_NAME<br>
+│ │ │ ├ battery<br>
+│ │ │ ├ battery\_percentage<br>
+│ │ │ ├ offline<br>
+│ │ │ ├ online<br>
+│ │ │ ├ serial\_number<br>
+│ │ │ ├ signal<br>
+│ │ │ │ ├ device\_rssi<br>
+│ │ │ │ └ hub\_rssi<br>
+│ │ │ ├ version<br>
+│ │ │ │ ├ firmware<br>
+│ │ │ │ └ hardware<br>
+│ │ │ ├ bowls<br>
+│ │ │ │ └ 0..1<br>
+│ │ │ │     ├ fill\_percent<br>
+│ │ │ │     ├ food\_type<br>
+│ │ │ │     ├ last\_filled\_at<br>
+│ │ │ │     ├ Last\_zeroed\_at<br>
+│ │ │ │     ├ target<br>
+│ │ │ │     └ weight<br>
+│ │ │ └ control<br>
+│ │ │     ├ pets<br>
+│ │ │     │ └ PET\_NAME<br>
+│ │ │     │     └ assigned<br>
+│ │ │     └ close\_delay<br>
+│ │ └ FLAP\_NAME<br>
+│ │     ├ battery<br>
+│ │     ├ battery\_percentage<br>
+│ │     ├ curfew\_active<br>
+│ │     ├ last\_enabled\_curfew<br>
+│ │     ├ offline<br>
+│ │     ├ online<br>
+│ │     ├ serial\_number<br>
+│ │     ├ control<br>
+│ │     │ ├ pets<br>
+│ │     │ │ └ PET\_NAME<br>
+│ │     │ │     ├ assigned<br>
+│ │     │ │     └ type<br>
+│ │     │ ├ curfew\_enabled<br>
+│ │     │ ├ current\_curfew<br>
+│ │     │ └ lockmode<br>
+│ │     ├ signal<br>
+│ │     │ ├ device\_rssi<br>
+│ │     │ └ hub\_rssi<br>
+│ │     └ version<br>
+│ │        ├ firmware<br>
+│ │        └ hardware<br>
+│ ├ history<br>
+│ │ └ json<br>
+│ │     └ 0..24<br>
+│ └ pets<br>
+│     └ PET\_NAME<br>
+│        ├ inside<br>
+│        ├ name<br>
+│        ├ since<br>
+│        ├ food<br>
+│        │ ├ last\_time\_eaten<br>
+│        │ ├ time\_spent<br>
+│        │ ├ times\_eaten<br>
+│        │ └ dry..wet<br>
+│        │     └ weight<br>
+│        ├ movement<br>
+│        │ ├ last\_direction<br>
+│        │ ├ last\_flap<br>
+│        │ ├ last\_flap\_id<br>
+│        │ ├ last\_time<br>
+│        │ ├ time\_spent\_outside\_<br>
+│        │ └ times\_outside<br>
+│        └ water<br>
+│           ├ last\_time\_drunk<br>
+│           ├ time\_spent<br>
+│           ├ times\_drunk<br>
+│           └ weight<br>
+└ info<br>
+&#x20;   ├ all\_devices\_online<br>
+&#x20;   ├ connection<br>
+&#x20;   ├ last\_update<br>
+&#x20;   ├ offline\_devices<br>
+&#x20;   ├ some\_devices\_offline<br>
+&#x20;   └ version<br>
 
 ## Anmerkungen
 
@@ -78,9 +191,16 @@ Die Bilder der SureFlap®-Geräte werden von [Sure Petcare®](https://www.surepe
   ### **WORK IN PROGRESS**
 -->
 
-### **WORK IN PROGRESS**
+### 3.5.0 (2026-12-29)
 
+* (Sickboy78) dependency updates
+* (Sickboy78) added offline state to devices and info.some_devices_offline
+
+### 3.4.4 (2026-09-22)
+
+* (Sickboy78) dependency updates
 * (Sickboy78) reduce log messages
+* (Sickboy78) add node.js 26 to test matrix
 
 ### 3.4.3 (2026-08-29)
 
@@ -98,16 +218,6 @@ Die Bilder der SureFlap®-Geräte werden von [Sure Petcare®](https://www.surepe
 
 * (Sickboy78) dependency updates
 * (Sickboy78) migration to npm trusted publishing
-
-### 3.4.0 (2025-08-11)
-
-* (Sickboy78) removed deprecated util.promisify
-
-### 3.3.0 (2025-07-13)
-
-* (Sickboy78) added translations for unknown pet setting
-
-[Older changelogs can be found there](https://github.com/Sickboy78/ioBroker.sureflap/blob/master/CHANGELOG_OLD.md)
 
 ## License
 

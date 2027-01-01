@@ -15,7 +15,7 @@ translatedFrom: de
 translatedWarning: Если вы хотите отредактировать этот документ, удалите поле «translationFrom», в противном случае этот документ будет снова автоматически переведен
 editLink: https://github.com/ioBroker/ioBroker.docs/edit/master/docs/ru/adapterref/iobroker.dl-manager/README.md
 title: ioBroker.dl-manager - Пользовательская документация
-hash: 2o6lVCa7xD3//8lfpG2uSj1CGoZ90EsUTtE38nLIZCE=
+hash: BxVz80oQp1G4rDCBCN1jdXe/orJE/vFOYGmk/XHe2Go=
 ---
 # ioBroker.dl-manager — Пользовательская документация
 
@@ -37,7 +37,6 @@ hash: 2o6lVCa7xD3//8lfpG2uSj1CGoZ90EsUTtE38nLIZCE=
 | rqbit                            | HTTP API, порт 3030                                             | Имя пользователя и пароль только при использовании rqbit. `RQBIT_HTTP_BASIC_AUTH_USERPASS` Программа запущена; rqbit отвечает только на 127.0.0.1, если только адрес не начинается с `--http-api-listen-addr 0.0.0.0:3030` (Это можно сделать с помощью образа Docker) |
 | rTorrent                         | XML-RPC через веб-сервер, порт 8080, путь `/RPC2`               | Адрес веб-сервера, предшествующего rTorrent (nginx, lighttpd, образ rTorrent), и его HTTP-адрес для входа, если он требуется.                                                                                                                                          |
 | Триблер                          | REST API, порт 20100                                            | Ключ API; фиксированный порт (`CORE_API_PORT` или `api.http_port` в племенах `configuration.json`) и `api.http_host` 0.0.0.0, если ioBroker запущен на другом компьютере.                                                                                              |
-| Наводнение                       | REST API, порт 3000                                             | Пользователь, которого вы используете для входа в Flood, — это не логин торрент-программы, стоящей за ним; если Flood подключен, то это не ваш логин. `--auth none` бег                                                                                                |
 | Вузе                             | Плагин Web Remote, порт 9091                                    | Имя пользователя и пароль плагина — как пользователь его устанавливает. `vuze` и код доступа для сопряжения                                                                                                                                                            |
 | µTorrent                         | Веб-интерфейс, порт 8080 (µTorrent Server)                      | Имя пользователя и пароль для доступа к веб-интерфейсу (Настройки → Дополнительно → Доступ к веб-интерфейсу); компьютер ioBroker в списке разрешенных IP-адресов, если таковой существует.                                                                             |
 | Хадукен                          | JSON-RPC, порт 7070, путь `/api`                                | Имя пользователя и пароль из `http.auth.basic` в `hadouken.json` — admin и admin, если ни один из них не указан                                                                                                                                                        |
@@ -88,12 +87,12 @@ hash: 2o6lVCa7xD3//8lfpG2uSj1CGoZ90EsUTtE38nLIZCE=
 
 Загрузка, которую программа не может удалить в соответствии с указанными параметрами, не имеет `remove` — он забирает его обратно, как только снова становится возможным его извлечение, например, когда он заканчивает или переключатель включен:
 
-| программа               | Чего оно не может сделать                                                                                           |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------- |
-| aria2, pyLoad, rTorrent | Удалите файлы — на их картах нет переключателя.                                                                     |
-| SABnzbd                 | Удалить файлы после завершения загрузки; удалить загруженный файл во время его обработки.                           |
-| NZBGet                  | Удалите файлы, загрузка которых завершилась успешно; сохраните файлы, загрузка которых не удалась или была удалена. |
-| Станция загрузки        | Удалите файлы, загрузка которых завершилась; сохраните файлы, загруженные после завершения загрузки.                |
+| программа               | Чего оно не может сделать                                                                                                  |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| aria2, pyLoad, rTorrent | Удалите файлы — на их картах нет переключателя.                                                                            |
+| SABnzbd                 | Удалить файлы после завершения загрузки; удалить загруженный файл во время его обработки.                                  |
+| NZBGet                  | удалять файлы завершённой загрузки; сохранять файлы всех остальных загрузок; удалять загрузку, пока она ещё обрабатывается |
+| Станция загрузки        | Удалите файлы, загрузка которых завершилась; сохраните файлы, загруженные после завершения загрузки.                       |
 
 ## Удаление точек данных
 
@@ -135,6 +134,7 @@ hash: 2o6lVCa7xD3//8lfpG2uSj1CGoZ90EsUTtE38nLIZCE=
 - Changed: while a program is paused, a download added, resumed or started in it waits until the pause ends, in every program
 - Changed: the error of a download is filled only when it failed, with Unknown when the program names no reason; tracker messages of a running torrent no longer show
 - Changed: time left shows only while a download loads, the finish time only once it is finished, and the ratio stays empty while nothing is loaded, in every program
+- Changed: Flood is no longer supported because it loads nothing itself; its datapoints are removed — add the program behind it (rTorrent, qBittorrent, Transmission or Deluge) instead
 - Changed: the deletion options also cover a datapoint another adapter such as telegram uses, and the log names each datapoint they keep
 - Fixed: a program whose move to its new object ID is interrupted or refused keeps its datapoints and recordings; the next start completes the move
 - Fixed: a password or API key typed into a program's dialog no longer appears in the log
@@ -143,13 +143,18 @@ hash: 2o6lVCa7xD3//8lfpG2uSj1CGoZ90EsUTtE38nLIZCE=
 - Fixed: a link added during a pause no longer keeps loading when the program was briefly unreachable
 - Fixed: an rqbit 9 torrent paused during its check no longer ends the pause and shows as paused
 - Fixed: with rqbit 8, adding a link whose files are already there during a pause no longer fails; it is paused after its check
-- Fixed: Flood shows the infinite ratio of Deluge and qBittorrent instead of none
 - Fixed: the log line of pause all names a program that refused apart from one that was not reachable
 - Fixed: a script testing a connection gets the error as its answer when the test itself fails
 - Fixed: pausing a download that already stands or resuming one that already runs is no longer an error with some programs
+- Fixed: a status of a program that the adapter does not know shows as queued in every program instead of a guessed one
+- Fixed: fetching an NZB or resolving links shows as checking in every program, a hash check or decryption after the download as post-processing
+- Fixed: the speed of a program no longer counts the last rate of a paused or finished download
 - Fixed: a download forced in NZBGet during its pause shows as downloading instead of paused
+- Fixed: a download removed before it finished no longer stays among the stopped downloads of aria2 or in the history of NZBGet
 - Fixed: NZBGet sizes no longer count repair files it holds back, and rTorrent labels set in ruTorrent show with their spaces and special characters
 - Fixed: after a start or once a program is switched on, the last finished download in the summary is the newest of all programs, not the one of the program that answered last
+- Fixed: the dialog of a program reached through My.JDownloader no longer shows "Advanced settings", which did nothing there
+- Fixed: an adapter stopped while it is still starting no longer stays shown as connected
 
 ### 0.5.0 (2026-11-19) — stable
 

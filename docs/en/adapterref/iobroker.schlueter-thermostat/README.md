@@ -127,6 +127,13 @@ flowchart TB
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### 0.13.0 (2026-12-28)
+* (patricknitsch) Device Manager: the vacation dialog shows the expected date format correctly when a date is invalid
+* (patricknitsch) The thermostat widget was rebuilt with the current ioBroker web component library
+* (patricknitsch) js-controller 8.0.2 and admin 8.4.0 or newer are required, so that all functions work (system health, "Used in", help for AI agents)
+* (patricknitsch) Update Dependencies
+* (patricknitsch) The development tools were updated (TypeScript 7), no change for users
+
 ### 0.12.1 (2026-12-18)
 * (patricknitsch) The adapter no longer reads `process.env` (repository checker E5049, compact mode): the one-time warning about `HTTPS_PROXY` without `NODE_USE_ENV_PROXY=1` is removed; the proxy hint stays in the documentation
 
@@ -143,15 +150,6 @@ flowchart TB
 
 ### 0.10.2 (2026-12-10)
 * (patricknitsch) New state `unreachable` (role `indicator.maintenance.unreach`) for vis and iot, the inverse of `online`
-
-### 0.10.1 (2026-12-04)
-* (patricknitsch) Device Manager: small cards as in the Shelly adapter, every function under its own icon with a small dialog, compact info view
-* (patricknitsch) The active mode is shown in green, in the Device Manager and in the web component
-* (patricknitsch) Web component in the new design of the Device Manager card: small values, one icon per function with its own dialog, info list
-* (patricknitsch) Fix repository checker warning W5042: the web component build script moved to `scripts/` (refers to #133)
-* (patricknitsch) AI agents (MCP) can ask the adapter for help: it describes its states and how to control the thermostats
-* (patricknitsch) Updated test dependencies so that the automatic tests run again (refers to #130)
-* (@GermanBluefox) The used gateway port is reported to js-controller 8, which warns when a port is used twice
 
 **Older changelog entries can be found in CHANGELOG_OLD.md.**
 

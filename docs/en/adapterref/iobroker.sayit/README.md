@@ -389,6 +389,10 @@ to mp3. The models that deliver neither mp3 nor WAV are not offered. Enable the 
 	### **WORK IN PROGRESS**
 -->
 ## Changelog
+### 5.10.2 (2026-12-26)
+- (@GermanBluefox) Fixed: outputs that need the web server (e.g. Assistant satellites) failed with `The id "system.adapter." is invalid` if no web instance was selected; the test button now reports what is missing
+- (@GermanBluefox) Packages were updated
+
 ### 5.10.1 (2026-12-17)
 - (@GermanBluefox) Texts written to `tts.text`, `tts.cachetext` and `outputs.<name>.text` are confirmed with ack
 
@@ -410,9 +414,6 @@ to mp3. The models that deliver neither mp3 nor WAV are not offered. Enable the 
 
 ### 5.8.0 (2026-11-23)
 - (@GermanBluefox) Added the standard commands of the shared catalog: speech.speak, speech.playSound, speech.synthesize
-
-### 5.7.1 (2026-11-21)
-- (@GermanBluefox) Corrected sonos browsing
 
 ## License
 

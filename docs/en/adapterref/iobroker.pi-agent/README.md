@@ -575,10 +575,13 @@ error, high and medium as a warning, low as info; notes are not. Accepted findin
 are left out, nothing is sent when the check is off, and admin gets the answer at once, without a new check.
 
 - **Packages:** all installed packages and versions from `package-lock.json` in the ioBroker root of the host, with the
-  adapters that pull each one in (no network).
+  adapters that pull each one in (no network). Without that file the list npm keeps in
+  `node_modules/.package-lock.json` is used.
 - **Known malicious and vulnerable versions** (scope `full`): the list is compared with
   [OSV.dev](https://osv.dev) (`querybatch`, ecosystem npm). Only package names and versions are sent. A known
-  malicious version (`MAL-…`, OpenSSF malicious packages) is **critical**; vulnerabilities count from **high** on
+  malicious version (`MAL-…`, OpenSSF malicious packages) is **critical**; `0.0.1-security`, the empty placeholder npm
+  publishes in place of a removed package, is a note, unless it has an install script or does not come from npm;
+  vulnerabilities count from **high** on
   (severity of the database or its CVSS 3 score), with the version that fixes them. One finding per package
   version lists all its advisories. An adapter without an enabled instance on this host is marked `(off)`. The
   answers are kept for a day.
@@ -617,9 +620,14 @@ are left out, nothing is sent when the check is off, and admin gets the answer a
   `security-behaviour.json` in the data directory. It first learns what is usual (a day for ports and processes, a
   week for addresses) and then reports for a week what came new: a port open on all interfaces (**medium**; only on
   this host: note), a process of the ioBroker user not seen before (note), a network (IPv4 /24, IPv6 /48) a process
-  did not talk to before (note), a connection to a port that mining pools use (**high**, at once), and a process at
+  did not talk to before (note), a connection to a port that mining pools use (**high**, at once, one finding per process,
+  network and port; not for the Homematic IP cloud of the adapter hmip), and a process at
   80 % of a CPU core or more for an hour (**medium** for an adapter, **high** for another process of the ioBroker
-  user). Connections shorter than the 5 minutes between two samples are not seen.
+  user). Connections shorter than the 5 minutes between two samples are not seen. UDP ports from the range the
+  system gives to clients (32768 to 60999 unless changed) are not reported, because each request opens another one.
+  A program that gets a TCP port of this range after every start (such as the player of Spotify Connect) is one
+  finding, not one per start; one port more than before is reported again.
+  When the system does not show the sockets of a process, the report names it under `notChecked`.
   Without `/proc` (Windows, macOS) only the CPU load of the instances of this host is watched, from the states
   `system.adapter.<instance>.cpu` that js-controller writes on every system; ports, connections and other processes
   are listed as not checked there.
@@ -782,14 +790,16 @@ contain. The tab **Backup** saves them where it does:
   backups take this folder along. The agent goes on working while the copy is made.
 - **Automatic backup**: daily (default) or weekly, counted from the last backup, also after a restart; a backup that
   is due runs five minutes after the start. "Automatic backups to keep" (default 7) deletes the oldest automatic
-  ones; backups made by hand and safety copies are never deleted.
+  ones; backups made by hand and safety copies are never deleted, except the older copies before a library update.
 - **Restore** replaces the conversations by the chosen backup and restarts the instance. The current conversations
   are saved first as a safety copy (`pi-agent-prerestore-….sqlite.gz`). Requests that were waiting are dropped.
 - **Before a library update**: the first start with another version of the store library (Pi Durable) saves the
-  conversations first (`pi-agent-preupgrade-….sqlite.gz`, never deleted automatically). Newer versions of the
+  conversations first (`pi-agent-preupgrade-….sqlite.gz`). Newer versions of the
   library may write the store in a format that older pi-agent versions cannot read; this copy is the way back. If
-  the copy fails, the store is not opened and the start is tried again at the next start.
-- **Copy to an external server (SFTP)**: every backup is also copied to another computer, e.g. a NAS, with the SFTP
+  the copy fails, the store is not opened and the start is tried again at the next start. The newest two of these
+  copies are kept; older ones are deleted at the start, after the store was opened successfully. They stay on the
+  ioBroker host and are not copied to the external server.
+- **Copy to an external server (SFTP)**: every backup made by hand or automatically is also copied to another computer, e.g. a NAS, with the SFTP
   protocol itself (no mount, no sudo). The upload is written as `.part` and renamed when it is complete; the
   fingerprint of the server can be pinned. Use a user that may only write into the target directory. The file holds
   the full text of the conversations and is not encrypted on the server.
@@ -806,35 +816,28 @@ the last copy.
     ### **WORK IN PROGRESS**
 -->
 
-### 0.16.1 (2026-12-26)
+### 0.16.7 (2026-12-27)
 
-- (GermanBluefox) New column "In jobs without confirmation" in the write permissions: background jobs may write these states without asking, also a job that reports only by voice. Off by default
+- (sadam6752-tech) Security check: a program that gets another TCP port from the system after every start (such as the player of Spotify Connect) is reported once and no longer after every restart
+- (sadam6752-tech) Security check: a program started through the dynamic loader is reported with its own name instead of `ld-linux-x86-64.so.2`
 
-### 0.16.0 (2026-12-23)
+### 0.16.6 (2026-12-27)
 
-- (sadam6752-tech) New, off by default: "What are my habits?" in a messenger or the admin chat sends a report of what is switched by hand at about the same time on most days, and of the values of scripts you regularly correct, computed from ioBroker.recorder on your host, without the language model
-- (sadam6752-tech) New, off by default: suggestions from the habits in the messenger, with a check against the past days, two buttons and a limit per week; nothing is switched or created
-- (sadam6752-tech) Fixed: a request that arrived while the instance started was not continued when the instance was restarted again before the answer
-- (sadam6752-tech) Fixed: "on", "1" or "yes" for a switch was written as `false`; an unclear value is now refused
-- (sadam6752-tech) Fixed: a job with an interval started its interval anew at every restart before its first run
-- (sadam6752-tech) Security check: a second change of the same package is reported again, also after the first one was accepted; a check without network or while npm installs something no longer forgets what was seen and accepted. Accepted "changed files" findings are shown once more after the update
-- (sadam6752-tech) Security check: logins, HTTPS and the Node.js version are no longer checked here, the page "Health" of admin (8.4 or newer) does that; without that page the report names them as not checked
-- (sadam6752-tech) An unexpected error in the background goes to the log instead of stopping the instance; an unreadable `telegram.chats` no longer prevents the start
-- (sadam6752-tech) `house_events` names the script that switched something
+- (sadam6752-tech) Security check: an adapter updated within a day after its new version was published is no longer reported as "not published on npm"; the list of versions is read again before that is reported
+- (sadam6752-tech) The SFTP library ssh2 is updated to 2.0.0 and @iobroker/adapter-core to 3.5.0
 
-### 0.15.6 (2026-12-22)
+### 0.16.5 (2026-12-27)
 
-- (GermanBluefox) `sendTo` "ask" takes `once: true`: the conversation starts anew, without the earlier questions in the history
+- (sadam6752-tech) Only the newest two copies made before a library update (`pi-agent-preupgrade-….sqlite.gz`) are kept. Until now they were never deleted and made the ioBroker backup larger with every library update; older ones are deleted at the first start with this version, once the conversations have been opened
 
-### 0.15.5 (2026-12-21)
+### 0.16.4 (2026-12-26)
 
-- (sadam6752-tech) The pi libraries (chord, pi-ai, pi-codemode, pi-durable, pi-schema) are updated from 1.8.0 to 1.10.0. 0.15.4 and older cannot continue the conversations after that; at the first start the conversations are saved first (`pi-agent-preupgrade-….sqlite.gz`), to go back install 0.15.4 and restore this copy
-- (sadam6752-tech) Code mode: the instructions no longer repeat the descriptions of all tools, which makes each request of a new conversation shorter; a script looks them up when it needs them
+- (sadam6752-tech) Security check: on a host without `package-lock.json` the packages were not checked at all; now the list npm keeps in `node_modules/.package-lock.json` is used. Known malicious and vulnerable versions there are reported for the first time after the update
 
-### 0.15.4 (2026-12-16)
+### 0.16.3 (2026-12-26)
 
-- (sadam6752-tech) Security check: the findings of the last full check are shown on the page "Health" of admin (message `getHealth`, area "Security"), without the settings admin checks itself and without notes and accepted findings
-- (sadam6752-tech) The pi libraries (chord, pi-ai, pi-codemode, pi-durable, pi-schema) are updated from 1.7.0 to 1.8.0. The store of the conversations gets schema 3, which 0.15.3 and older cannot use; at the first start the conversations are saved first (`pi-agent-preupgrade-….sqlite.gz`), to go back install 0.15.3 and restore this copy
+- (sadam6752-tech) Security check: the changing ports of UDP clients (32768 to 60999, or the range set on the host) are no longer reported as new open ports; those already found are dropped
+- (sadam6752-tech) Security check: when the system does not show whose connections those of a process are, the report names the process under "not checked", and connections to ports of mining pools are found anyway
 
 Older changes are listed in CHANGELOG_OLD.md.
 

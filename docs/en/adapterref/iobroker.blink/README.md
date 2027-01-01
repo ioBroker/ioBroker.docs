@@ -129,6 +129,14 @@ Blink WebExtension.
 - Maintains ten video history slots per camera.
 - Supports optional video archiving and calendar navigation.
 
+### New in version 0.2.5
+
+- Correct motion detection status and on/off control for Dunlin cameras, including Blink Pan 2K (issue #85).
+- Synchronize changes made in the Blink app with the existing ioBroker motion detection states.
+- Confirm motion commands against the modern Blink API before acknowledging them.
+- Fix false-negative LiveView system diagnostics when an adapter update has removed the previous working directory.
+- No new runtime dependencies or configuration changes are required for an existing working installation.
+
 ### New in version 0.2.4
 
 - Limit release news to the seven most recent versions.
@@ -343,6 +351,19 @@ Set to `true` → action is executed, adapter automatically resets to `false`. (
 | `commands.stop_live` | boolean | Stop the native LiveView session started via `commands.start_live`. |
 | `commands.motion_detect` | boolean | Toggle motion detection on the camera (persistent switch, not self-resetting). |
 | `commands.clear_session` | boolean | Clear the auth session (in case of login problems). |
+
+#### Motion detection on Dunlin cameras (v0.2.5)
+
+For supported Dunlin cameras such as the Blink Pan 2K, write `true` or
+`false` with `ack=false` to `blink.0.cameras.<CamID>.commands.motion_detect`.
+The adapter acknowledges the command only after verifying the requested
+setting using fresh data from the modern Blink API. The read-only
+`status.motion_detect_enabled` state reflects the confirmed setting.
+Changes made in the Blink app are synchronized during normal polling.
+If the modern status is temporarily unavailable, the last confirmed state
+is retained; an outdated legacy status is not used as a replacement.
+This switch controls camera motion detection, not the arming state of the
+entire Blink system.
 
 ---
 
@@ -936,6 +957,15 @@ Older entries are available in CHANGELOG_OLD.md.
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
+### 0.2.5 (2026-12-28)
+
+- Fixed motion detection status and control for Dunlin cameras, including Blink Pan 2K ([#85](https://github.com/Pischleuder1/ioBroker.blink/issues/85)).
+- Verify motion commands against fresh modern API data before acknowledgement and serialize command/poll updates per camera.
+- Preserve the last confirmed motion status when modern API data is unavailable; do not fall back to stale legacy values for Dunlin.
+- Fixed false-negative runtime diagnostics caused by a removed adapter working directory after an update.
+- Updated transitive dependency resolutions for Axios and node-forge in the development lockfile.
+- Added regression tests for motion status, command coordination and runtime probe working directories.
+
 ### 0.2.4 (2026-12-25)
 
 - Keep the seven latest news entries in io-package.json and preserve older notes here.
