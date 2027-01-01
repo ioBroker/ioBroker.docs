@@ -160,6 +160,7 @@
     * [en:getHealth for the system health;de:getHealth für den Systemzustand;ru:getHealth для состояния системы;zh-cn:用于系统健康状况的 getHealth](dev/adapterhealth)
     * [en:getStateUsages - where states are used;de:getStateUsages - wo Zustände verwendet werden;ru:getStateUsages - где используются состояния;zh-cn:getStateUsages - 状态的使用位置](dev/adapterstateusages)
     * [en:Shared commands;de:Gemeinsame Befehle;ru:Общие команды;zh-cn:通用命令](dev/sharedcommands)
+  * [en:Blockly blocks;de:Blockly-Blöcke;ru:Блоки Blockly;zh-cn:Blockly 块](dev/adapterblockly)
   * [en:Notifications;de:Benachrichtigungen;ru:Уведомления;zh-cn:通知](dev/notifications)
   * [en:Storing files;de:Dateien speichern;ru:Хранение файлов;zh-cn:文件存储](dev/filestorage)
   * [en:Log transporter;de:Log-Transporter;ru:Транспорт логов;zh-cn:日志传输](dev/logging)
