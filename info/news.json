@@ -1195,5 +1195,56 @@
     "fa-icon": "gift",
     "created": "2026-12-13T11:00:00.000Z",
     "date-end": "2027-01-10T23:00:00.000Z"
+  },
+  {
+    "title": {
+      "en": "Free remote access via ioBroker.net ends on 28 February 2027",
+      "de": "Kostenloser Fernzugriff über ioBroker.net endet am 28.02.2027",
+      "ru": "Бесплатный удалённый доступ через ioBroker.net заканчивается 28.02.2027",
+      "pt": "O acesso remoto gratuito via ioBroker.net termina em 28/02/2027",
+      "nl": "Gratis toegang op afstand via ioBroker.net eindigt op 28-02-2027",
+      "fr": "L'accès à distance gratuit via ioBroker.net prend fin le 28/02/2027",
+      "it": "L'accesso remoto gratuito tramite ioBroker.net termina il 28/02/2027",
+      "es": "El acceso remoto gratuito a través de ioBroker.net termina el 28/02/2027",
+      "pl": "Bezpłatny dostęp zdalny przez ioBroker.net kończy się 28.02.2027",
+      "uk": "Безкоштовний віддалений доступ через ioBroker.net завершується 28.02.2027",
+      "zh-cn": "通过 ioBroker.net 的免费远程访问将于 2027 年 2 月 28 日结束"
+    },
+    "content": {
+      "en": "The free remote access via ioBroker.net ends on 28 February 2027. This concerns everybody who reaches their ioBroker from outside with the adapter \"cloud\" via ioBroker.net, in the browser or in the app, and also IFTTT and custom services via ioBroker.net.\n\nWhat remains:\n• The account and all licenses\n• Alexa and Google Home via the adapter \"iot\"\n• At home everything keeps running as before\n\nUsers of ioBroker.pro are not affected. Remote access remains available there. The announcement in the forum describes how to switch.",
+      "de": "Am 28.02.2027 endet der kostenlose Fernzugriff über ioBroker.net. Das betrifft alle, die mit dem Adapter „cloud“ über ioBroker.net von unterwegs auf ihren ioBroker zugreifen, im Browser oder in der App, und auch IFTTT und eigene Dienste über ioBroker.net.\n\nWas bleibt:\n• Das Konto und alle Lizenzen\n• Alexa und Google Home über den Adapter „iot“\n• Zu Hause läuft alles weiter wie bisher\n\nWer ioBroker.pro nutzt, ist nicht betroffen. Dort gibt es den Fernzugriff weiterhin. Die Ankündigung im Forum beschreibt den Umstieg.",
+      "ru": "28.02.2027 заканчивается бесплатный удалённый доступ через ioBroker.net. Это касается всех, кто с адаптером «cloud» через ioBroker.net подключается к своему ioBroker извне, в браузере или в приложении, а также IFTTT и собственных сервисов через ioBroker.net.\n\nЧто остаётся:\n• Учётная запись и все лицензии\n• Alexa и Google Home через адаптер «iot»\n• Дома всё работает как прежде\n\nПользователей ioBroker.pro это не касается. Там удалённый доступ остаётся. Как перейти, описано в объявлении на форуме.",
+      "pt": "Em 28/02/2027 termina o acesso remoto gratuito via ioBroker.net. Isso afeta todos que acessam o seu ioBroker de fora com o adaptador \"cloud\" via ioBroker.net, no navegador ou no aplicativo, e também o IFTTT e serviços próprios via ioBroker.net.\n\nO que permanece:\n• A conta e todas as licenças\n• Alexa e Google Home pelo adaptador \"iot\"\n• Em casa tudo continua funcionando como antes\n\nQuem usa ioBroker.pro não é afetado. Lá o acesso remoto continua disponível. O anúncio no fórum descreve como mudar.",
+      "nl": "Op 28-02-2027 eindigt de gratis toegang op afstand via ioBroker.net. Dit geldt voor iedereen die met de adapter \"cloud\" via ioBroker.net van buitenaf toegang heeft tot ioBroker, in de browser of in de app, en ook voor IFTTT en eigen diensten via ioBroker.net.\n\nWat blijft:\n• Het account en alle licenties\n• Alexa en Google Home via de adapter \"iot\"\n• Thuis blijft alles werken zoals voorheen\n\nWie ioBroker.pro gebruikt, merkt er niets van. Daar blijft toegang op afstand beschikbaar. De aankondiging op het forum beschrijft hoe je overstapt.",
+      "fr": "Le 28/02/2027, l'accès à distance gratuit via ioBroker.net prend fin. Cela concerne tous ceux qui accèdent à leur ioBroker de l'extérieur avec l'adaptateur « cloud » via ioBroker.net, dans le navigateur ou dans l'application, ainsi qu'IFTTT et les services personnalisés via ioBroker.net.\n\nCe qui reste :\n• Le compte et toutes les licences\n• Alexa et Google Home via l'adaptateur « iot »\n• À la maison, tout continue de fonctionner comme avant\n\nLes utilisateurs d'ioBroker.pro ne sont pas concernés. L'accès à distance y reste disponible. L'annonce sur le forum explique comment changer.",
+      "it": "Il 28/02/2027 termina l'accesso remoto gratuito tramite ioBroker.net. Riguarda tutti coloro che accedono al proprio ioBroker dall'esterno con l'adattatore \"cloud\" tramite ioBroker.net, nel browser o nell'app, e anche IFTTT e i servizi personalizzati tramite ioBroker.net.\n\nCosa resta:\n• L'account e tutte le licenze\n• Alexa e Google Home tramite l'adattatore \"iot\"\n• A casa tutto continua a funzionare come prima\n\nChi utilizza ioBroker.pro non è interessato. Lì l'accesso remoto resta disponibile. L'annuncio nel forum descrive come passare.",
+      "es": "El 28/02/2027 termina el acceso remoto gratuito a través de ioBroker.net. Esto afecta a todos los que acceden a su ioBroker desde fuera con el adaptador \"cloud\" a través de ioBroker.net, en el navegador o en la aplicación, y también a IFTTT y a los servicios propios a través de ioBroker.net.\n\nLo que se conserva:\n• La cuenta y todas las licencias\n• Alexa y Google Home mediante el adaptador \"iot\"\n• En casa todo sigue funcionando como antes\n\nQuienes usan ioBroker.pro no se ven afectados. Allí el acceso remoto sigue disponible. El anuncio en el foro describe cómo cambiar.",
+      "pl": "28.02.2027 kończy się bezpłatny dostęp zdalny przez ioBroker.net. Dotyczy to wszystkich, którzy z adapterem „cloud” przez ioBroker.net łączą się ze swoim ioBrokerem spoza domu, w przeglądarce lub w aplikacji, a także IFTTT i własnych usług przez ioBroker.net.\n\nCo pozostaje:\n• Konto i wszystkie licencje\n• Alexa i Google Home przez adapter „iot”\n• W domu wszystko działa jak dotychczas\n\nUżytkowników ioBroker.pro to nie dotyczy. Tam dostęp zdalny pozostaje dostępny. Ogłoszenie na forum opisuje, jak przejść.",
+      "uk": "28.02.2027 завершується безкоштовний віддалений доступ через ioBroker.net. Це стосується всіх, хто з адаптером «cloud» через ioBroker.net підключається до свого ioBroker ззовні, у браузері чи в застосунку, а також IFTTT і власних сервісів через ioBroker.net.\n\nЩо залишається:\n• Обліковий запис і всі ліцензії\n• Alexa і Google Home через адаптер «iot»\n• Вдома все працює як раніше\n\nКористувачів ioBroker.pro це не стосується. Там віддалений доступ залишається. Як перейти, описано в оголошенні на форумі.",
+      "zh-cn": "通过 ioBroker.net 的免费远程访问将于 2027 年 2 月 28 日结束。这涉及所有使用“cloud”适配器通过 ioBroker.net 从外部访问 ioBroker 的用户（浏览器或应用程序），以及通过 ioBroker.net 使用的 IFTTT 和自定义服务。\n\n保留的内容：\n• 账户和所有许可证\n• 通过“iot”适配器使用的 Alexa 和 Google Home\n• 家中的一切照常运行\n\nioBroker.pro 用户不受影响，那里仍可使用远程访问。论坛公告介绍了如何切换。"
+    },
+    "linkTitle": {
+      "en": "Announcement in the forum (German)",
+      "de": "Zur Ankündigung im Forum",
+      "ru": "Объявление на форуме (на немецком)",
+      "pt": "Anúncio no fórum (em alemão)",
+      "nl": "Aankondiging op het forum (Duits)",
+      "fr": "Annonce sur le forum (en allemand)",
+      "it": "Annuncio nel forum (in tedesco)",
+      "es": "Anuncio en el foro (en alemán)",
+      "pl": "Ogłoszenie na forum (po niemiecku)",
+      "uk": "Оголошення на форумі (німецькою)",
+      "zh-cn": "论坛公告（德语）"
+    },
+    "link": "https://forum.iobroker.net/topic/86214",
+    "id": "iobroker-net-remote-access-end",
+    "class": "warning",
+    "fa-icon": "exclamation-circle",
+    "created": "2027-01-02T14:00:00.000Z",
+    "date-end": "2027-02-28T23:00:00.000Z",
+    "conditions": {
+      "cloud": "installed",
+      "admin": "smaller(8.7.1)"
+    }
   }
 ]
