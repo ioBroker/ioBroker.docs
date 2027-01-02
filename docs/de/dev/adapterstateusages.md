@@ -75,6 +75,7 @@ interface StateUsage {
     id: string;
     pattern?: boolean;
     access?: ('read' | 'write' | 'trigger')[];
+    expectedTypes?: ioBroker.ObjectType[];
     where: string[];
     objectId?: string;
     link?: string;
@@ -88,6 +89,7 @@ interface StateUsage {
 | `id`       | Die ID des Zustands oder Objekts. Mit `pattern` ein Muster.                                                                                                                                                                |
 | `pattern`  | `id` ist ein Muster: mit `*` als Platzhalter (wie bei `subscribeForeignStates`) oder ein regulärer Ausdruck in der Form `/.../flags`.                                                                                       |
 | `access`   | Wie die ID verwendet wird: `read` - ihr Wert wird gelesen oder angezeigt, `write` - sie wird geschrieben oder gesteuert, `trigger` - ihre Änderung löst etwas aus. Mehrere zugleich sind möglich.                          |
+| `expectedTypes` | Optionale Liste der zulässigen ioBroker-Objekttypen (Alternativen), z. B. `["state"]` für einen Aufruf einer Zustandsfunktion mit fester ID. Bei unbekanntem oder uneingeschränktem Typ weglassen. Health kann bei exakten, aktiven, nicht nur zur Laufzeit erkannten Verweisen vorhandene Objekte damit abgleichen; Typen werden nicht aus `access` abgeleitet. |
 | `where`    | Die Stelle, von grob nach fein, in der Sprache der Anfrage, z. B. `['Skript "Heizung"', 'Zeile 12']` oder `['Projekt main', 'View Küche', 'Widget w00012']`.                                                              |
 | `objectId` | Das Objekt, das die Verwendung enthält, z. B. `script.js.Heating` oder `scene.0.Evening`. Keins, wenn sie in einer Datei steht, wie die Projekte von vis.                                                                  |
 | `link`     | Öffnet die Stelle: mit `#` am Anfang eine Route in Admin (z. B. `#tab-javascript/script.js.Heating`), sonst eine Adresse. Sie darf die Platzhalter von `common.localLinks` enthalten (`%ip%`, `%web_port%`, ...).          |
